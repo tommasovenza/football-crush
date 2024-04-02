@@ -1,12 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
+use App\Http\Controllers\UserController;
 
 // Route FootballCrush => A FootBall App
 Route::get('/football-home', function () {
-    return view('football.home');
+    return view('layout.home');
 });
+
+
+Route::get('/login', [UserController::class, 'login'])->name('login');
+Route::get('/register', [UserController::class, 'register_user'])->name('register');

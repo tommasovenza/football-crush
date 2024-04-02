@@ -2,3 +2,15 @@
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+
+:root {
+    --primary-color: #DDFA4F;
+    --accent-color: #3744fa;
+    --text-color: #333;
+    --footer-color: #F5F5FA;
+}
+
+/* CSS Includes */
+@import './partials/header';
+@import './partials/main';
+@import './partials/footer';
