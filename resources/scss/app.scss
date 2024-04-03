@@ -8,9 +8,12 @@
     --accent-color: #3744fa;
     --text-color: #333;
     --footer-color: #F5F5FA;
+    --field-color: #53ab5b;
+    --border-color: #387f4e;
 }
 
 /* CSS Includes */
 @import './partials/header';
 @import './partials/main';
 @import './partials/footer';
+@import './partials/first-round';

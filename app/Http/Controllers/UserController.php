@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -40,6 +41,30 @@ class UserController extends Controller
         auth()->login($user);
 
         // redirect
-        return redirect('/login')->with('message', 'You registered to FootBall Crush Successfully');
+        return redirect('/landing-page')->with('message', 'You registered to FootBall Crush Successfully');
+    }
+
+    public function authenticate(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => ['required', 'email'],
+            'password' => 'required'
+        ]);
+
+        if (Auth::attempt($credentials)) {
+
+            $request->session()->regenerate();
+
+            return redirect('/landing-page')->with('message', 'User Login Correctly');
+        }
+
+        return back()->withErrors([
+            'email' => 'Invalid Credentials.',
+        ])->onlyInput('email');
+    }
+
+    public function return_landing()
+    {
+        return view('layout.game.match.first-round');
     }
 }
