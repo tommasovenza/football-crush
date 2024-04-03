@@ -43,7 +43,8 @@
         {{-- View Output --}}
         @yield('content')
     </main>
-
+    {{-- this is banner includes that is shows only if session() has a message --}}
+    @include('layout.partials._banner')
     {{-- footer --}}
     <footer class="footer mt-12">
         <div class="footer-container">

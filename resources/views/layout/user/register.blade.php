@@ -13,7 +13,7 @@
         <p class="mb-4">Create an account to post gigs</p>
     </header>
 
-    <form method="POST" action="/register-user" enctype="multipart/form-data">
+    <form method="POST" action="/store-user" enctype="multipart/form-data">
         @csrf
         @method('POST')     
         <div class="mb-6">

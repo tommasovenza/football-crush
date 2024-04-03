@@ -8,6 +8,6 @@ Route::get('/football-home', function () {
     return view('layout.home');
 });
 
-
 Route::get('/login', [UserController::class, 'login'])->name('login');
+Route::post('/store-user', [UserController::class, 'store_user']);
 Route::get('/register', [UserController::class, 'register_user'])->name('register');
