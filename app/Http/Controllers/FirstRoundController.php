@@ -15,6 +15,10 @@ class FirstRoundController extends Controller
 
     public function store_first_game(Request $request)
     {
+        $user_id = auth()->user()->id;
+        $user_name = auth()->user()->name;
+
+        dd($request->all());
         $formFields = $request->validate([
             'prediction_name' => 'required|max:30'
         ]);

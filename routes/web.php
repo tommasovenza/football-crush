@@ -21,6 +21,8 @@ Route::post('/logout', [UserController::class, 'logout']);
 // first page
 Route::get('/landing-page', [UserController::class, 'return_landing'])->middleware('auth');
 
+
+
 // Start Game
 // Crud
 Route::get('/start-game', [FirstRoundController::class, 'start_game'])->name('start');

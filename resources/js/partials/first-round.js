@@ -12,6 +12,6 @@ function printCasualResults() {
     })
 }
 
-if(url.includes('landing')) {
+if(url.includes('start')) {
     btnRandom.addEventListener('click', printCasualResults)
 }
