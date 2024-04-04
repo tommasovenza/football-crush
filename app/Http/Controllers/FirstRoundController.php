@@ -11,4 +11,16 @@ class FirstRoundController extends Controller
     {
         return view('layout.game.match.first-round');
     }
+
+
+    public function store_first_game(Request $request)
+    {
+        $formFields = $request->validate([
+            'prediction_name' => 'required|max:30'
+        ]);
+
+        if ($formFields) {
+            dd($formFields);
+        }
+    }
 }

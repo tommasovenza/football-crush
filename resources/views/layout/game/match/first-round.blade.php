@@ -273,8 +273,18 @@
                     </ul>
                 </div>
 
-                <div class="btn-wrapper">
-                    <button type="submit" class="btn btn-submit">Save</button>
+                <div class="prediction-name m-4">
+                    <div>
+                        <label for="prediction_name">Prediction name</label>
+                        <input type="text" name="prediction_name" id="prediction_name" placeholder="name...">
+                    </div>
+                    @error('prediction_name')
+                        <p class="text-red-700">{{ $message }}</p>
+                    @enderror
+
+                    <div class="btn-wrapper mt-4">
+                        <button type="submit" class="btn btn-submit">Save</button>
+                    </div>
                 </div>
             </form>
         </div>

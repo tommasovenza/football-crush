@@ -68,6 +68,17 @@
     right: 10%;
     letter-spacing: 0.1em;
 }
+
+.form .prediction-name {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2em;
+}
+.form .prediction-name label {
+    display: block;
+}
+
 .btn-random,
 .form .btn-submit {
     background-color: var(--accent-color);

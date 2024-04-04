@@ -48,13 +48,6 @@
                     @endauth
                 </ul>
             </nav>
-            {{-- <nav> --}}
-                {{-- <ul class="menu"> --}}
-                    {{-- <li><a href="#">Item 1</a></li>
-                    <li><a href="#">Item 2</a></li>
-                    <li><a href="#">Item 3</a></li> --}}
-                 {{-- </ul> --}}
-            {{-- </nav> --}}
         </div>
     </header>
 

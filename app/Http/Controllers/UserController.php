@@ -75,12 +75,8 @@ class UserController extends Controller
         return redirect('/login')->with('message', 'User log out correctly');
     }
 
-
-
-
-
     public function return_landing()
     {
-        return view('layout.game.match.first-round');
+        return view('layout.landing-page');
     }
 }
