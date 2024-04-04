@@ -21,6 +21,7 @@ class UserController extends Controller
         return view('layout.user.register');
     }
 
+    // store a new user
     public function store_user(Request $request)
     {
         $formFields = $request->validate([
@@ -44,6 +45,7 @@ class UserController extends Controller
         return redirect('/landing-page')->with('message', 'You registered to FootBall Crush Successfully');
     }
 
+    // auth user
     public function authenticate(Request $request)
     {
         $credentials = $request->validate([
@@ -62,6 +64,20 @@ class UserController extends Controller
             'email' => 'Invalid Credentials.',
         ])->onlyInput('email');
     }
+
+    // logout
+    public function logout(Request $request)
+    {
+        auth()->logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login')->with('message', 'User log out correctly');
+    }
+
+
+
+
 
     public function return_landing()
     {

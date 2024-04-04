@@ -17,6 +17,9 @@ Route::get('/register', [UserController::class, 'register_user'])->name('registe
 Route::post('/user/authenticate', [UserController::class, 'authenticate'])->middleware('guest');
 Route::get('/landing-page', [UserController::class, 'return_landing']);
 
+// logout
+Route::post('/logout', [UserController::class, 'logout']);
+
 // Start Game
 // Crud
 Route::get('/start-game', [FirstRoundController::class, 'start_game'])->name('start');

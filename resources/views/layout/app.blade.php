@@ -26,15 +26,35 @@
             FootBall Crush
         </div>
         <div class="navigation">
-            <nav>
                 <ul class="menu">
+                    @auth
+                    <li>
+                        <span>Welcome {{ auth()->user()->name }}</span>
+                    </li>
+                    <li>
+                        <form method="POST" action="/logout">
+                            @csrf
+                            <button type="submit">
+                                <div class="hover:text-laravel">
+                                    <i class="fa-solid fa-door-closed"></i>
+                                    <span>Logout</span>
+                                </div>
+                            </button>
+                        </form>
+                    </li>
+                    @else
+                        <li><a href="{{ route('register') }}">Sign In</a></li>
+                        <li><a href="{{ route('login' )}}">Login</a></li>
+                    @endauth
+                </ul>
+            </nav>
+            {{-- <nav> --}}
+                {{-- <ul class="menu"> --}}
                     {{-- <li><a href="#">Item 1</a></li>
                     <li><a href="#">Item 2</a></li>
                     <li><a href="#">Item 3</a></li> --}}
-                    <li><a href="{{ route('register') }}">Sign In</a></li>
-                    <li><a href="{{ route('login' )}}">Login</a></li>
-                 </ul>
-            </nav>
+                 {{-- </ul> --}}
+            {{-- </nav> --}}
         </div>
     </header>
 
