@@ -3,6 +3,12 @@
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
 
+/* Font Awesome Includes */
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/regular.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
+@import '@fortawesome/fontawesome-free/css/brands.css';
+
 :root {
     --primary-color: #DDFA4F;
     --accent-color: #3744fa;
@@ -17,3 +23,7 @@
 @import './partials/main';
 @import './partials/footer';
 @import './partials/first-round';
+@import './partials/rules';
+@import './partials/team-groups';
+
+

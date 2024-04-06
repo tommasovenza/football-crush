@@ -7,7 +7,6 @@
         {{-- TOKEN --}}
         <meta name="csrf-token" content="{{ csrf_token() }}">
         {{-- Favicon --}}
-        {{-- <link rel="icon" href="{{ asset('favicon.ico') }}" /> --}}
         <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}" />
         {{-- Title Pages --}}
         <title>@yield('page_title', 'Football Crush')</title>
@@ -18,8 +17,7 @@
             'resources/js/app.js'
         ]) 
     </head>
-    <body>{{--remove this class from body tab class="mb-48" --}}
-
+    <body>
     {{-- Header --}}
     <header class="header">
         <div class="logo">
@@ -68,45 +66,18 @@
             <div class="logo">
                 <h1>FootBall Crush</h1>
             </div>
-    
-            <div class="section-1">
-                <ul>
-                    <li><a href="#">Item 1</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                </ul>
-            </div>
-    
-            <div class="section-2">
-                <ul>
-                    <li><a href="#">Item 1</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                </ul>
-            </div>
-    
-            <div class="section-3">
-                <ul>
-                    <li><a href="#">Item 1</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                </ul>
-            </div>
-    
-            <div class="section-4">
-                <ul>
-                    <li><a href="#">Item 1</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                    <li><a href="#">Item</a></li>
-                </ul>
+            <!-- Social Links -->
+            <div class="social-links">
+                <a href="https://www.facebook.com/tommibommi/" target="_blank"
+                ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://twitter.com/tommasovenza/" target="_blank"
+                ><i class="fab fa-twitter"></i
+                ></a>
+                <a href="https://www.instagram.com/tommasovenza/" target="_blank"
+                ><i class="fab fa-instagram"></i
+                ></a>
+                <a href="https://www.linkedin.com/in/tommasovenza/"><i class="fa-brands fa-linkedin"></i></a>
             </div>
         </div>
     </footer>

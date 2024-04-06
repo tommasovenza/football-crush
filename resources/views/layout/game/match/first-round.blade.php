@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-    <div class="container">
+    <div class="form-container">
         {{-- <h1 class="text-lg">Hello {{ auth()->user }}</h1> --}}
 
         <h1>First round</h1>
