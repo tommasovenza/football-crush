@@ -31,6 +31,8 @@
                     <li>
                         <span>Welcome {{ auth()->user()->name }}</span>
                     </li>
+                    <li><a href="{{ route('rules') }}">Le regole</a></li>
+                    <li><a href="{{ route('team-groups') }}">I gironi</a></li>
                     <li>
                         <form method="POST" action="/logout">
                             @csrf
@@ -43,8 +45,10 @@
                         </form>
                     </li>
                     @else
-                        <li><a href="{{ route('register') }}">Sign In</a></li>
-                        <li><a href="{{ route('login' )}}">Login</a></li>
+                    <li><a href="{{ route('rules') }}">Le regole</a></li>
+                    <li><a href="{{ route('team-groups') }}">I gironi</a></li>
+                    <li><a href="{{ route('register') }}">Sign In</a></li>
+                    <li><a href="{{ route('login' )}}">Login</a></li>
                     @endauth
                 </ul>
             </nav>
@@ -62,7 +66,7 @@
     <footer class="footer mt-12">
         <div class="footer-container">
             <div class="logo">
-                <h1>Logo</h1>
+                <h1>FootBall Crush</h1>
             </div>
     
             <div class="section-1">

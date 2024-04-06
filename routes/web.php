@@ -5,9 +5,22 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\FirstRoundController;
 
 // FootballCrush => A FootBall App
-Route::get('/welcome', function () {
-    return view('welcome');
+Route::get('/', function () {
+    return view('layout.home');
 });
+
+// Other Pages Route
+
+// Rules
+Route::get('/rules', function () {
+    return view('layout.other-pages.rules');
+})->name('rules');
+
+// 
+Route::get('/team-groups', function () {
+    return view('layout.other-pages.groups');
+})->name('team-groups');
+
 
 // Show login form
 Route::get('/login', [UserController::class, 'login'])->name('login');
@@ -17,15 +30,14 @@ Route::get('/register', [UserController::class, 'register_user'])->name('registe
 Route::post('/store-user', [UserController::class, 'store_user']);
 
 // Login Authenticate Route
-Route::post('/user/authenticate', [UserController::class, 'authenticate'])->middleware('auth');
+Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 // logout
-Route::post('/logout', [UserController::class, 'logout']);
+Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
 // first page
 Route::get('/landing-page', [UserController::class, 'return_landing'])->middleware('auth');
 
-
 // Start Game
 // Crud
-Route::get('/start-game', [FirstRoundController::class, 'start_game'])->name('start');
+Route::get('/start-game', [FirstRoundController::class, 'start_game'])->name('start')->middleware('auth');
 // Store First Match
-Route::post('/save-first-round', [FirstRoundController::class, 'store_first_game'])->middleware('auth');;
+Route::post('/save-first-round', [FirstRoundController::class, 'store_first_game'])->middleware('auth');
