@@ -9,6 +9,8 @@ class GroupC extends Model
 {
     use HasFactory;
 
+    protected $table = 'group_c';
+
     protected $fillable = [
         'team_name',
         'matches_played',
