@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\GroupController;
 use App\Http\Controllers\FirstRoundController;
 
 // FootballCrush => A FootBall App
@@ -20,6 +21,16 @@ Route::get('/rules', function () {
 Route::get('/team-groups', function () {
     return view('layout.other-pages.groups');
 })->name('team-groups');
+
+
+Route::get('/see-group-a', [GroupController::class, 'show_group_a'])->name('group-a');
+Route::get('/see-group-b', [GroupController::class, 'show_group_b'])->name('group-b');
+Route::get('/see-group-c', [GroupController::class, 'show_group_c'])->name('group-c');
+Route::get('/see-group-d', [GroupController::class, 'show_group_d'])->name('group-d');
+Route::get('/see-group-e', [GroupController::class, 'show_group_e'])->name('group-e');
+Route::get('/see-group-f', [GroupController::class, 'show_group_f'])->name('group-f');
+
+
 
 
 // Show login form
