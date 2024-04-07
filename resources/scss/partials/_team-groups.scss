@@ -15,3 +15,28 @@
 .groups-grid .group a {
     color: var(--text-color);
 }
+
+// tables style
+table, thead, tbody > tr {
+    width: 100%;
+    border: 1px solid var(--text-color);
+}
+td {
+    text-align: center;
+    padding: 1em;
+}
+tr > td.group-item.first {
+    width: 80%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 1em;
+}
+td.group-item > span.team-name {
+    display: block;
+} 
+td.group-item > img {
+    width: 30px;
+    height: 20px;
+    object-fit: cover;
+}

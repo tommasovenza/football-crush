@@ -22,7 +22,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Germania</span>
-                                <img class="flag" src="{{ asset('images/flags/germany.png') }}" alt="germany">
+                                <img class="flag" src="{{ asset('images/flags/germania.png') }}" alt="germany">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-germany"></label>
@@ -36,7 +36,7 @@
                                     <label for="goal-scotland"></label>
                                     <input type="number" name="scotland" id="goal-scotland" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/scotland.png') }}" alt="scotland">
+                                <img class="flag" src="{{ asset('images/flags/scozia.png') }}" alt="scotland">
                                 <span class="ospite-team">Scozia</span>
                             </div>
                         </li>
@@ -45,7 +45,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Ungheria</span>
-                                <img class="flag" src="{{ asset('images/flags/hungary.png') }}" alt="hungary">
+                                <img class="flag" src="{{ asset('images/flags/ungheria.png') }}" alt="hungary">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-hungary"></label>
@@ -59,7 +59,7 @@
                                     <label for="goal-switzerland"></label>
                                     <input type="number" name="switzerland" id="goal-switzerland" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/switzerland.png') }}" alt="switzerland">
+                                <img class="flag" src="{{ asset('images/flags/svizzera.png') }}" alt="switzerland">
                                 <span class="ospite-team">Svizzera</span>
                             </div>
                         </li>
@@ -68,7 +68,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Spagna</span>
-                                <img class="flag" src="{{ asset('images/flags/spain.png') }}" alt="spain">
+                                <img class="flag" src="{{ asset('images/flags/spagna.png') }}" alt="spain">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-spain"></label>
@@ -82,7 +82,7 @@
                                     <label for="goal-croatia"></label>
                                     <input type="number" name="croatia" id="goal-croatia" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/croatia.png') }}" alt="croatia">
+                                <img class="flag" src="{{ asset('images/flags/croazia.png') }}" alt="croatia">
                                 <span class="ospite-team">Croazia</span>
                             </div>
                         </li>
@@ -91,7 +91,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Italia</span>
-                                <img class="flag" src="{{ asset('images/flags/italy.png') }}" alt="italy">
+                                <img class="flag" src="{{ asset('images/flags/italia.png') }}" alt="italy">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-italy"></label>
@@ -128,7 +128,7 @@
                                     <label for="goal-denmark"></label>
                                     <input type="number" name="denmark" id="goal-denmark" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/denmark.png') }}" alt="denmark">
+                                <img class="flag" src="{{ asset('images/flags/danimarca.png') }}" alt="denmark">
                                 <span class="ospite-team">Danimarca</span>
                             </div>
                         </li>
@@ -137,7 +137,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Polonia</span>
-                                <img class="flag" src="{{ asset('images/flags/poland.png') }}" alt="poland">
+                                <img class="flag" src="{{ asset('images/flags/polonia.png') }}" alt="poland">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-poland"></label>
@@ -151,7 +151,7 @@
                                     <label for="goal-netherlands"></label>
                                     <input type="number" name="netherlands" id="goal-netherlands" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/netherlands.png') }}" alt="netherlands">
+                                <img class="flag" src="{{ asset('images/flags/olanda.png') }}" alt="netherlands">
                                 <span class="ospite-team">Olanda</span>
                             </div>
                         </li>
@@ -174,7 +174,7 @@
                                     <label for="goal-france"></label>
                                     <input type="number" name="france" id="goal-france" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/france.png') }}" alt="france">
+                                <img class="flag" src="{{ asset('images/flags/francia.png') }}" alt="france">
                                 <span class="ospite-team">Francia</span>
                             </div>
                         </li>
@@ -197,7 +197,7 @@
                                     <label for="goal-ukraine"></label>
                                     <input type="number" name="ukraine" id="goal-ukraine" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/ukraine.png') }}" alt="ukraine">
+                                <img class="flag" src="{{ asset('images/flags/ucraina.png') }}" alt="ukraine">
                                 <span class="ospite-team">Ucraina</span>
                             </div>
                         </li>
@@ -206,7 +206,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Belgio</span>
-                                <img class="flag" src="{{ asset('images/flags/belgium.png') }}" alt="belgium">
+                                <img class="flag" src="{{ asset('images/flags/belgio.png') }}" alt="belgium">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-belgium"></label>
@@ -220,7 +220,7 @@
                                     <label for="goal-slovakia"></label>
                                     <input type="number" name="slovakia" id="goal-slovakia" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/slovakia.png') }}" alt="slovakia">
+                                <img class="flag" src="{{ asset('images/flags/slovacchia.png') }}" alt="slovakia">
                                 <span class="ospite-team">Slovacchia</span>
                             </div>
                         </li>
@@ -229,7 +229,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Turchia</span>
-                                <img class="flag" src="{{ asset('images/flags/turkey.png') }}" alt="turkey">
+                                <img class="flag" src="{{ asset('images/flags/turchia.png') }}" alt="turkey">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-turkey"></label>
@@ -252,7 +252,7 @@
                         <li>
                             <div class="team">
                                 <span class="home-team">Portogallo</span>
-                                <img class="flag" src="{{ asset('images/flags/portugal.png') }}" alt="portugal">
+                                <img class="flag" src="{{ asset('images/flags/portogallo.png') }}" alt="portugal">
                                 {{-- input goal --}}
                                 <div class="input-goal">
                                     <label for="goal-portugal"></label>
@@ -266,7 +266,7 @@
                                     <label for="goal-czech"></label>
                                     <input type="number" name="czech" id="goal-czech" min="0" max="20">
                                 </div>
-                                <img class="flag" src="{{ asset('images/flags/czech_republic.png') }}" alt="czech_republic">
+                                <img class="flag" src="{{ asset('images/flags/rep. ceca.png') }}" alt="czech_republic">
                                 <span class="ospite-team">Rep. Ceca</span>
                             </div>
                         </li>

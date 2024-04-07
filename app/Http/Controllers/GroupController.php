@@ -2,6 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GroupA;
+use App\Models\GroupB;
+use App\Models\GroupC;
+use App\Models\GroupD;
+use App\Models\GroupE;
+use App\Models\GroupF;
 use Illuminate\Http\Request;
 
 class GroupController extends Controller
@@ -10,31 +16,37 @@ class GroupController extends Controller
 
     public function show_group_a()
     {
-        return view('layout.groups.group-a.index');
+        $data_group_a = GroupA::all();
+        return view('layout.groups.group-a.index', compact('data_group_a'));
     }
 
     public function show_group_b()
     {
-        return view('layout.groups.group-b.index');
+        $data_group_b = GroupB::all();
+        return view('layout.groups.group-b.index', compact('data_group_b'));
     }
 
     public function show_group_c()
     {
-        return view('layout.groups.group-c.index');
+        $data_group_c = GroupC::all();
+        return view('layout.groups.group-c.index', compact('data_group_c'));
     }
 
     public function show_group_d()
     {
-        return view('layout.groups.group-d.index');
+        $data_group_d = GroupD::all();
+        return view('layout.groups.group-d.index', compact('data_group_d'));
     }
 
     public function show_group_e()
     {
-        return view('layout.groups.group-e.index');
+        $data_group_e = GroupE::all();
+        return view('layout.groups.group-e.index', compact('data_group_e'));
     }
 
     public function show_group_f()
     {
-        return view('layout.groups.group-f.index');
+        $data_group_f = GroupF::all();
+        return view('layout.groups.group-f.index', compact('data_group_f'));
     }
 }

@@ -46,6 +46,5 @@
                 </div>
             </div>
         </div>
-        {{-- <img src="{{ asset('images/groups/groups.png')}}" alt="gironi"> --}}
     </div>
 @endsection
