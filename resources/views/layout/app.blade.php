@@ -21,7 +21,7 @@
     {{-- Header --}}
     <header class="header">
         <div class="logo">
-            FootBall Crush
+            <a href="/">FootBall Crush</a>
         </div>
         <div class="navigation">
                 <ul class="menu">
