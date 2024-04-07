@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('first_round_matches', function (Blueprint $table) {
-            $table->id();
+            $table->id('first_round_first_game_id');
             $table->string('winning_team');
             $table->string('losing_team');
             $table->string('match_results');
@@ -20,20 +20,15 @@ return new class extends Migration
             $table->unsignedBigInteger('user_id');
             // set as foreign key
             $table->foreign('user_id')
-                ->references('id')
+                ->references('user_id')
                 ->on('users');
+            $table->integer('user_score_first_match');
             // create column
             $table->unsignedBigInteger('prediction_id');
             // set as foreign key
             $table->foreign('prediction_id')
-                ->references('id')
-                ->on('first_games');
-            // create column
-            $table->unsignedBigInteger('prediction_id_2');
-            // set as foreign key
-            $table->foreign('prediction_id_2')
-                ->references('id')
-                ->on('second_games');
+                ->references('prediction_id')
+                ->on('predictions');
             $table->timestamps();
         });
     }

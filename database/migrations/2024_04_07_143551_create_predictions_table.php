@@ -11,15 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('first_games', function (Blueprint $table) {
-            $table->id();
-            $table->string('prediction_name');
+        Schema::create('predictions', function (Blueprint $table) {
+            $table->id('prediction_id');
             // create column
             $table->unsignedBigInteger('user_id');
             // set as foreign key
             $table->foreign('user_id')
-                ->references('id')
+                ->references('user_id')
                 ->on('users');
+            $table->string('prediction_name');
+            $table->integer('total_score');
+            // matches table => for now only groups matches
+            $table->integer('score_first_match')->nullable();
+            $table->integer('score_second_match')->nullable();
+            $table->integer('score_third_match')->nullable();
             $table->timestamps();
         });
     }
@@ -29,6 +34,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('first_games');
+        Schema::dropIfExists('predictions');
     }
 };
