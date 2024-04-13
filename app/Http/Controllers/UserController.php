@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class UserController extends Controller
 {
@@ -77,6 +78,16 @@ class UserController extends Controller
 
     public function return_landing()
     {
-        return view('layout.landing-page');
+        // check what user have played
+        $first_game_played = DB::table('users')
+            ->select('first_game_played')
+            ->get()[0]->first_game_played;
+
+        // check if second game has been played
+        $second_game_played = DB::table('users')
+            ->select('second_game_played')
+            ->get()[0]->second_game_played;
+
+        return view('layout.landing-page', compact('first_game_played', 'second_game_played'));
     }
 }

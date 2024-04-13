@@ -22,7 +22,7 @@ return new class extends Migration
             $table->foreign('user_id')
                 ->references('user_id')
                 ->on('users');
-            $table->integer('user_score_first_match');
+            $table->integer('user_score_first_match')->nullable();
             // create column
             $table->unsignedBigInteger('prediction_id');
             // set as foreign key

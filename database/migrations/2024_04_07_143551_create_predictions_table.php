@@ -20,7 +20,7 @@ return new class extends Migration
                 ->references('user_id')
                 ->on('users');
             $table->string('prediction_name');
-            $table->integer('total_score');
+            $table->integer('total_score')->nullable();
             // matches table => for now only groups matches
             $table->integer('score_first_match')->nullable();
             $table->integer('score_second_match')->nullable();

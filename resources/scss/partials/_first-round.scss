@@ -1,3 +1,18 @@
+.prediction-name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+.prediction-name input {
+    margin-top: 1em;
+    padding: 0.5em;
+}
+.prediction-name input:focus {
+    outline: 0;
+}
+
+
 .form-container {
     position: relative;
     width: 100%;
@@ -69,14 +84,10 @@
     letter-spacing: 0.1em;
 }
 
-.form .prediction-name {
+.form .wrapper-form-btn {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 2em;
-}
-.form .prediction-name label {
-    display: block;
 }
 
 .btn-random,

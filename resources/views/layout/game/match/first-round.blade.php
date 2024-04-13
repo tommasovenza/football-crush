@@ -7,14 +7,24 @@
 @section('content')
     <div class="form-container">
         {{-- <h1 class="text-lg">Hello {{ auth()->user }}</h1> --}}
-
-        <h1>First round</h1>
         <button class="btn btn-random">Risultati Casuali</button>
-
+        
         <div class="form-wrapper">
             <form action="/save-first-round" method="POST" class="form">
                 @method('POST')
                 @csrf
+                
+                <div class="prediction m-4">
+                    <div class="prediction-name">
+                        <label for="prediction_name">Inserisci il nome del tuo pronostico</label>
+                        <input type="text" name="prediction_name" id="prediction_name" placeholder="name...">
+                    </div>
+                    @error('prediction_name')
+                        <p class="text-red-700">{{ $message }}</p>
+                    @enderror
+                </div>
+                
+                <h1>First round</h1>
 
                 <div class="first-match match">
                     <ul class="ul-first-match">
@@ -37,9 +47,15 @@
                                     <input type="number" name="scotland" id="goal-scotland" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/scozia.png') }}" alt="scotland">
-                                <span class="ospite-team">Scozia</span>
+                                <span class="guest-team">Scozia</span>
                             </div>
                         </li>
+                        @error('germany')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('scotland')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -60,9 +76,15 @@
                                     <input type="number" name="switzerland" id="goal-switzerland" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/svizzera.png') }}" alt="switzerland">
-                                <span class="ospite-team">Svizzera</span>
+                                <span class="guest-team">Svizzera</span>
                             </div>
                         </li>
+                        @error('hungary')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('switzerland')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -83,9 +105,15 @@
                                     <input type="number" name="croatia" id="goal-croatia" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/croazia.png') }}" alt="croatia">
-                                <span class="ospite-team">Croazia</span>
+                                <span class="guest-team">Croazia</span>
                             </div>
                         </li>
+                        @error('spain')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('croatia')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -106,9 +134,15 @@
                                     <input type="number" name="albania" id="goal-albania" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/albania.png') }}" alt="albania">
-                                <span class="ospite-team">Albania</span>
+                                <span class="guest-team">Albania</span>
                             </div>
                         </li>
+                        @error('italy')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('albania')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -129,9 +163,15 @@
                                     <input type="number" name="denmark" id="goal-denmark" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/danimarca.png') }}" alt="denmark">
-                                <span class="ospite-team">Danimarca</span>
+                                <span class="guest-team">Danimarca</span>
                             </div>
                         </li>
+                        @error('slovenia')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('denmark')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -152,9 +192,15 @@
                                     <input type="number" name="netherlands" id="goal-netherlands" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/olanda.png') }}" alt="netherlands">
-                                <span class="ospite-team">Olanda</span>
+                                <span class="guest-team">Olanda</span>
                             </div>
                         </li>
+                        @error('poland')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('netherlands')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -175,9 +221,15 @@
                                     <input type="number" name="france" id="goal-france" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/francia.png') }}" alt="france">
-                                <span class="ospite-team">Francia</span>
+                                <span class="guest-team">Francia</span>
                             </div>
                         </li>
+                        @error('austria')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('france')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -198,9 +250,15 @@
                                     <input type="number" name="ukraine" id="goal-ukraine" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/ucraina.png') }}" alt="ukraine">
-                                <span class="ospite-team">Ucraina</span>
+                                <span class="guest-team">Ucraina</span>
                             </div>
                         </li>
+                        @error('romania')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('ukraine')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -221,9 +279,15 @@
                                     <input type="number" name="slovakia" id="goal-slovakia" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/slovacchia.png') }}" alt="slovakia">
-                                <span class="ospite-team">Slovacchia</span>
+                                <span class="guest-team">Slovacchia</span>
                             </div>
                         </li>
+                        @error('belgium')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('slovakia')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -244,9 +308,15 @@
                                     <input type="number" name="georgia" id="goal-georgia" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/georgia.png') }}" alt="georgia">
-                                <span class="ospite-team">Georgia</span>
+                                <span class="guest-team">Georgia</span>
                             </div>
                         </li>
+                        @error('turkey')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('georgia')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
 
                         {{-- single match --}}
                         <li>
@@ -267,25 +337,23 @@
                                     <input type="number" name="czech" id="goal-czech" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/rep. ceca.png') }}" alt="czech_republic">
-                                <span class="ospite-team">Rep. Ceca</span>
+                                <span class="guest-team">Rep. Ceca</span>
                             </div>
                         </li>
+                        @error('portugal')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('czech')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
                     </ul>
                 </div>
 
-                <div class="prediction-name m-4">
-                    <div>
-                        <label for="prediction_name">Prediction name</label>
-                        <input type="text" name="prediction_name" id="prediction_name" placeholder="name...">
-                    </div>
-                    @error('prediction_name')
-                        <p class="text-red-700">{{ $message }}</p>
-                    @enderror
-
+                <div class="wrapper-form-btn m-4">
                     <div class="btn-wrapper mt-4">
                         <button type="submit" class="btn btn-submit">Save</button>
                     </div>
-                </div>
+                </div> 
             </form>
         </div>
     </div>

@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\FirstRoundMatches;
 use Illuminate\Http\Request;
+use App\Models\FirstRoundMatches;
+use App\Models\Prediction;
 
 class FirstRoundController extends Controller
 {
@@ -12,18 +13,48 @@ class FirstRoundController extends Controller
     {
         return view('layout.game.match.first-round');
     }
-
-
+    // store first game
     public function store_first_game(Request $request)
     {
         $formFields = $request->validate([
-            'prediction_name' => 'required|max:30'
+            'prediction_name' => 'required|max:30',
+            'germany' => 'required|integer',
+            'scotland' => 'required|integer',
+            'hungary' => 'required|integer',
+            'switzerland' => 'required|integer',
+            'spain' => 'required|integer',
+            'croatia' => 'required|integer',
+            'albania' => 'required|integer',
+            'italy' => 'required|integer',
+            'slovenia' => 'required|integer',
+            'denmark' => 'required|integer',
+            'poland' => 'required|integer',
+            'netherlands' => 'required|integer',
+            'austria' => 'required|integer',
+            'france' => 'required|integer',
+            'romania' => 'required|integer',
+            'ukraine' => 'required|integer',
+            'belgium' => 'required|integer',
+            'slovakia' => 'required|integer',
+            'turkey' => 'required|integer',
+            'georgia' => 'required|integer',
+            'portugal' => 'required|integer',
+            'czech' => 'required|integer',
         ]);
 
+        // dd($formFields);
+
         if ($formFields) {
-            // get user info
-            $user_id = auth()->user()->id;
+
+            // get user info from login
+            $user_id = auth()->user()->user_id;
             $user_name = auth()->user()->name;
+
+            // instance a new prediction from user
+            $new_prediction = new Prediction();
+            $new_prediction->user_id = $user_id;
+            $new_prediction->prediction_name = $formFields['prediction_name'];
+            $new_prediction->save();
 
             // instance a new model // incontro 1
             $new_first_matches_prediction = new FirstRoundMatches();
@@ -42,8 +73,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "germany - scotland {$request['germany']}-{$request['scotland']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 2
@@ -63,8 +95,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "hungary - switzerland {$request['hungary']}-{$request['switzerland']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 3
@@ -84,8 +117,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "spain - croatia {$request['spain']}-{$request['croatia']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 4
@@ -105,8 +139,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "italy - albania {$request['italy']}-{$request['albania']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 5
@@ -126,8 +161,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "slovenia - denmark {$request['slovenia']}-{$request['denmark']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 6
@@ -147,8 +183,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "poland - netherlands {$request['poland']}-{$request['netherlands']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
 
@@ -169,8 +206,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "austria - france {$request['austria']}-{$request['france']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 8
@@ -190,8 +228,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "romania - ukraine {$request['romania']}-{$request['ukraine']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 9
@@ -211,8 +250,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "belgium - slovakia {$request['belgium']}-{$request['slovakia']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 10
@@ -232,8 +272,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "turkey - georgia {$request['turkey']}-{$request['georgia']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 11
@@ -253,8 +294,9 @@ class FirstRoundController extends Controller
             }
             $new_first_matches_prediction->match_results = "portugal - czech {$request['portugal']}-{$request['czech']}";
             $new_first_matches_prediction->user_id = $user_id;
-            $new_first_matches_prediction->prediction_id = null;
-            $new_first_matches_prediction->prediction_id_2 = null;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
 
