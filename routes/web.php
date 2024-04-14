@@ -52,3 +52,18 @@ Route::get('/landing-page', [UserController::class, 'return_landing'])->middlewa
 Route::get('/start-game', [FirstRoundController::class, 'start_game'])->name('start')->middleware('auth');
 // Store First Match
 Route::post('/save-first-round', [FirstRoundController::class, 'store_first_game'])->middleware('auth');
+
+
+
+// Route just for me
+Route::get('/results-first-match', function () {
+    $allowedEmail = 'tommasovenza@gmail.com';
+
+    if (auth()->check() && auth()->user()->email === $allowedEmail) {
+        // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+        return view('layout.real-results.first-match');
+    } else {
+        // Restituisci un errore 404 se l'utente non è autorizzato
+        abort(404);
+    }
+});
