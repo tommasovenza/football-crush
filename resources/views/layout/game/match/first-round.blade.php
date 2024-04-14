@@ -28,6 +28,7 @@
 
                 <div class="first-match match">
                     <ul class="ul-first-match">
+                        {{-- Group A --}}
                         {{-- single match --}}
                         <li>
                             <div class="team">
@@ -86,6 +87,7 @@
                             <p class="text-red-700">{{ $message }}</p>
                         @enderror
 
+                        {{-- Group B --}}
                         {{-- single match --}}
                         <li>
                             <div class="team">
@@ -144,6 +146,7 @@
                             <p class="text-red-700">{{ $message }}</p>
                         @enderror
 
+                        {{-- Group C --}}
                         {{-- single match --}}
                         <li>
                             <div class="team">
@@ -173,6 +176,36 @@
                             <p class="text-red-700">{{ $message }}</p>
                         @enderror
 
+                        {{-- single match --}}
+                        <li>
+                            <div class="team">
+                                <span class="home-team">Serbia</span>
+                                <img class="flag" src="{{ asset('images/flags/serbia.png') }}" alt="serbia">
+                                {{-- input goal --}}
+                                <div class="input-goal">
+                                    <label for="goal-serbia"></label>
+                                    <input type="number" name="serbia" id="goal-serbia" min="0" max="20">
+                                </div>
+                            </div>
+                            vs
+                            <div class="team">
+                                {{-- input goal --}}
+                                <div class="input-goal">
+                                    <label for="goal-england"></label>
+                                    <input type="number" name="england" id="goal-england" min="0" max="20">
+                                </div>
+                                <img class="flag" src="{{ asset('images/flags/inghilterra.png') }}" alt="england">
+                                <span class="guest-team">Inghilterra</span>
+                            </div>
+                        </li>
+                        @error('serbia')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+                        @error('england')
+                            <p class="text-red-700">{{ $message }}</p>
+                        @enderror
+
+                        {{-- Group D --}}
                         {{-- single match --}}
                         <li>
                             <div class="team">
@@ -231,6 +264,7 @@
                             <p class="text-red-700">{{ $message }}</p>
                         @enderror
 
+                        {{-- Group E --}}
                         {{-- single match --}}
                         <li>
                             <div class="team">
@@ -289,6 +323,7 @@
                             <p class="text-red-700">{{ $message }}</p>
                         @enderror
 
+                        {{-- Group F --}}
                         {{-- single match --}}
                         <li>
                             <div class="team">

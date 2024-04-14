@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\FirstRoundController;
+use App\Http\Controllers\SecondRoundController;
 
 // FootballCrush => A FootBall App
 Route::get('/', function () {
@@ -53,7 +54,8 @@ Route::get('/start-game', [FirstRoundController::class, 'start_game'])->name('st
 // Store First Match
 Route::post('/save-first-round', [FirstRoundController::class, 'store_first_game'])->middleware('auth');
 
-
+// Second Match route
+Route::get('/play-second-round', [SecondRoundController::class, 'play_second_match'])->middleware('auth');
 
 
 

@@ -18,34 +18,40 @@ class FirstRoundController extends Controller
     {
         $formFields = $request->validate([
             'prediction_name' => 'required|string|min:6|max:30',
+            // group A
             'germany' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'scotland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'hungary' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'switzerland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            // group B
             'spain' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'croatia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'albania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'italy' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            // group C
             'slovenia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'denmark' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'serbia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'england' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            // group D
             'poland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'netherlands' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'austria' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'france' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            // group E
             'romania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'ukraine' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'belgium' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'slovakia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            // group F
             'turkey' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'georgia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'portugal' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'czech' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
 
-        // dd($formFields);
-
+        // if validation passed
         if ($formFields) {
-
             // get user info from login
             $user_id = auth()->user()->user_id;
             $user_name = auth()->user()->name;
@@ -167,6 +173,29 @@ class FirstRoundController extends Controller
             $new_first_matches_prediction->save();
 
             // instance a new model // incontro 6
+            $new_first_matches_prediction = new FirstRoundMatches();
+
+            if ($request['serbia'] > $request['england']) {
+                // echo "Winner serbia. Final score {$request['serbia']}";
+                $new_first_matches_prediction->winning_team = 'serbia';
+                $new_first_matches_prediction->losing_team = 'england';
+            } else if ($request['serbia'] < $request['england']) {
+                // echo "Winner england. Final score {$request['england']}";
+                $new_first_matches_prediction->winning_team = 'england';
+                $new_first_matches_prediction->losing_team = 'serbia';
+            } else {
+                $new_first_matches_prediction->winning_team = 'draw';
+                $new_first_matches_prediction->losing_team = 'draw';
+            }
+            $new_first_matches_prediction->match_results = "serbia - england {$request['serbia']}-{$request['england']}";
+            $new_first_matches_prediction->user_id = $user_id;
+            // test
+            $new_first_matches_prediction->prediction_id = $new_prediction->prediction_id;
+            // $new_first_matches_prediction->prediction_id_2 = null;
+            $new_first_matches_prediction->save();
+
+
+            // instance a new model // incontro 7
             $new_first_matches_prediction = new FirstRoundMatches();
 
             if ($request['poland'] > $request['netherlands']) {
@@ -299,6 +328,7 @@ class FirstRoundController extends Controller
             // $new_first_matches_prediction->prediction_id_2 = null;
             $new_first_matches_prediction->save();
 
+            return redirect('/play-second-round')->with('message', 'First Round Played Correctly');
 
             // get first match results
             $first_matches = [];
