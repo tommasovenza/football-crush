@@ -12,6 +12,6 @@ function printCasualResults() {
     })
 }
 
-if(url.includes('start') || url.includes('second')) {
+if(url.includes('start') || url.includes('second') || url.includes('third')) {
     btnRandom.addEventListener('click', printCasualResults)
 }

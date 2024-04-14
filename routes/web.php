@@ -5,6 +5,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\GroupController;
 use App\Http\Controllers\FirstRoundController;
 use App\Http\Controllers\SecondRoundController;
+use App\Http\Controllers\ThirdRoundController;
 
 // FootballCrush => A FootBall App
 Route::get('/', function () {
@@ -54,10 +55,11 @@ Route::get('/start-game', [FirstRoundController::class, 'start_game'])->name('st
 // Store First Match
 Route::post('/save-first-round', [FirstRoundController::class, 'store_first_game'])->middleware('auth');
 
-// Second Match route
+// Second Match Route
 Route::get('/play-second-round', [SecondRoundController::class, 'play_second_match'])->middleware('auth');
 
-
+// Third Match Route
+Route::get('/play-third-round', [ThirdRoundController::class, 'play_third_match'])->middleware('guest');
 
 
 // Route just for me
