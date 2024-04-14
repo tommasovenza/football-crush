@@ -1,7 +1,7 @@
 @extends('layout.app')
 
 @section('page_title')
-    Second Match
+    Third Match
 @endsection
 
 @section('content')
@@ -9,7 +9,7 @@
         <button class="btn btn-random">Risultati Casuali</button>
         
         <div class="form-wrapper">
-            <form action="/save-second-round" method="POST" class="form">
+            <form action="/save-third-round" method="POST" class="form">
                 @method('POST')
                 @csrf
                 
