@@ -83,10 +83,16 @@ Route::get('/results-first-match', function () {
 /**
  * All these following routes are protected same way as previous one inside ResultController
  */
-
 // Route for inserting real results from admin
 Route::get('/index-matches', [ResultController::class, 'see_all_matches'])->name('index-matches');
 // First form for inserting real result => this case 14 June
 Route::get('/insert-first-match', [ResultController::class, 'insert_first_match'])->name('insert-first-match');
 // 15th June Matches
 Route::get('/insert-15-june-match', [ResultController::class, 'june_15_matches'])->name('15-june-matches');
+
+
+/**
+ * Inserting Real Results into DB
+ *
+ */
+Route::post('/save-14-june-result', [ResultController::class, 'storeFirstDayMatch'])->name('15-june-matches');

@@ -13,7 +13,6 @@ use Illuminate\Http\Request;
 class GroupController extends Controller
 {
     //
-
     public function show_group_a()
     {
         $data_group_a = GroupA::all();

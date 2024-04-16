@@ -14,14 +14,14 @@ return new class extends Migration
         Schema::create('group_d', function (Blueprint $table) {
             $table->id();
             $table->string('team_name')->nullable();
-            $table->integer('matches_played')->nullable();
-            $table->integer('wins')->nullable();
-            $table->integer('draws')->nullable();
-            $table->integer('losses')->nullable();
-            $table->integer('goals_scored')->nullable();
-            $table->integer('goals_conceded')->nullable();
-            $table->integer('goal_difference')->nullable();
-            $table->integer('points')->nullable();
+            $table->integer('matches_played');
+            $table->integer('wins');
+            $table->integer('draws');
+            $table->integer('losses');
+            $table->integer('goals_scored');
+            $table->integer('goals_conceded');
+            $table->integer('goal_difference');
+            $table->integer('points');
             $table->timestamps();
         });
     }

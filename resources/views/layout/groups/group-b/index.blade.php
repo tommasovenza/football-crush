@@ -26,14 +26,14 @@
             @foreach ($data_group_b as $item)
             <tr>
                 <td class="group-item first"><span class="team-name">{{ ucfirst($item->team_name) }}</span><img src="{{ asset("/images/flags/{$item->team_name}.png")}}" alt="{{ $item->team_name }}"></td>
-                <td class="group-item">{{ $item->matches_played ? 'null' : 0 }}</td>
-                <td class="group-item">{{ $item->wins ? 'null' : 0 }}</td>
-                <td class="group-item">{{ $item->draws ? 'null' : 0 }}</td>
-                <td class="group-item">{{ $item->losses ? 'null' : 0 }}</td>
-                <td class="group-item">{{ $item->goals_scored ? 'null' : 0 }}</td>
-                <td class="group-item">{{ $item->goals_conceded ? 'null' : 0 }}</td>
-                <td class="group-item">{{ $item->goal_difference ? 'null' : 0 }}</td>
-                <td class="group-item">{{ $item->points ? 'null' : 0 }}</td>
+                <td class="group-item">{{ $item->points }}</td>
+                <td class="group-item">{{ $item->matches_played }}</td>
+                <td class="group-item">{{ $item->wins }}</td>
+                <td class="group-item">{{ $item->draws }}</td>
+                <td class="group-item">{{ $item->losses }}</td>
+                <td class="group-item">{{ $item->goals_scored }}</td>
+                <td class="group-item">{{ $item->goals_conceded }}</td>
+                <td class="group-item">{{ $item->goal_difference }}</td>
             </tr>
             @endforeach
         </tbody>
