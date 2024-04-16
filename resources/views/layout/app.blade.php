@@ -26,27 +26,36 @@
         <div class="navigation">
                 <ul class="menu">
                     @auth
-                    <li>
-                        <span>Welcome {{ auth()->user()->name }}</span>
-                    </li>
-                    <li><a href="{{ route('rules') }}">Le regole</a></li>
-                    <li><a href="{{ route('team-groups') }}">I gironi</a></li>
-                    <li>
-                        <form method="POST" action="/logout">
-                            @csrf
-                            <button type="submit">
-                                <div class="hover:text-laravel">
-                                    <i class="fa-solid fa-door-closed"></i>
-                                    <span>Logout</span>
-                                </div>
-                            </button>
-                        </form>
-                    </li>
+                        <li>
+                            <span>Welcome {{ auth()->user()->name }}</span>
+                        </li>
+                        <li>
+                            <a href="{{ route('rules') }}">Le regole</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('team-groups') }}">I gironi</a>
+                        </li>
+                    @if (auth()->user()->email === 'tommasovenza@gmail.com') 
+                        <li>
+                            <a href="{{ route('index-matches') }}">Inserisci i risultati reali</a>
+                        </li>
+                    @endif
+                        <li>
+                            <form method="POST" action="/logout">
+                                @csrf
+                                <button type="submit">
+                                    <div class="hover:text-laravel">
+                                        <i class="fa-solid fa-door-closed"></i>
+                                        <span>Logout</span>
+                                    </div>
+                                </button>
+                            </form>
+                        </li>
                     @else
-                    <li><a href="{{ route('rules') }}">Le regole</a></li>
-                    <li><a href="{{ route('team-groups') }}">I gironi</a></li>
-                    <li><a href="{{ route('register') }}">Sign In</a></li>
-                    <li><a href="{{ route('login' )}}">Login</a></li>
+                        <li><a href="{{ route('rules') }}">Le regole</a></li>
+                        <li><a href="{{ route('team-groups') }}">I gironi</a></li>
+                        <li><a href="{{ route('register') }}">Sign In</a></li>
+                        <li><a href="{{ route('login' )}}">Login</a></li>
                     @endauth
                 </ul>
             </nav>

@@ -3,9 +3,10 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GroupController;
+use App\Http\Controllers\ResultController;
 use App\Http\Controllers\FirstRoundController;
-use App\Http\Controllers\SecondRoundController;
 use App\Http\Controllers\ThirdRoundController;
+use App\Http\Controllers\SecondRoundController;
 
 // FootballCrush => A FootBall App
 Route::get('/', function () {
@@ -60,6 +61,14 @@ Route::get('/play-second-round', [SecondRoundController::class, 'play_second_mat
 
 // Third Match Route
 Route::get('/play-third-round', [ThirdRoundController::class, 'play_third_match'])->middleware('guest');
+
+
+// Route for inserting real results from admin
+Route::get('/index-matches', [ResultController::class, 'see_all_matches'])->name('index-matches');
+// First form for inserting real result => this case 14 June
+Route::get('/insert-first-match', [ResultController::class, 'insert_first_match'])->name('insert-first-match');
+// 15th June Matches
+Route::get('/insert-15-june-match', [ResultController::class, 'june_15_matches'])->name('15-june-matches');
 
 
 // Route just for me
