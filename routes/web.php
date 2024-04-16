@@ -63,12 +63,7 @@ Route::get('/play-second-round', [SecondRoundController::class, 'play_second_mat
 Route::get('/play-third-round', [ThirdRoundController::class, 'play_third_match'])->middleware('guest');
 
 
-// Route for inserting real results from admin
-Route::get('/index-matches', [ResultController::class, 'see_all_matches'])->name('index-matches');
-// First form for inserting real result => this case 14 June
-Route::get('/insert-first-match', [ResultController::class, 'insert_first_match'])->name('insert-first-match');
-// 15th June Matches
-Route::get('/insert-15-june-match', [ResultController::class, 'june_15_matches'])->name('15-june-matches');
+
 
 
 // Route just for me
@@ -83,3 +78,15 @@ Route::get('/results-first-match', function () {
         abort(404);
     }
 });
+
+
+/**
+ * All these following routes are protected same way as previous one inside ResultController
+ */
+
+// Route for inserting real results from admin
+Route::get('/index-matches', [ResultController::class, 'see_all_matches'])->name('index-matches');
+// First form for inserting real result => this case 14 June
+Route::get('/insert-first-match', [ResultController::class, 'insert_first_match'])->name('insert-first-match');
+// 15th June Matches
+Route::get('/insert-15-june-match', [ResultController::class, 'june_15_matches'])->name('15-june-matches');
