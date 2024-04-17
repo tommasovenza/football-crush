@@ -15,7 +15,8 @@ class GroupController extends Controller
     //
     public function show_group_a()
     {
-        $data_group_a = GroupA::all();
+        // Insert data order by point
+        $data_group_a = GroupA::query()->orderBy('points', 'desc')->get();
         return view('layout.groups.group-a.index', compact('data_group_a'));
     }
 
