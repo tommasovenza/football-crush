@@ -6,6 +6,7 @@ use App\Http\Controllers\GroupController;
 use App\Http\Controllers\ResultController;
 use App\Http\Controllers\FirstRoundController;
 use App\Http\Controllers\ThirdRoundController;
+use App\Http\Controllers\ForgetPasswordManager;
 use App\Http\Controllers\SecondRoundController;
 
 // FootballCrush => A FootBall App
@@ -49,6 +50,21 @@ Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
 // first page
 Route::get('/landing-page', [UserController::class, 'return_landing'])->middleware('auth');
+
+
+/**
+ * Reset Password's Routes
+ */
+// Forget password Routes
+Route::get('/forget-password', [ForgetPasswordManager::class, 'forget_password'])->middleware('guest')->name('forget-password');
+// Second routes
+Route::post('/forget-password', [ForgetPasswordManager::class, 'forget_password_post'])->middleware('guest')->name('forget-password-post');
+// Reset Password Route
+Route::get('/reset-password/{token}', [ForgetPasswordManager::class, 'reset_password'])->name('reset-password');
+// new route
+Route::post('/reset-password', [ForgetPasswordManager::class, 'reset_password_post'])->name('reset-password-post');
+
+
 
 // Start Game
 // Crud

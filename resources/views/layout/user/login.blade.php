@@ -44,19 +44,23 @@
                 />
             </div>
 
-            <div class="mb-6">
+            <div class="mb-6 flex justify-between items-center">
                 <button
                     type="submit"
                     class="bg-blue-600 text-white rounded py-2 px-4 hover:bg-blue-800"
                 >
                     Log In
                 </button>
+
+                <div class="forget">
+                    <a href="/forget-password" class="text-laravel hover:text-blue-800">Reset Password</a>
+                </div>
             </div>
 
             <div class="mt-8">
                 <p>
                     Don't have an account?
-                    <a href="/register" class="text-laravel"
+                    <a href="/register" class="text-laravel hover:text-blue-800"
                         >Register</a
                     >
                 </p>
