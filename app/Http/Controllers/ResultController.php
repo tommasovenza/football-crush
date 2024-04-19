@@ -21,38 +21,179 @@ class ResultController extends Controller
             abort(404);
         }
     }
-    // return form for inserting first Euro 2024 Match
-    public function insert_first_match()
 
+    // return form for inserting first Euro 2024 Match => june 14 match
+    public function insert_first_match()
     {
         $allowedEmail = 'tommasovenza@gmail.com';
 
         if (auth()->check() && auth()->user()->email === $allowedEmail) {
             // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
-            return view('layout.real-results.june-14.match');
+            return view('layout.real-results.june.june-14.match');
         } else {
             // Restituisci un errore 404 se l'utente non è autorizzato
             abort(404);
         }
     }
-
+    // June 15 Matches
     public function june_15_matches()
     {
         $allowedEmail = 'tommasovenza@gmail.com';
 
         if (auth()->check() && auth()->user()->email === $allowedEmail) {
             // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
-            return view('layout.real-results.june-15.match');
+            return view('layout.real-results.june.june-15.match');
         } else {
             // Restituisci un errore 404 se l'utente non è autorizzato
             abort(404);
         }
     }
+    // June 16 Matches
+    public function june_16_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
 
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-16.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 17 Matches
+    public function june_17_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-17.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 18 Matches
+    public function june_18_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-18.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 19 Matches
+    public function june_19_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-19.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 20 Matches
+    public function june_20_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-20.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 21 Matches
+    public function june_21_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-21.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 22 Matches
+    public function june_22_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-22.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 23 Matches
+    public function june_23_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-23.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 24 Matches
+    public function june_24_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-24.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 25 Matches
+    public function june_25_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-25.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
+    // June 26 Matches
+    public function june_26_matches()
+    {
+        $allowedEmail = 'tommasovenza@gmail.com';
+
+        if (auth()->check() && auth()->user()->email === $allowedEmail) {
+            // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
+            return view('layout.real-results.june.june-26.match');
+        } else {
+            // Restituisci un errore 404 se l'utente non è autorizzato
+            abort(404);
+        }
+    }
     /**
      * Inserting results matches into DB
      */
-
     // Route for inserting 14 June, First Day Match 
     public function storeFirstDayMatch(Request $request)
     {
@@ -152,7 +293,6 @@ class ResultController extends Controller
                     'goal_difference' => $score_germany - $score_scotland,
                     'points' => 1,
                 ]);
-
                 return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
             }
         }
