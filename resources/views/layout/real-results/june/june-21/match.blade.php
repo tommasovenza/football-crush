@@ -7,7 +7,7 @@
 @section('content')
     <div class="form-container">
         <div class="form-wrapper">
-            <form action="/save-15-june-result" method="POST" class="form">
+            <form action="/save-21-june-result" method="POST" class="form">
                 @method('POST')
                 @csrf
                    

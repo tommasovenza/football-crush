@@ -122,24 +122,23 @@ Route::post('/save-14-june-result', [ResultController::class, 'storeFirstDayMatc
 Route::post('/save-15-june-result', [Resultcontroller::class, 'save15JuneResults']);
 // saving 16 june result
 Route::post('/save-16-june-result', [Resultcontroller::class, 'save16JuneResults']);
-
-// // saving 17 june result
-// Route::post('/save-17-june-result', [Resultcontroller::class, 'save17JuneResults']);
-// // saving 18 june result
-// Route::post('/save-18-june-result', [Resultcontroller::class, 'save18JuneResults']);
-// // saving 19 june result
-// Route::post('/save-19-june-result', [Resultcontroller::class, 'save19JuneResults']);
-// // saving 20 june result
-// Route::post('/save-20-june-result', [Resultcontroller::class, 'save20JuneResults']);
-// // saving 21 june result
-// Route::post('/save-21-june-result', [Resultcontroller::class, 'save21JuneResults']);
-// // saving 22 june result
-// Route::post('/save-22-june-result', [Resultcontroller::class, 'save22JuneResults']);
-// // saving 23 june result
-// Route::post('/save-23-june-result', [Resultcontroller::class, 'save23JuneResults']);
-// // saving 24 june result
-// Route::post('/save-24-june-result', [Resultcontroller::class, 'save24JuneResults']);
-// // saving 25 june result
-// Route::post('/save-25-june-result', [Resultcontroller::class, 'save25JuneResults']);
-// // saving 26 june result
-// Route::post('/save-26-june-result', [Resultcontroller::class, 'save26JuneResults']);
+// saving 17 june result
+Route::post('/save-17-june-result', [Resultcontroller::class, 'save17JuneResults']);
+// saving 18 june result
+Route::post('/save-18-june-result', [Resultcontroller::class, 'save18JuneResults']);
+// saving 19 june result
+Route::post('/save-19-june-result', [Resultcontroller::class, 'save19JuneResults']);
+// saving 20 june result
+Route::post('/save-20-june-result', [Resultcontroller::class, 'save20JuneResults']);
+// saving 21 june result
+Route::post('/save-21-june-result', [Resultcontroller::class, 'save21JuneResults']);
+// saving 22 june result
+Route::post('/save-22-june-result', [Resultcontroller::class, 'save22JuneResults']);
+// saving 23 june result
+Route::post('/save-23-june-result', [Resultcontroller::class, 'save23JuneResults']);
+// saving 24 june result
+Route::post('/save-24-june-result', [Resultcontroller::class, 'save24JuneResults']);
+// saving 25 june result
+Route::post('/save-25-june-result', [Resultcontroller::class, 'save25JuneResults']);
+// saving 26 june result
+Route::post('/save-26-june-result', [Resultcontroller::class, 'save26JuneResults']);

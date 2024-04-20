@@ -604,4 +604,126 @@ class ResultController extends Controller
             'netherlands' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
     }
+
+    // 
+    public function save17JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'austria' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'france' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'romania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'ukraine' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'belgium' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'slovakia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    // 
+    public function save18JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'turkey' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'georgia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'portugal' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'czech' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    // 
+    public function save19JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'germany' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'hungary' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'scotland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'switzerland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'croatia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'albania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    // 
+    public function save20JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'spain' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'italy' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'slovenia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'serbia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'denmark' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'england' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    public function save21JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'poland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'austria' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'netherlands' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'france' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'slovakia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'ukraine' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    public function save22JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'belgium' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'romania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'georgia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'czech' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'turkey' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'portugal' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    public function save23JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'switzerland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'germany' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'scotland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'hungary' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    public function save24JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'albania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'spain' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'croatia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'italy' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    public function save25JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'england' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'slovenia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'denmark' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'serbia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'netherlands' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'austria' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'france' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'poland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
+
+    public function save26JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'slovakia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'romania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'ukraine' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'belgium' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'georgia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'portugal' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'czech' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'turkey' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
+    }
 }
