@@ -80,20 +80,6 @@ Route::get('/play-second-round', [SecondRoundController::class, 'play_second_mat
 Route::get('/play-third-round', [ThirdRoundController::class, 'play_third_match'])->middleware('guest');
 
 
-// Route just for me => this route and this function can be deleted
-// Route::get('/results-first-match', function () {
-//     $allowedEmail = 'tommasovenza@gmail.com';
-
-//     if (auth()->check() && auth()->user()->email === $allowedEmail) {
-//         // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
-//         return view('layout.real-results.first-match');
-//     } else {
-//         // Restituisci un errore 404 se l'utente non è autorizzato
-//         abort(404);
-//     }
-// });
-
-
 /**
  * All these following routes are protected same way as previous one inside ResultController
  */
@@ -126,9 +112,6 @@ Route::get('/insert-25-june-match', [ResultController::class, 'june_25_matches']
 // 26 June Matches
 Route::get('/insert-26-june-match', [ResultController::class, 'june_26_matches'])->name('26-june-matches');
 
-
-
-
 /**
  * Inserting Real Results into DB
  *
@@ -137,3 +120,26 @@ Route::get('/insert-26-june-match', [ResultController::class, 'june_26_matches']
 Route::post('/save-14-june-result', [ResultController::class, 'storeFirstDayMatch']);
 // saving 15 june result
 Route::post('/save-15-june-result', [Resultcontroller::class, 'save15JuneResults']);
+// saving 16 june result
+Route::post('/save-16-june-result', [Resultcontroller::class, 'save16JuneResults']);
+
+// // saving 17 june result
+// Route::post('/save-17-june-result', [Resultcontroller::class, 'save17JuneResults']);
+// // saving 18 june result
+// Route::post('/save-18-june-result', [Resultcontroller::class, 'save18JuneResults']);
+// // saving 19 june result
+// Route::post('/save-19-june-result', [Resultcontroller::class, 'save19JuneResults']);
+// // saving 20 june result
+// Route::post('/save-20-june-result', [Resultcontroller::class, 'save20JuneResults']);
+// // saving 21 june result
+// Route::post('/save-21-june-result', [Resultcontroller::class, 'save21JuneResults']);
+// // saving 22 june result
+// Route::post('/save-22-june-result', [Resultcontroller::class, 'save22JuneResults']);
+// // saving 23 june result
+// Route::post('/save-23-june-result', [Resultcontroller::class, 'save23JuneResults']);
+// // saving 24 june result
+// Route::post('/save-24-june-result', [Resultcontroller::class, 'save24JuneResults']);
+// // saving 25 june result
+// Route::post('/save-25-june-result', [Resultcontroller::class, 'save25JuneResults']);
+// // saving 26 june result
+// Route::post('/save-26-june-result', [Resultcontroller::class, 'save26JuneResults']);

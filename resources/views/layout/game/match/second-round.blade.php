@@ -218,7 +218,7 @@
                                     <input type="number" name="austria" id="goal-austria" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/austria.png') }}" alt="austria">
-                                <span class="guest-team">Olanda</span>
+                                <span class="guest-team">Austria</span>
                             </div>
                         </li>
                         @error('poland')
@@ -306,7 +306,7 @@
                                     <input type="number" name="romania" id="goal-romania" min="0" max="20">
                                 </div>
                                 <img class="flag" src="{{ asset('images/flags/romania.png') }}" alt="romania">
-                                <span class="guest-team">Slovacchia</span>
+                                <span class="guest-team">Romania</span>
                             </div>
                         </li>
                         @error('belgium')

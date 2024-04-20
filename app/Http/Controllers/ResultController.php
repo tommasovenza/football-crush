@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-// use App\Models\GroupA;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -305,7 +304,7 @@ class ResultController extends Controller
     // Route for inserting 15 June Matches 
     public function save15JuneResults(Request $request)
     {
-        $form_fields = $request->validate([
+        $formFields = $request->validate([
             'hungary' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'switzerland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'spain' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
@@ -314,7 +313,7 @@ class ResultController extends Controller
             'albania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
 
-        if ($form_fields) {
+        if ($formFields) {
             // first match
             $score_hungary = $request->hungary;
             $score_switzerland = $request->switzerland;
@@ -591,5 +590,18 @@ class ResultController extends Controller
             }
             return redirect('/see-group-b')->with('message', 'Risultati aggiornati correttamente');
         }
+    }
+
+    // 
+    public function save16JuneResults(Request $request)
+    {
+        $formFields = $request->validate([
+            'slovenia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'denmark' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'serbia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'england' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'poland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'netherlands' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
     }
 }
