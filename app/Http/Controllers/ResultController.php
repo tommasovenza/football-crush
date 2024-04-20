@@ -191,6 +191,10 @@ class ResultController extends Controller
             abort(404);
         }
     }
+
+
+
+
     /**
      * Inserting results matches into DB
      */
@@ -296,5 +300,18 @@ class ResultController extends Controller
                 return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
             }
         }
+    }
+
+    // Route for inserting 15 June Matches 
+    public function save15JuneResults(Request $request)
+    {
+        $request->validate([
+            'hungary' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'switzerland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'spain' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'croatia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'italy' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+            'albania' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
+        ]);
     }
 }

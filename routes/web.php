@@ -133,4 +133,7 @@ Route::get('/insert-26-june-match', [ResultController::class, 'june_26_matches']
  * Inserting Real Results into DB
  *
  */
+// saving 14 june result
 Route::post('/save-14-june-result', [ResultController::class, 'storeFirstDayMatch']);
+// saving 15 june result
+Route::post('/save-15-june-result', [Resultcontroller::class, 'save15JuneResults']);
