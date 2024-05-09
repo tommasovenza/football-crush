@@ -2065,6 +2065,229 @@ class ResultController extends Controller
             'turkey' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'portugal' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
+
+        if ($formFields) {
+            $score_belgium = $request->belgium;
+            $score_romania = $request->romania;
+            $score_georgia = $request->georgia;
+            $score_czech = $request->czech;
+            $score_turkey = $request->turkey;
+            $score_portugal = $request->portugal;
+
+            // first match
+            if ($score_belgium > $score_romania) {
+                // belgium wins
+                DB::table('group_e')->where([
+                    'team_name' => 'belgio'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_belgium),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_romania),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_belgium - $score_romania)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // romania loose
+                DB::table('group_e')->where([
+                    'team_name' => 'romania'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_romania),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_belgium),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_romania - $score_belgium)),
+                ]);
+            } else if ($score_belgium < $score_romania) {
+                // romania wins
+                DB::table('group_e')->where([
+                    'team_name' => 'romania'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_romania),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_belgium),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_romania - $score_belgium)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // belgium loose
+                DB::table('group_e')->where([
+                    'team_name' => 'belgio'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_belgium),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_romania),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_belgium - $score_romania)),
+                ]);
+            } else {
+                // draw
+                DB::table('group_e')->where([
+                    'team_name' => 'belgio'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_belgium),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_romania),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_belgium - $score_romania)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+
+                DB::table('group_e')->where([
+                    'team_name' => 'romania'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_romania),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_belgium),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_romania - $score_belgium)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+            }
+
+            // second match
+            if ($score_georgia > $score_czech) {
+                // georgia wins
+                DB::table('group_f')->where([
+                    'team_name' => 'georgia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_georgia),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_czech),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_georgia - $score_czech)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // czech loose
+                DB::table('group_f')->where([
+                    'team_name' => 'rep. ceca'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_czech),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_georgia),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_czech - $score_georgia)),
+                ]);
+            } else if ($score_georgia < $score_czech) {
+                // czech wins
+                DB::table('group_f')->where([
+                    'team_name' => 'rep. ceca'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_czech),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_georgia),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_czech - $score_georgia)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // georgia loose
+                DB::table('group_f')->where([
+                    'team_name' => 'georgia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_georgia),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_czech),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_georgia - $score_czech)),
+                ]);
+                // georgia loose
+            } else {
+                // draw
+                DB::table('group_f')->where([
+                    'team_name' => 'georgia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_georgia),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_czech),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_georgia - $score_czech)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+
+                DB::table('group_f')->where([
+                    'team_name' => 'rep. ceca'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_czech),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_georgia),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_czech - $score_georgia)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+
+                // third match
+                if ($score_turkey > $score_portugal) {
+                    // turkey wins
+                    DB::table('group_f')->where([
+                        'team_name' => 'turchia'
+                    ])->update([
+                        'matches_played' => DB::raw('matches_played + 1'),
+                        'wins' => DB::raw('wins + 1'),
+                        'goals_scored' => DB::raw('goals_scored + ' . $score_turkey),
+                        'goals_conceded' => DB::raw('goals_conceded + ' . $score_portugal),
+                        'goal_difference' => DB::raw('goal_difference + ' . ($score_turkey - $score_portugal)),
+                        'points' => DB::raw('points + 3'),
+                    ]);
+                    // portugal loose
+                    DB::table('group_f')->where([
+                        'team_name' => 'portogallo'
+                    ])->update([
+                        'matches_played' => DB::raw('matches_played + 1'),
+                        'losses' => DB::raw('losses + 1'),
+                        'goals_scored' => DB::raw('goals_scored + ' . $score_portugal),
+                        'goals_conceded' => DB::raw('goals_conceded + ' . $score_turkey),
+                        'goal_difference' => DB::raw('goal_difference + ' . ($score_portugal - $score_turkey)),
+                    ]);
+                } else if ($score_turkey < $score_portugal) {
+
+                    // dd('portogallo vince');
+                    // portugal wins
+                    DB::table('group_f')->where([
+                        'team_name' => 'portogallo'
+                    ])->update([
+                        'matches_played' => DB::raw('matches_played + 1'),
+                        'wins' => DB::raw('wins + 1'),
+                        'goals_scored' => DB::raw('goals_scored + ' . $score_portugal),
+                        'goals_conceded' => DB::raw('goals_conceded + ' . $score_turkey),
+                        'goal_difference' => DB::raw('goal_difference + ' . ($score_portugal - $score_turkey)),
+                        'points' => DB::raw('points + 3'),
+                    ]);
+                    // turkey loose
+                    DB::table('group_f')->where([
+                        'team_name' => 'turchia'
+                    ])->update([
+                        'matches_played' => DB::raw('matches_played + 1'),
+                        'losses' => DB::raw('losses + 1'),
+                        'goals_scored' => DB::raw('goals_scored + ' . $score_turkey),
+                        'goals_conceded' => DB::raw('goals_conceded + ' . $score_portugal),
+                        'goal_difference' => DB::raw('goal_difference + ' . ($score_turkey - $score_portugal)),
+                    ]);
+                } else {
+                    // draw
+                    DB::table('group_f')->where([
+                        'team_name' => 'turchia'
+                    ])->update([
+                        'matches_played' => DB::raw('matches_played + 1'),
+                        'draws' => DB::raw('draws + 1'),
+                        'goals_scored' => DB::raw('goals_scored + ' . $score_turkey),
+                        'goals_conceded' => DB::raw('goals_conceded + ' . $score_portugal),
+                        'goal_difference' => DB::raw('goal_difference + ' . ($score_turkey - $score_portugal)),
+                        'points' => DB::raw('points + 1'),
+                    ]);
+
+                    DB::table('group_f')->where([
+                        'team_name' => 'portogallo'
+                    ])->update([
+                        'matches_played' => DB::raw('matches_played + 1'),
+                        'draws' => DB::raw('draws + 1'),
+                        'goals_scored' => DB::raw('goals_scored + ' . $score_portugal),
+                        'goals_conceded' => DB::raw('goals_conceded + ' . $score_turkey),
+                        'goal_difference' => DB::raw('goal_difference + ' . ($score_portugal - $score_turkey)),
+                        'points' => DB::raw('points + 1'),
+                    ]);
+                }
+                return redirect('/see-group-f')->with('message', 'Risultati aggiornati correttamente');
+            }
+        }
     }
 
     public function save23JuneResults(Request $request)
@@ -2075,6 +2298,13 @@ class ResultController extends Controller
             'scotland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'hungary' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
+
+        if ($formFields) {
+            $score_switzerland = $request->switzerland;
+            $score_germany = $request->germany;
+            $score_scotland = $request->scotland;
+            $score_hungary = $request->hungary;
+        }
     }
 
     public function save24JuneResults(Request $request)
@@ -2085,6 +2315,13 @@ class ResultController extends Controller
             'croatia' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'italy' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
+
+        if ($formFields) {
+            $score_albania = $request->albania;
+            $score_spain = $request->spain;
+            $score_croatia = $request->croatia;
+            $score_italy = $request->italy;
+        }
     }
 
     public function save25JuneResults(Request $request)
@@ -2099,6 +2336,17 @@ class ResultController extends Controller
             'france' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'poland' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
+
+        if ($formFields) {
+            $score_england = $request->england;
+            $score_slovenia = $request->slovenia;
+            $score_denmark = $request->denmark;
+            $score_serbia = $request->serbia;
+            $score_netherlands = $request->netherlands;
+            $score_austria = $request->austria;
+            $score_france = $request->france;
+            $score_poland = $request->poland;
+        }
     }
 
     public function save26JuneResults(Request $request)
@@ -2113,5 +2361,16 @@ class ResultController extends Controller
             'czech' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
             'turkey' => 'required|numeric|between:0,20|regex:/^(?!0\d)\d{1,2}$/',
         ]);
+
+        if ($formFields) {
+            $score_slovakia = $request->slovakia;
+            $score_romania = $request->romania;
+            $score_ukraine = $request->ukraine;
+            $score_belgium = $request->belgium;
+            $score_georgia = $request->georgia;
+            $score_portugal = $request->portugal;
+            $score_czech = $request->czech;
+            $score_turkey = $request->turkey;
+        }
     }
 }
