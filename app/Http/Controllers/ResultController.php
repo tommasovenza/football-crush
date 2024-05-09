@@ -2461,6 +2461,147 @@ class ResultController extends Controller
             $score_spain = $request->spain;
             $score_croatia = $request->croatia;
             $score_italy = $request->italy;
+
+            // first match
+            if ($score_albania > $score_spain) {
+                // albania wins
+                DB::table('group_b')->where([
+                    'team_name' => 'albania'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_albania),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_spain),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_albania - $score_spain)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // spain loose
+                DB::table('group_b')->where([
+                    'team_name' => 'spagna'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_spain),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_albania),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_spain - $score_albania)),
+                ]);
+            } else if ($score_albania < $score_spain) {
+                // spain wins
+                DB::table('group_b')->where([
+                    'team_name' => 'spagna'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_spain),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_albania),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_spain - $score_albania)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // albania loose
+                DB::table('group_b')->where([
+                    'team_name' => 'albania'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_albania),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_spain),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_albania - $score_spain)),
+                ]);
+            } else {
+                // draw
+                DB::table('group_b')->where([
+                    'team_name' => 'albania'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_albania),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_spain),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_albania - $score_spain)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+
+                DB::table('group_b')->where([
+                    'team_name' => 'spagna'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_spain),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_albania),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_spain - $score_albania)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+            }
+
+            // Second match
+            if ($score_croatia > $score_italy) {
+                // croatia wins
+                DB::table('group_b')->where([
+                    'team_name' => 'croazia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_croatia),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_italy),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_croatia - $score_italy)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // italy loose
+                DB::table('group_b')->where([
+                    'team_name' => 'italia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_italy),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_croatia),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_italy - $score_croatia)),
+                ]);
+            } else if ($score_croatia < $score_italy) {
+                // italy wins
+                DB::table('group_b')->where([
+                    'team_name' => 'italia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'wins' => DB::raw('wins + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_italy),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_croatia),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_italy - $score_croatia)),
+                    'points' => DB::raw('points + 3'),
+                ]);
+                // croatia loose
+                DB::table('group_b')->where([
+                    'team_name' => 'croazia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'losses' => DB::raw('losses + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_croatia),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_italy),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_croatia - $score_italy)),
+                ]);
+            } else {
+                // draw
+                DB::table('group_b')->where([
+                    'team_name' => 'croazia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_croatia),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_italy),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_croatia - $score_italy)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+
+                DB::table('group_b')->where([
+                    'team_name' => 'italia'
+                ])->update([
+                    'matches_played' => DB::raw('matches_played + 1'),
+                    'draws' => DB::raw('draws + 1'),
+                    'goals_scored' => DB::raw('goals_scored + ' . $score_italy),
+                    'goals_conceded' => DB::raw('goals_conceded + ' . $score_croatia),
+                    'goal_difference' => DB::raw('goal_difference + ' . ($score_italy - $score_croatia)),
+                    'points' => DB::raw('points + 1'),
+                ]);
+            }
+            return redirect('/see-group-b')->with('message', 'Risultati aggiornati correttamente!');
         }
     }
 
