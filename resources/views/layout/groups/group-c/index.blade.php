@@ -8,6 +8,15 @@
 <div class="container">
 
     <h1>Girone C</h1>
+    <div class="group-header mb-4">
+        <div class="group-prev">
+            <a href="{{ route('group-b')}}"><i class="fa fa-chevron-left" aria-hidden="true"></i> Girone B</a>
+        </div>
+        {{-- Navigation Link --}}
+        <div class="group-next">
+            <a href="{{ route('group-d')}}">Girone D <i class="fa fa-chevron-right" aria-hidden="true"></i></a> 
+        </div>
+    </div>
     <table>
         <thead>
             <tr>
