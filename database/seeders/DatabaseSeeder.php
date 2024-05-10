@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
             GroupDSeeder::class,
             GroupESeeder::class,
             GroupFSeeder::class,
+            MatchesPlayedSeeder::class,
         ]);
     }
 }
