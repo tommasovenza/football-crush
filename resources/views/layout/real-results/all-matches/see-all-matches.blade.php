@@ -7,7 +7,8 @@
 @section('content')
     <div class="container">
         <div class="first-day">
-            <ul>
+            {{-- {{ $match->played === true ? 'd-none' : '' }} --}}
+            {{-- <ul>
                 <li class="mb-2"><a href="{{ route('insert-first-match') }}">Prima Sfida</a></li>
                 <li class="mb-2"><a href="{{ route('15-june-matches') }}">15 Giugno</a></li>
                 <li class="mb-2"><a href="{{ route('16-june-matches') }}">16 Giugno</a></li>
@@ -21,6 +22,20 @@
                 <li class="mb-2"><a href="{{ route('24-june-matches') }}">24 Giugno</a></li>
                 <li class="mb-2"><a href="{{ route('25-june-matches') }}">25 Giugno</a></li>
                 <li class="mb-2"><a href="{{ route('26-june-matches') }}">26 Giugno</a></li>
+            </ul> --}}
+
+            <ul>
+                {{-- @foreach ($matches as $index => $match) --}}
+                @for ($i = 0; $i < count($matches); $i++)
+                    @php
+                        $counter = 0;
+                        $counter = $i + 14;
+                    @endphp
+                    @if($matches[$i]->played !== 'true')
+                        <li class="mb-2"><a href="{{ route("{$counter}-june-matches") }}">{{$matches[$i]->match}}</a></li>
+                    @endif
+                @endfor
+                {{-- @endforeach --}}
             </ul>
         </div>
     </div>

@@ -86,7 +86,7 @@ Route::get('/play-third-round', [ThirdRoundController::class, 'play_third_match'
 // Route for inserting real results from admin
 Route::get('/index-matches', [ResultController::class, 'see_all_matches'])->name('index-matches');
 // First form for inserting real result => this case 14 June
-Route::get('/insert-first-match', [ResultController::class, 'insert_first_match'])->name('insert-first-match');
+Route::get('/insert-first-match', [ResultController::class, 'insert_first_match'])->name('14-june-matches');
 // 15th June Matches
 Route::get('/insert-15-june-match', [ResultController::class, 'june_15_matches'])->name('15-june-matches');
 // 16 June Matches

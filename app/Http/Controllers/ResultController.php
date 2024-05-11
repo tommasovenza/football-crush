@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PlayedMatch;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -13,8 +14,12 @@ class ResultController extends Controller
         $allowedEmail = 'tommasovenza@gmail.com';
 
         if (auth()->check() && auth()->user()->email === $allowedEmail) {
+
+            $matches = PlayedMatch::all();
+            // dd($matches);
+
             // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
-            return view('layout.real-results.all-matches.see-all-matches');
+            return view('layout.real-results.all-matches.see-all-matches', compact('matches'));
         } else {
             // Restituisci un errore 404 se l'utente non è autorizzato
             abort(404);
@@ -239,7 +244,7 @@ class ResultController extends Controller
                     'points' => 0,
                 ]);
 
-                return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
+                // return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
             } elseif ($score_germany < $score_scotland) {
                 // $winner = 'scozia';
                 DB::table('group_a')->where([
@@ -268,7 +273,7 @@ class ResultController extends Controller
                     'goal_difference' => $score_germany - $score_scotland,
                     'points' => 0,
                 ]);
-                return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
+                // return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
             } else {
                 // $draw
                 DB::table('group_a')->where([
@@ -296,8 +301,13 @@ class ResultController extends Controller
                     'goal_difference' => $score_germany - $score_scotland,
                     'points' => 1,
                 ]);
-                return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
             }
+
+            DB::table('played_matches')->where([
+                'match' => '14June',
+            ])->update(['played' => 'true']);
+
+            return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
         }
     }
 
@@ -588,6 +598,11 @@ class ResultController extends Controller
                     'points' => 1,
                 ]);
             }
+
+            DB::table('played_matches')->where([
+                'match' => '15June',
+            ])->update(['played' => 'true']);
+
             return redirect('/see-group-b')->with('message', 'Risultati aggiornati correttamente');
         }
     }
@@ -867,6 +882,10 @@ class ResultController extends Controller
                     'points' => 1,
                 ]);
             }
+
+            DB::table('played_matches')->where([
+                'match' => '16June',
+            ])->update(['played' => 'true']);
 
             return redirect('/see-group-c')->with('message', 'Risultati aggiornati correttamente');
         }
@@ -1154,6 +1173,12 @@ class ResultController extends Controller
                     'points' => 1,
                 ]);
             }
+
+
+            DB::table('played_matches')->where([
+                'match' => '17June',
+            ])->update(['played' => 'true']);
+
             return redirect('/see-group-e')->with('message', 'Risultati aggiornati correttamente');
         }
     }
@@ -1345,6 +1370,11 @@ class ResultController extends Controller
                     'points' => 1,
                 ]);
             }
+
+            DB::table('played_matches')->where([
+                'match' => '18June',
+            ])->update(['played' => 'true']);
+
             return redirect('/see-group-f')->with('message', 'Risultati aggiornati correttamente');
         }
     }
@@ -1583,6 +1613,10 @@ class ResultController extends Controller
                 ]);
             }
 
+            DB::table('played_matches')->where([
+                'match' => '19June',
+            ])->update(['played' => 'true']);
+
             return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
         }
     }
@@ -1816,6 +1850,10 @@ class ResultController extends Controller
                     'points' => DB::raw('points + 1'),
                 ]);
             }
+
+            DB::table('played_matches')->where([
+                'match' => '20June',
+            ])->update(['played' => 'true']);
 
             return redirect('/see-group-c')->with('message', 'Risultati aggiornati correttamente');
         }
@@ -2051,6 +2089,11 @@ class ResultController extends Controller
                     'points' => DB::raw('points + 1'),
                 ]);
             }
+
+            DB::table('played_matches')->where([
+                'match' => '21June',
+            ])->update(['played' => 'true']);
+
             return redirect('/see-group-d')->with('message', 'Risultati aggiornati correttamente');
         }
     }
@@ -2285,8 +2328,13 @@ class ResultController extends Controller
                         'points' => DB::raw('points + 1'),
                     ]);
                 }
-                return redirect('/see-group-f')->with('message', 'Risultati aggiornati correttamente');
             }
+
+            DB::table('played_matches')->where([
+                'match' => '22June',
+            ])->update(['played' => 'true']);
+
+            return redirect('/see-group-f')->with('message', 'Risultati aggiornati correttamente');
         }
     }
 
@@ -2442,6 +2490,10 @@ class ResultController extends Controller
                     'points' => DB::raw('points + 1'),
                 ]);
             }
+
+            DB::table('played_matches')->where([
+                'match' => '23June',
+            ])->update(['played' => 'true']);
 
             return redirect('/see-group-a')->with('message', 'Risultati aggiornati correttamente');
         }
@@ -2601,6 +2653,11 @@ class ResultController extends Controller
                     'points' => DB::raw('points + 1'),
                 ]);
             }
+
+            DB::table('played_matches')->where([
+                'match' => '24June',
+            ])->update(['played' => 'true']);
+
             return redirect('/see-group-b')->with('message', 'Risultati aggiornati correttamente!');
         }
     }
@@ -2906,6 +2963,11 @@ class ResultController extends Controller
                 'points' => DB::raw('points + 1'),
             ]);
         }
+
+        DB::table('played_matches')->where([
+            'match' => '25June',
+        ])->update(['played' => 'true']);
+
         return redirect('/see-group-d')->with('message', 'Risultati aggiornati correttamente');
     }
 
@@ -3212,6 +3274,11 @@ class ResultController extends Controller
                 ]);
             }
         }
+
+        DB::table('played_matches')->where([
+            'match' => '26June',
+        ])->update(['played' => 'true']);
+
         return redirect('/see-group-f')->with('message', 'Risultati aggiornati correttamente');
     }
 }

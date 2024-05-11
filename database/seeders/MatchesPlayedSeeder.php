@@ -18,7 +18,7 @@ class MatchesPlayedSeeder extends Seeder
         for ($i = 0; $i < 13; $i++) {
             # code...
             $new_played_match = new PlayedMatch();
-            $new_played_match->match = $i + 14 . ' June';
+            $new_played_match->match = $i + 14 . 'June';
             $new_played_match->save();
         }
     }
