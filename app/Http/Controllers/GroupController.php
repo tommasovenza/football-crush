@@ -8,7 +8,7 @@ use App\Models\GroupC;
 use App\Models\GroupD;
 use App\Models\GroupE;
 use App\Models\GroupF;
-use Illuminate\Http\Request;
+// use Illuminate\Http\Request;
 
 class GroupController extends Controller
 {
@@ -18,7 +18,8 @@ class GroupController extends Controller
         // Insert data order by point
         $data_group_a = GroupA::query()
             ->orderBy('points', 'desc')
-            ->orderBy('goal_difference', 'desc')
+            ->orderByRaw('COALESCE(goal_difference, 0) DESC')
+            ->orderByRaw('COALESCE(goals_scored, 0) DESC')
             ->get();
         // return view
         return view('layout.groups.group-a.index', compact('data_group_a'));
@@ -28,7 +29,8 @@ class GroupController extends Controller
     {
         $data_group_b = GroupB::query()
             ->orderBy('points', 'desc')
-            ->orderBy('goal_difference', 'desc')
+            ->orderByRaw('COALESCE(goal_difference, 0) DESC')
+            ->orderByRaw('COALESCE(goals_scored, 0) DESC')
             ->get();
         // return
         return view('layout.groups.group-b.index', compact('data_group_b'));
@@ -38,7 +40,8 @@ class GroupController extends Controller
     {
         $data_group_c = GroupC::query()
             ->orderBy('points', 'desc')
-            ->orderBy('goal_difference', 'desc')
+            ->orderByRaw('COALESCE(goal_difference, 0) DESC')
+            ->orderByRaw('COALESCE(goals_scored, 0) DESC')
             ->get();
         // return view
         return view('layout.groups.group-c.index', compact('data_group_c'));
@@ -48,7 +51,8 @@ class GroupController extends Controller
     {
         $data_group_d = GroupD::query()
             ->orderBy('points', 'desc')
-            ->orderBy('goal_difference', 'desc')
+            ->orderByRaw('COALESCE(goal_difference, 0) DESC')
+            ->orderByRaw('COALESCE(goals_scored, 0) DESC')
             ->get();
         // return view
         return view('layout.groups.group-d.index', compact('data_group_d'));
@@ -58,7 +62,8 @@ class GroupController extends Controller
     {
         $data_group_e = GroupE::query()
             ->orderBy('points', 'desc')
-            ->orderBy('goal_difference', 'desc')
+            ->orderByRaw('COALESCE(goal_difference, 0) DESC')
+            ->orderByRaw('COALESCE(goals_scored, 0) DESC')
             ->get();
         // return view
         return view('layout.groups.group-e.index', compact('data_group_e'));
@@ -68,7 +73,8 @@ class GroupController extends Controller
     {
         $data_group_f = GroupF::query()
             ->orderBy('points', 'desc')
-            ->orderBy('goal_difference', 'desc')
+            ->orderByRaw('COALESCE(goal_difference, 0) DESC')
+            ->orderByRaw('COALESCE(goals_scored, 0) DESC')
             ->get();
         // return view
         return view('layout.groups.group-f.index', compact('data_group_f'));
