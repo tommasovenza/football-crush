@@ -35,9 +35,15 @@
                         <li>
                             <a href="{{ route('team-groups') }}">I gironi</a>
                         </li>
+                        <li>
+                            <a href="{{ route('scoreboard') }}">Il tabellone</a>
+                        </li>
                     @if (auth()->user()->email === 'tommasovenza@gmail.com') 
                         <li>
                             <a href="{{ route('index-matches') }}">Inserisci i risultati reali</a>
+                        </li>
+                        <li>
+                            <a href="{{ route('real-scoreboard') }}">Il tabellone composto</a>
                         </li>
                     @endif
                         <li>

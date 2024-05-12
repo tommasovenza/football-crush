@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CreateRealScoreboard;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\GroupController;
@@ -22,10 +23,18 @@ Route::get('/rules', function () {
     return view('layout.other-pages.rules');
 })->name('rules');
 
-// 
+// Team group
 Route::get('/team-groups', function () {
     return view('layout.other-pages.groups');
 })->name('team-groups');
+
+// Route that show scoreboard
+Route::get('/scoreboard', function () {
+    return view('layout.other-pages.scoreboard');
+})->name('scoreboard');
+
+
+
 
 
 Route::get('/see-group-a', [GroupController::class, 'show_group_a'])->name('group-a');
@@ -142,3 +151,6 @@ Route::post('/save-24-june-result', [Resultcontroller::class, 'save24JuneResults
 Route::post('/save-25-june-result', [Resultcontroller::class, 'save25JuneResults']);
 // saving 26 june result
 Route::post('/save-26-june-result', [Resultcontroller::class, 'save26JuneResults']);
+
+
+Route::get('/real-scoreboard', [CreateRealScoreboard::class, 'getTableData'])->name('real-scoreboard');
