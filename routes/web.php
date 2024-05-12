@@ -154,3 +154,5 @@ Route::post('/save-26-june-result', [Resultcontroller::class, 'save26JuneResults
 
 
 Route::get('/real-scoreboard', [CreateRealScoreboard::class, 'getTableData'])->name('real-scoreboard');
+
+Route::get('/see-best-thirds', [CreateRealScoreboard::class, 'rankingBestThird'])->name('best-thirds');

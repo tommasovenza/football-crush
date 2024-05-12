@@ -36,7 +36,7 @@
                             <a href="{{ route('team-groups') }}">I gironi</a>
                         </li>
                         <li>
-                            <a href="{{ route('scoreboard') }}">Il tabellone</a>
+                            <a href="{{ route('best-thirds')}}">see-best-thirds</a>
                         </li>
                     @if (auth()->user()->email === 'tommasovenza@gmail.com') 
                         <li>
@@ -60,6 +60,7 @@
                     @else
                         <li><a href="{{ route('rules') }}">Le regole</a></li>
                         <li><a href="{{ route('team-groups') }}">I gironi</a></li>
+                        <li><a href="{{ route('scoreboard') }}">Il tabellone</a></li>
                         <li><a href="{{ route('register') }}">Sign In</a></li>
                         <li><a href="{{ route('login' )}}">Login</a></li>
                     @endauth
