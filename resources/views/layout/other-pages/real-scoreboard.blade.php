@@ -52,9 +52,17 @@ Il tabellone
         <tr>
             <td></td>
             {{-- first team group b --}}
-            <td colspan="2" style="background-color:#f9f9f9;padding:0 2px;border:1px solid #aaa;border-top-width:1px">{{ $first_group_b->team_name }}
+            <td colspan="2" style="background-color:#f9f9f9;padding:0 2px;border:1px solid #aaa;border-top-width:1px">
+                <div class="flex justify-items-center items-center">
+                    <img style="width: 100%; height: 22px; object-fit: contain;" src="{{ asset("/images/flags/{$first_group_b->team_name}.png")}}" alt="{{ $first_group_b->team_name }}" /> <div class="name">{{ ucfirst($first_group_b->team_name) }}</div>
+                </div>
             </td>
             <td style="text-align:center;background-color:#f9f9f9;border-color:#aaa;border-style:solid;border-top-width:1px;border-left-width:0;border-right-width:1px;border-bottom-width:1px">
+                {{-- <form action="" class="form">
+                    <div class="input-goal">
+                        <input type="number" name="" id="" class="input-goal">
+                    </div>
+                </form> --}}
             </td>
             <td style="border-style:solid;border-width:0;border-color:black;border-bottom-width:2px"></td>
             <td colspan="5" style="border-style:solid;border-width:0;border-color:black"></td>
