@@ -15,11 +15,11 @@ class ResultController extends Controller
 
         if (auth()->check() && auth()->user()->email === $allowedEmail) {
 
-            $matches = PlayedMatch::all();
-            // dd($matches);
+            // $matches = PlayedMatch::all();
+            $to_play_matches = PlayedMatch::where('played', '=', 'false')->get();
 
             // L'utente è autenticato e ha l'email corretta, quindi può accedere alla route
-            return view('layout.real-results.all-matches.see-all-matches', compact('matches'));
+            return view('layout.real-results.all-matches.see-all-matches', compact('to_play_matches'));
         } else {
             // Restituisci un errore 404 se l'utente non è autorizzato
             abort(404);

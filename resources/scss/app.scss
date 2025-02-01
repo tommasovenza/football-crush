@@ -1,13 +1,16 @@
 /* Tailwind CSS Includes */
-@import "tailwindcss/base";
-@import "tailwindcss/components";
-@import "tailwindcss/utilities";
+@use "tailwindcss/base";
+@use "tailwindcss/components";
+@use "tailwindcss/utilities";
 
-/* Font Awesome Includes */
-@import '@fortawesome/fontawesome-free/css/fontawesome.css';
-@import '@fortawesome/fontawesome-free/css/regular.css';
-@import '@fortawesome/fontawesome-free/css/solid.css';
-@import '@fortawesome/fontawesome-free/css/brands.css';
+/* CSS Includes */
+@use './partials/header';
+@use './partials/main';
+@use './partials/footer';
+@use './partials/first-round';
+@use './partials/rules';
+@use './partials/team-groups';
+@use './partials/groups_styles';
 
 :root {
     --primary-color: #DDFA4F;
@@ -18,13 +21,10 @@
     --border-color: #387f4e;
 }
 
-/* CSS Includes */
-@import './partials/header';
-@import './partials/main';
-@import './partials/footer';
-@import './partials/first-round';
-@import './partials/rules';
-@import './partials/team-groups';
-@import './partials/groups_styles';
+/* Font Awesome Includes */
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/regular.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
+@import '@fortawesome/fontawesome-free/css/brands.css';
 
 
