@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="mx-4">
-  <div class="bg-gray-50 border border-blue-950 p-10 rounded max-w-xl mx-auto mt-24">
+  <div class="bg-gray-50 border border-blue-950 p-10 rounded-sm max-w-xl mx-auto mt-24">
     <header class="text-center">
         <h2 class="text-2xl font-bold uppercase mb-1">
             Reset Password Form
@@ -43,7 +43,7 @@
           id="reset-password-input" 
           name="email" 
           placeholder="Insert an email for resetting password" 
-          class="w-full px-4 py-2 border rounded focus:ring focus:ring-blue-300 focus:outline-none"
+          class="w-full px-4 py-2 border rounded-sm focus:ring focus:ring-blue-300 focus:outline-hidden"
           {{-- value="" --}}
         >
         {{-- @error('reset-password')
@@ -52,7 +52,7 @@
       </div>
           
       <div class="flex items-center justify-between">
-        <button type="submit" name="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 focus:outline-none">
+        <button type="submit" name="submit" class="bg-blue-500 text-white px-4 py-2 rounded-sm hover:bg-blue-600 focus:outline-hidden">
           Reset password
         </button>
         <a href="/login" class="text-blue-500 hover:underline">Back</a>

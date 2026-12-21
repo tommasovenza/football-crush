@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<div class="bg-gray-50 border border-gray-200 p-10 rounded max-w-lg mx-auto mt-6">
+<div class="bg-gray-50 border border-gray-200 p-10 rounded-sm max-w-lg mx-auto mt-6">
     <header class="text-center">
         <h2 class="text-2xl font-bold uppercase mb-1">
             Register
@@ -22,7 +22,7 @@
             </label>
             <input
                 type="text"
-                class="border border-gray-200 rounded p-2 w-full"
+                class="border border-gray-200 rounded-sm p-2 w-full"
                 name="name"
                 value="{{ old('name') }}"
             />
@@ -37,7 +37,7 @@
             >
             <input
                 type="email"
-                class="border border-gray-200 rounded p-2 w-full"
+                class="border border-gray-200 rounded-sm p-2 w-full"
                 name="email"
                 value="{{ old('email') }}"
             />
@@ -55,7 +55,7 @@
             </label>
             <input
                 type="password"
-                class="border border-gray-200 rounded p-2 w-full"
+                class="border border-gray-200 rounded-sm p-2 w-full"
                 name="password"
                 value="{{ old('password') }}"
             />
@@ -73,7 +73,7 @@
             </label>
             <input
                 type="password"
-                class="border border-gray-200 rounded p-2 w-full"
+                class="border border-gray-200 rounded-sm p-2 w-full"
                 name="password_confirmation"
                 value="{{ old('password_confirmation') }}"
             />
@@ -85,7 +85,7 @@
         <div class="mb-6">
             <button
                 type="submit"
-                class="bg-blue-600 text-white rounded py-2 px-4 hover:bg-blue-800"
+                class="bg-blue-600 text-white rounded-sm py-2 px-4 hover:bg-blue-800"
             >
                 Sign Up
             </button>

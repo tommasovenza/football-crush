@@ -6,7 +6,7 @@
 
 @section('content')
 <div class="mx-4">
-    <div class="bg-gray-50 border border-blue-950 p-10 rounded max-w-xl mx-auto mt-24">
+    <div class="bg-gray-50 border border-blue-950 p-10 rounded-sm max-w-xl mx-auto mt-24">
         <header class="text-center">
             <h2 class="text-2xl font-bold uppercase mb-1">
                 New Password Form
@@ -44,7 +44,7 @@
                 type="email" 
                 name="email" 
                 placeholder="Insert an email" 
-                class="w-full px-4 py-2 border rounded focus:ring focus:ring-blue-300 focus:outline-none"
+                class="w-full px-4 py-2 border rounded-sm focus:ring focus:ring-blue-300 focus:outline-hidden"
                 {{-- value="" --}}
               >
              {{-- @error('reset-password')
@@ -56,7 +56,7 @@
                 type="password"
                 name="password" 
                 placeholder="Insert password" 
-                class="w-full px-4 py-2 border rounded focus:ring focus:ring-blue-300 focus:outline-none"
+                class="w-full px-4 py-2 border rounded-sm focus:ring focus:ring-blue-300 focus:outline-hidden"
                 {{-- value="" --}}
               >
               <label for="input-password-confirmation" class="block text-gray-700 font-medium">Insert Password Confirmation</label>
@@ -65,13 +65,13 @@
                 type="password" 
                 name="password_confirmation" 
                 placeholder="Insert password" 
-                class="w-full px-4 py-2 border rounded focus:ring focus:ring-blue-300 focus:outline-none"
+                class="w-full px-4 py-2 border rounded-sm focus:ring focus:ring-blue-300 focus:outline-hidden"
                 {{-- value="" --}}
               >
             </div>
                 
             <div class="flex items-center justify-between">
-              <button type="submit" name="submit" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 focus:outline-none">
+              <button type="submit" name="submit" class="bg-blue-500 text-white px-4 py-2 rounded-sm hover:bg-blue-600 focus:outline-hidden">
                 Reset password
               </button>
               <a href="/login" class="text-blue-500 hover:underline">Back</a>
