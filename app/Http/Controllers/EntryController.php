@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Stage;
 use App\Exceptions\TooManyEntriesException;
 use App\Http\Requests\StoreEntryRequest;
 use App\Models\Entry;
@@ -55,6 +56,19 @@ class EntryController extends Controller
     {
         abort_unless($entry->user_id === auth()->id(), 403);
 
-        return view('entries.groups', ['entry' => $entry->load('tournament')]);
+        $groups = $entry->tournament->groups()
+            ->with(['matches' => fn ($q) => $q->where('stage', Stage::Group)
+                ->with(['homeTeam', 'awayTeam'])
+                ->orderBy('kickoff_at')])
+            ->orderBy('name')
+            ->get();
+
+        $predictions = $entry->predictions()->get()->keyBy('match_id');
+
+        return view('entries.groups', [
+            'entry' => $entry->load('tournament'),
+            'groups' => $groups,
+            'predictions' => $predictions,
+        ]);
     }
 }
