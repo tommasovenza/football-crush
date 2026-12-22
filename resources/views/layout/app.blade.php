@@ -28,8 +28,8 @@
     <header class="site-header sticky top-0 z-40 bg-navy text-white shadow-md">
         <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
             <a href="/" class="flex items-center gap-2 font-bold" aria-label="Football Crush, home">
-                <img src="{{ asset('icon-192.png') }}" alt="" class="h-9 w-9 shrink-0">
-                <span class="text-lg font-bold italic tracking-tight"><span class="text-white">Football</span> <span class="text-gold">Crush</span></span>
+                <img src="{{ asset('icon-192.png') }}" alt="" class="h-10 w-10 object-contain shrink-0">
+                <span class="whitespace-nowrap text-lg font-bold italic leading-none tracking-tight"><span class="text-white">Football</span> <span class="text-gold">Crush</span></span>
             </a>
 
             {{-- Desktop --}}
