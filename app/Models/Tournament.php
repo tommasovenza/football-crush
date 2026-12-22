@@ -38,6 +38,16 @@ class Tournament extends Model
         return $this->hasMany(Entry::class);
     }
 
+    /** Tornei in cui ora si possono creare schedine. */
+    public function scopeAcceptingEntries($query)
+    {
+        $query->whereIn('slug', config('football.open_tournaments'));
+
+        if (! config('football.ignore_deadline')) {
+            $query->where(fn ($q) => $q->whereNull('predictions_close_at')->orWhere('predictions_close_at', '>', now()));
+        }
+    }
+
     public function predictionsAreOpen(): bool
     {
         return $this->predictions_close_at === null || now()->lt($this->predictions_close_at);

@@ -7,6 +7,6 @@
 @section('content')
     <div class="container">
         <h1 class="text-lg">Ciao {{ auth()->user()->name }}</h1>
-        <p>Il nuovo gioco è in arrivo: a breve potrai compilare le tue schedine.</p>
+        <a href="{{ route('entries.create') }}" class="mt-4 inline-block rounded-lg bg-gold px-4 py-3 font-bold text-navy">Crea pronostico</a>
     </div>
 @endsection
