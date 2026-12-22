@@ -31,8 +31,9 @@
                         @php($isWin = $entry->type === \App\Enums\EntryType::Win)
                         @php($total = $tournament->matches_count)
                         @php($percent = $total ? round($entry->predictions_count / $total * 100) : 0)
-                        <li class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-                            <div class="flex">
+                        <li>
+                            <a href="{{ route('entries.groups', $entry) }}"
+                               class="flex overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-gold hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gold">
                                 <div class="w-2 shrink-0 {{ $isWin ? 'bg-pitch' : 'bg-navy' }}"></div>
                                 <div class="flex-1 p-4">
                                     <div class="flex items-start justify-between gap-3">
@@ -64,7 +65,7 @@
                                         </div>
                                     </dl>
                                 </div>
-                            </div>
+                            </a>
                         </li>
                     @endforeach
                 </ul>

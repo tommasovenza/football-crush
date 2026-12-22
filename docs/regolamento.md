@@ -30,7 +30,7 @@ Per ogni partita si mette il risultato, per esempio 2-1.
 - Pronostico 1-1, finisce 2-1: gol di una squadra giusti (3) = **3 punti**.
 - Pronostico 2-0, finisce 2-0: **30 punti**.
 
-Dai risultati pronosticati escono le **classifiche dei gironi** della schedina, ordinate per punti, differenza reti, gol fatti. A parità totale vale l'ordine scelto dal giocatore.
+Dai risultati pronosticati escono le **classifiche dei gironi** della schedina, ordinate per punti, differenza reti, gol fatti. A parità di punti decidono i criteri ufficiali del torneo (UEFA per gli Europei, FIFA per i Mondiali), poi il ranking FIFA, poi l'ordine alfabetico.
 
 Passano le prime classificate di ogni girone e, se il torneo lo prevede, le migliori terze. Il formato dipende dal torneo:
 

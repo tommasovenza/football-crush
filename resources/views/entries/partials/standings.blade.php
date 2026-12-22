@@ -1,0 +1,49 @@
+{{-- Classifica del girone calcolata dai pronostici della schedina. --}}
+@if ($rows)
+    <div class="border-t-2 border-navy px-3 py-3 sm:px-4">
+        <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-navy">La tua classifica</h3>
+        <table class="w-full text-sm">
+            <thead>
+                <tr class="text-xs uppercase text-slate-500">
+                    <th class="w-6 py-1 text-left font-semibold">#</th>
+                    <th class="py-1 text-left font-semibold">Squadra</th>
+                    <th class="w-8 py-1 text-center font-semibold" title="Partite giocate">G</th>
+                    <th class="w-10 py-1 text-center font-semibold" title="Differenza reti">DR</th>
+                    <th class="w-8 py-1 text-center font-semibold" title="Gol fatti">GF</th>
+                    <th class="w-10 py-1 text-center font-semibold" title="Punti">Pt</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($rows as $i => $row)
+                    @php($position = $i + 1)
+                    @php($qualified = $position <= $tournament->qualifiers_per_group)
+                    @php($maybeThird = ! $qualified && $tournament->best_thirds > 0 && $position === $tournament->qualifiers_per_group + 1)
+                    <tr class="border-t border-slate-100">
+                        <td class="py-2">
+                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold
+                                {{ $qualified ? 'bg-pitch text-white' : ($maybeThird ? 'bg-gold text-navy' : 'text-slate-500') }}">
+                                {{ $position }}
+                            </span>
+                        </td>
+                        <td class="py-2">
+                            <div class="flex min-w-0 items-center gap-2">
+                                <span class="fi fi-{{ $row['team']->flag_code }} shrink-0 rounded-sm shadow-sm"></span>
+                                <span class="truncate font-semibold text-navy">{{ $row['team']->name }}</span>
+                            </div>
+                        </td>
+                        <td class="py-2 text-center text-slate-600">{{ $row['played'] }}</td>
+                        <td class="py-2 text-center text-slate-600">{{ $row['goal_difference'] > 0 ? '+' : '' }}{{ $row['goal_difference'] }}</td>
+                        <td class="py-2 text-center text-slate-600">{{ $row['goals_for'] }}</td>
+                        <td class="py-2 text-center text-base font-bold text-navy">{{ $row['points'] }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+        <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+            <span><span class="mr-1 inline-block h-2 w-2 rounded-full bg-pitch"></span>Passa il turno</span>
+            @if ($tournament->best_thirds > 0)
+                <span><span class="mr-1 inline-block h-2 w-2 rounded-full bg-gold"></span>Può passare tra le migliori terze</span>
+            @endif
+        </p>
+    </div>
+@endif

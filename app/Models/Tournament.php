@@ -52,4 +52,13 @@ class Tournament extends Model
     {
         return $this->predictions_close_at === null || now()->lt($this->predictions_close_at);
     }
+
+    /**
+     * Si possono ancora modificare i pronostici? Fino alla scadenza, oppure
+     * sempre in locale con FOOTBALL_IGNORE_DEADLINE.
+     */
+    public function predictionsEditable(): bool
+    {
+        return config('football.ignore_deadline') || $this->predictionsAreOpen();
+    }
 }

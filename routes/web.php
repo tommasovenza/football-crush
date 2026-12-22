@@ -41,6 +41,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/pronostici', [EntryController::class, 'index'])->name('entries.index');
     Route::get('/pronostici/nuovo', [EntryController::class, 'create'])->name('entries.create');
     Route::post('/pronostici', [EntryController::class, 'store'])->name('entries.store');
+    Route::get('/pronostici/{entry}/gironi', [EntryController::class, 'groups'])->name('entries.groups');
+    Route::post('/pronostici/{entry}/gironi/{group}', [EntryController::class, 'saveGroup'])->name('entries.groups.save');
 });
 
 
