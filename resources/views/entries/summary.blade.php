@@ -69,7 +69,7 @@
         @endif
 
         <div class="sticky bottom-0 mt-6 bg-gradient-to-t from-white via-white pb-4 pt-6">
-            @if ($complete && Route::has('entries.bracket'))
+            @if ($complete)
                 <a href="{{ route('entries.bracket', $entry) }}" data-bracket-button
                    class="block w-full rounded-xl bg-gold px-4 py-4 text-center text-lg font-bold text-navy shadow-md">Vai al tabellone &rarr;</a>
             @else

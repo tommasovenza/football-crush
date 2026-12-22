@@ -10,6 +10,7 @@ use App\Models\Group;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use App\Models\Tournament;
+use App\Support\Bracket;
 use App\Support\EntryStandings;
 
 class EntryController extends Controller
@@ -83,6 +84,24 @@ class EntryController extends Controller
             'data' => $data,
             'thirds' => $entry->tournament->best_thirds > 0 ? $data->rankedThirds() : [],
             'qualifiedThirds' => $data->qualifiedThirdGroups(),
+        ]);
+    }
+
+    /** Tabellone: per ora gli ottavi costruiti dalle classifiche del pronostico. */
+    public function bracket(Entry $entry)
+    {
+        abort_unless($entry->user_id === auth()->id(), 403);
+
+        $data = new EntryStandings($entry->load('tournament'));
+
+        if (! $data->isComplete()) {
+            return redirect()->route('entries.summary', $entry)
+                ->with('message', 'Completa tutti i gironi per vedere il tabellone.');
+        }
+
+        return view('entries.bracket', [
+            'entry' => $entry,
+            'roundOf16' => (new Bracket($data))->roundOf16(),
         ]);
     }
 
