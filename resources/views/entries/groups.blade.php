@@ -11,6 +11,22 @@
             <p class="text-sm text-slate-600">{{ $entry->tournament->name }} {{ $entry->tournament->edition }} · Fase a gironi</p>
         </header>
 
+        @env('local')
+            <div class="mb-6 rounded-xl border-2 border-dashed border-gold bg-gold/10 p-3">
+                <p class="mb-2 text-xs font-bold uppercase tracking-wide text-navy">Solo in locale</p>
+                <div class="flex flex-col gap-2 sm:flex-row">
+                    <button type="button" data-random-fill
+                            class="rounded-lg border-2 border-navy px-4 py-2 font-bold text-navy transition hover:bg-navy hover:text-white">
+                        Riempi a caso
+                    </button>
+                    <button type="button" data-random-fill-save
+                            class="rounded-lg bg-navy px-4 py-2 font-bold text-white transition hover:bg-navy-light disabled:opacity-60">
+                        Riempi e salva tutto
+                    </button>
+                </div>
+            </div>
+        @endenv
+
         @forelse ($groups as $group)
             <section id="girone-{{ $group->name }}" class="mb-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                 <h2 class="bg-navy px-4 py-3 text-lg font-bold text-white">
@@ -18,7 +34,7 @@
                 </h2>
 
                 @php($bag = $errors->getBag('group'.$group->id))
-                <form method="POST" action="{{ route('entries.groups.save', [$entry, $group]) }}">
+                <form method="POST" data-group-form action="{{ route('entries.groups.save', [$entry, $group]) }}">
                 @csrf
                 <ul class="divide-y divide-slate-100">
                     @foreach ($group->matches as $match)
@@ -32,13 +48,13 @@
                                 @include('entries.partials.team', ['team' => $match->homeTeam, 'source' => $match->home_source, 'align' => 'left'])
 
                                 <div class="flex shrink-0 items-center gap-1">
-                                    <input type="number" inputmode="numeric" min="0" max="20"
+                                    <input type="number" data-goal-input inputmode="numeric" min="0" max="20"
                                            name="predictions[{{ $match->id }}][home]"
                                            value="{{ old("predictions.{$match->id}.home", $prediction?->home_goals) }}"
                                            aria-label="Gol {{ $match->homeTeam?->name ?? $match->home_source }}"
                                            class="h-11 w-12 rounded-lg border-2 {{ $fieldError ? 'border-red-500' : 'border-slate-300' }} text-center text-lg font-bold text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40">
                                     <span class="font-bold text-slate-400">–</span>
-                                    <input type="number" inputmode="numeric" min="0" max="20"
+                                    <input type="number" data-goal-input inputmode="numeric" min="0" max="20"
                                            name="predictions[{{ $match->id }}][away]"
                                            value="{{ old("predictions.{$match->id}.away", $prediction?->away_goals) }}"
                                            aria-label="Gol {{ $match->awayTeam?->name ?? $match->away_source }}"
