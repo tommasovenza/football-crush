@@ -79,6 +79,7 @@ class EntryController extends Controller
             'groups' => $groups,
             'predictions' => $predictions,
             'standings' => $standings,
+            'locked' => ! $entry->tournament->predictionsEditable(),
         ]);
     }
 
@@ -90,6 +91,12 @@ class EntryController extends Controller
     {
         abort_unless($entry->user_id === auth()->id(), 403);
         abort_unless($group->tournament_id === $entry->tournament_id, 404);
+
+        $anchor = route('entries.groups', $entry).'#girone-'.$group->name;
+
+        if (! $entry->tournament->predictionsEditable()) {
+            return redirect($anchor)->withErrors(['locked' => 'I pronostici sono chiusi: il torneo è già iniziato.'], 'group'.$group->id);
+        }
 
         $matchIds = $group->matches()->where('stage', Stage::Group)->pluck('id');
 
@@ -104,8 +111,6 @@ class EntryController extends Controller
             'integer' => 'I gol devono essere un numero intero.',
             'required_with' => 'Metti i gol di entrambe le squadre.',
         ]);
-
-        $anchor = route('entries.groups', $entry).'#girone-'.$group->name;
 
         if ($validator->fails()) {
             return redirect($anchor)->withErrors($validator, 'group'.$group->id)->withInput();
