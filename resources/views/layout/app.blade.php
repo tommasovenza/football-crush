@@ -33,20 +33,6 @@
                             <a href="{{ route('rules') }}">Le regole</a>
                         </li>
                         <li>
-                            <a href="{{ route('team-groups') }}">I gironi</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('best-thirds')}}">see-best-thirds</a>
-                        </li>
-                    @if (auth()->user()->email === 'tommasovenza@gmail.com') 
-                        <li>
-                            <a href="{{ route('index-matches') }}">Inserisci i risultati reali</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('real-scoreboard') }}">Il tabellone composto</a>
-                        </li>
-                    @endif
-                        <li>
                             <form method="POST" action="/logout">
                                 @csrf
                                 <button type="submit">
@@ -59,7 +45,6 @@
                         </li>
                     @else
                         <li><a href="{{ route('rules') }}">Le regole</a></li>
-                        <li><a href="{{ route('team-groups') }}">I gironi</a></li>
                         <li><a href="{{ route('scoreboard') }}">Il tabellone</a></li>
                         <li><a href="{{ route('register') }}">Sign In</a></li>
                         <li><a href="{{ route('login' )}}">Login</a></li>
