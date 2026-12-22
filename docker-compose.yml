@@ -22,6 +22,7 @@ services:
     environment:
       COMPOSER_HOME: /tmp/composer
       COMPOSER_CACHE_DIR: /tmp/composer/cache
+      HOME: /tmp
     volumes:
       - .:/var/www
     ports:
