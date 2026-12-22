@@ -17,9 +17,13 @@
                     Girone <span class="text-gold">{{ $group->name }}</span>
                 </h2>
 
+                @php($bag = $errors->getBag('group'.$group->id))
+                <form method="POST" action="{{ route('entries.groups.save', [$entry, $group]) }}">
+                @csrf
                 <ul class="divide-y divide-slate-100">
                     @foreach ($group->matches as $match)
                         @php($prediction = $predictions->get($match->id))
+                        @php($fieldError = $bag->first("predictions.{$match->id}.home") ?: $bag->first("predictions.{$match->id}.away"))
                         <li class="px-3 py-3 sm:px-4">
                             <p class="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
                                 {{ $match->kickoff_at?->timezone('Europe/Rome')->locale('it')->translatedFormat('D j M · H:i') ?? 'Data da definire' }}
@@ -30,22 +34,40 @@
                                 <div class="flex shrink-0 items-center gap-1">
                                     <input type="number" inputmode="numeric" min="0" max="20"
                                            name="predictions[{{ $match->id }}][home]"
-                                           value="{{ $prediction?->home_goals }}"
+                                           value="{{ old("predictions.{$match->id}.home", $prediction?->home_goals) }}"
                                            aria-label="Gol {{ $match->homeTeam?->name ?? $match->home_source }}"
-                                           class="h-11 w-12 rounded-lg border-2 border-slate-300 text-center text-lg font-bold text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40">
+                                           class="h-11 w-12 rounded-lg border-2 {{ $fieldError ? 'border-red-500' : 'border-slate-300' }} text-center text-lg font-bold text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40">
                                     <span class="font-bold text-slate-400">–</span>
                                     <input type="number" inputmode="numeric" min="0" max="20"
                                            name="predictions[{{ $match->id }}][away]"
-                                           value="{{ $prediction?->away_goals }}"
+                                           value="{{ old("predictions.{$match->id}.away", $prediction?->away_goals) }}"
                                            aria-label="Gol {{ $match->awayTeam?->name ?? $match->away_source }}"
-                                           class="h-11 w-12 rounded-lg border-2 border-slate-300 text-center text-lg font-bold text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40">
+                                           class="h-11 w-12 rounded-lg border-2 {{ $fieldError ? 'border-red-500' : 'border-slate-300' }} text-center text-lg font-bold text-navy focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/40">
                                 </div>
 
                                 @include('entries.partials.team', ['team' => $match->awayTeam, 'source' => $match->away_source, 'align' => 'right'])
                             </div>
+                            @if ($fieldError)
+                                <p class="mt-2 text-center text-sm text-red-600">{{ $fieldError }}</p>
+                            @endif
                         </li>
                     @endforeach
                 </ul>
+
+                <div class="flex flex-col gap-2 border-t border-slate-100 bg-slate-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                    @if (session('saved_group') === $group->id)
+                        <p class="text-sm font-semibold text-pitch" role="status">✓ Girone {{ $group->name }} salvato</p>
+                    @elseif ($bag->any())
+                        <p class="text-sm font-semibold text-red-600" role="alert">Controlla i campi in rosso.</p>
+                    @else
+                        <span></span>
+                    @endif
+                    <button type="submit"
+                            class="w-full rounded-lg bg-gold px-4 py-3 font-bold text-navy shadow-sm transition hover:brightness-95 sm:w-auto">
+                        Salva girone {{ $group->name }}
+                    </button>
+                </div>
+                </form>
             </section>
         @empty
             <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center">

@@ -6,6 +6,9 @@ use App\Enums\Stage;
 use App\Exceptions\TooManyEntriesException;
 use App\Http\Requests\StoreEntryRequest;
 use App\Models\Entry;
+use App\Models\Group;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use App\Models\Tournament;
 
 class EntryController extends Controller
@@ -70,5 +73,54 @@ class EntryController extends Controller
             'groups' => $groups,
             'predictions' => $predictions,
         ]);
+    }
+
+    /**
+     * Salva i pronostici di un girone. Una partita con entrambi i campi vuoti
+     * viene tolta dai pronostici; con un solo campo pieno è un errore.
+     */
+    public function saveGroup(Request $request, Entry $entry, Group $group)
+    {
+        abort_unless($entry->user_id === auth()->id(), 403);
+        abort_unless($group->tournament_id === $entry->tournament_id, 404);
+
+        $matchIds = $group->matches()->where('stage', Stage::Group)->pluck('id');
+
+        $rules = ['predictions' => ['required', 'array']];
+        foreach ($matchIds as $id) {
+            $rules["predictions.$id.home"] = ['nullable', 'integer', 'between:0,20', "required_with:predictions.$id.away"];
+            $rules["predictions.$id.away"] = ['nullable', 'integer', 'between:0,20', "required_with:predictions.$id.home"];
+        }
+
+        $validator = Validator::make($request->all(), $rules, [
+            'between' => 'I gol vanno da 0 a 20.',
+            'integer' => 'I gol devono essere un numero intero.',
+            'required_with' => 'Metti i gol di entrambe le squadre.',
+        ]);
+
+        $anchor = route('entries.groups', $entry).'#girone-'.$group->name;
+
+        if ($validator->fails()) {
+            return redirect($anchor)->withErrors($validator, 'group'.$group->id)->withInput();
+        }
+
+        $input = $validator->validated()['predictions'];
+
+        foreach ($matchIds as $id) {
+            $home = $input[$id]['home'] ?? null;
+            $away = $input[$id]['away'] ?? null;
+
+            if ($home === null && $away === null) {
+                $entry->predictions()->where('match_id', $id)->delete();
+                continue;
+            }
+
+            $entry->predictions()->updateOrCreate(
+                ['match_id' => $id],
+                ['home_goals' => (int) $home, 'away_goals' => (int) $away],
+            );
+        }
+
+        return redirect($anchor)->with('saved_group', $group->id);
     }
 }
