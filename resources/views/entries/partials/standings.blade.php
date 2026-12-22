@@ -14,6 +14,8 @@
                 </tr>
             </thead>
             <tbody>
+                {{-- Nessuna partita pronosticata nel girone: nessuna squadra evidenziata. --}}
+                @php($anyPlayed = collect($rows)->sum('played') > 0)
                 @foreach ($rows as $i => $row)
                     @php($position = $i + 1)
                     @php($qualified = $position <= $tournament->qualifiers_per_group)
@@ -21,6 +23,8 @@
                     {{-- $thirdQualifies: null = non si sa ancora (girone singolo), true/false = deciso dal riepilogo --}}
                     @php($qualified = $qualified || ($isThird && ($thirdQualifies ?? null) === true))
                     @php($maybeThird = ! $qualified && $isThird && ($thirdQualifies ?? null) === null)
+                    @php($qualified = $qualified && $anyPlayed)
+                    @php($maybeThird = $maybeThird && $anyPlayed)
                     <tr class="border-t border-slate-100 {{ $qualified ? 'bg-pitch/5' : '' }}" @if ($qualified) data-qualified @endif>
                         <td class="py-2">
                             <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold

@@ -73,7 +73,7 @@ class EntrySummaryTest extends TestCase
 
     public function test_empty_entry_warns_about_every_match(): void
     {
-        $this->summary()->assertOk()->assertSee('Mancano 36 partite');
+        $this->summary()->assertOk()->assertSee('Mancano 36 partite')->assertDontSee('data-qualified', false);
     }
 
     public function test_complete_entry_highlights_qualified_teams(): void
@@ -93,5 +93,24 @@ class EntrySummaryTest extends TestCase
     {
         $this->predictAll(skip: 1);
         $this->summary()->assertSee('Manca 1 partita')->assertSee('aria-disabled="true" data-bracket-button', false);
+    }
+
+    public function test_group_without_predictions_highlights_nobody(): void
+    {
+        $groupA = $this->euro->groups()->where('name', 'A')->firstOrFail();
+        FootballMatch::where('group_id', '!=', $groupA->id)->where('tournament_id', $this->euro->id)
+            ->where('stage', Stage::Group)->get()
+            ->each(fn ($m) => $this->entry->predictions()->create(['match_id' => $m->id, 'home_goals' => 1, 'away_goals' => 0]));
+
+        $html = $this->summary()->assertOk()->getContent();
+        $a = substr($html, strpos($html, 'id="girone-A"'), strpos($html, 'id="girone-B"') - strpos($html, 'id="girone-A"'));
+        $this->assertStringNotContainsString('data-qualified', $a);
+        $this->assertSame(10 + 4, substr_count($html, 'data-qualified '));
+    }
+
+    public function test_groups_page_highlights_nobody_without_predictions(): void
+    {
+        $this->actingAs($this->user)->get(route('entries.groups', $this->entry))
+            ->assertOk()->assertDontSee('data-qualified', false)->assertDontSee('bg-gold text-navy">', false);
     }
 }

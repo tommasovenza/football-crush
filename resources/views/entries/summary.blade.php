@@ -55,7 +55,7 @@
                 <h2 id="terze" class="bg-pitch px-4 py-2 font-bold text-white">Migliori terze · ne passano {{ $tournament->best_thirds }}</h2>
                 <ol class="divide-y divide-slate-100">
                     @foreach ($thirds as $i => $row)
-                        @php($in = $i < $tournament->best_thirds)
+                        @php($in = $i < $tournament->best_thirds && $row['played'] > 0)
                         <li class="flex items-center gap-2 px-4 py-2 text-sm {{ $in ? 'bg-pitch/5' : 'text-slate-500' }}" @if ($in) data-qualified-third @endif>
                             <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {{ $in ? 'bg-pitch text-white' : '' }}">{{ $i + 1 }}</span>
                             <span class="fi fi-{{ $row['team']->flag_code }} rounded-sm shadow-sm"></span>
