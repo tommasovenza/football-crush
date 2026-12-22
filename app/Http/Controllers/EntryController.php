@@ -9,6 +9,20 @@ use App\Models\Tournament;
 
 class EntryController extends Controller
 {
+    public function index()
+    {
+        $entries = auth()->user()->entries()
+            ->with(['tournament' => fn ($q) => $q->withCount('matches')])
+            ->withCount('predictions')
+            ->latest()
+            ->get()
+            ->groupBy('tournament_id');
+
+        $canCreate = Tournament::acceptingEntries()->exists();
+
+        return view('entries.index', ['entriesByTournament' => $entries, 'max' => Entry::MAX_PER_USER, 'canCreate' => $canCreate]);
+    }
+
     public function create()
     {
         $tournaments = Tournament::acceptingEntries()->orderBy('name')->get();
@@ -34,7 +48,6 @@ class EntryController extends Controller
             return back()->withInput()->withErrors(['tournament_id' => 'Hai già '.Entry::MAX_PER_USER.' schedine per questo torneo.']);
         }
 
-        // Il passo 3 porterà a "I miei pronostici".
-        return redirect('/landing-page')->with('message', 'Pronostico creato!');
+        return redirect()->route('entries.index')->with('message', 'Pronostico creato!');
     }
 }

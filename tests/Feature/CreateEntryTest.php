@@ -44,7 +44,7 @@ class CreateEntryTest extends TestCase
     public function test_user_creates_an_entry(): void
     {
         $user = User::factory()->create();
-        $this->post_entry($user, ['name' => '  Il Mago  ', 'type' => 'lose'])->assertSessionHasNoErrors()->assertRedirect();
+        $this->post_entry($user, ['name' => '  Il Mago  ', 'type' => 'lose'])->assertSessionHasNoErrors()->assertRedirect('/pronostici');
 
         $this->assertDatabaseHas('entries', ['user_id' => $user->id, 'tournament_id' => $this->euro->id, 'name' => 'Il Mago', 'type' => 'lose']);
     }
@@ -84,5 +84,30 @@ class CreateEntryTest extends TestCase
     {
         $wwc = Tournament::where('slug', '!=', 'europei-2024')->firstOrFail();
         $this->post_entry(User::factory()->create(), ['tournament_id' => $wwc->id])->assertSessionHasErrors('tournament_id');
+    }
+
+    public function test_my_entries_lists_only_my_entries(): void
+    {
+        $me = User::factory()->create();
+        $this->post_entry($me, ['name' => 'Il Mago', 'type' => 'win']);
+        $this->post_entry($me, ['name' => 'Maglia Nera Pro', 'type' => 'lose']);
+        $this->post_entry(User::factory()->create(), ['name' => 'Di Un Altro']);
+
+        $this->actingAs($me)->get('/pronostici')->assertOk()
+            ->assertSee('Il Mago')->assertSee('Maglia Nera Pro')
+            ->assertSee('Per vincere')->assertSee('Per perdere')
+            ->assertSee('2/2 schedine')->assertSee('0/51')
+            ->assertDontSee('Di Un Altro');
+    }
+
+    public function test_my_entries_empty_state(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/pronostici')
+            ->assertOk()->assertSee('Non hai ancora nessun pronostico.');
+    }
+
+    public function test_my_entries_requires_login(): void
+    {
+        $this->get('/pronostici')->assertRedirect('/login');
     }
 }

@@ -38,6 +38,7 @@ Route::get('/landing-page', [UserController::class, 'return_landing'])->middlewa
 
 // Schedine (pronostici)
 Route::middleware('auth')->group(function () {
+    Route::get('/pronostici', [EntryController::class, 'index'])->name('entries.index');
     Route::get('/pronostici/nuovo', [EntryController::class, 'create'])->name('entries.create');
     Route::post('/pronostici', [EntryController::class, 'store'])->name('entries.store');
 });
