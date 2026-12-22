@@ -140,7 +140,7 @@ class PublicPagesTest extends TestCase
     public function test_ball_icon_is_in_the_header_of_every_page(): void
     {
         foreach (['/', '/regole', '/torneo', '/login', '/register'] as $url) {
-            $this->get($url)->assertOk()->assertSee('class="site-header', false)->assertSee('icon-192.png', false);
+            $this->get($url)->assertOk()->assertSee('class="site-header', false)->assertSee('images/logo-testata.png', false);
         }
     }
 
