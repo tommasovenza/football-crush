@@ -48,6 +48,20 @@ class Tournament extends Model
         }
     }
 
+    /**
+     * Il torneo mostrato nelle pagine pubbliche: il primo tra quelli aperti
+     * (config football.open_tournaments), altrimenti l'ultimo creato.
+     */
+    public static function active(): ?self
+    {
+        $slugs = config('football.open_tournaments', []);
+
+        return static::whereIn('slug', $slugs)->get()
+            ->sortBy(fn (self $t) => array_search($t->slug, $slugs))
+            ->first()
+            ?? static::latest('id')->first();
+    }
+
     public function predictionsAreOpen(): bool
     {
         return $this->predictions_close_at === null || now()->lt($this->predictions_close_at);

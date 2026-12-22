@@ -49,4 +49,4 @@ Test: `tests/Feature/DatabaseSchemaTest.php` (girano su SQLite in memoria, non t
 
 ## Migliori terze
 
-La logica originale (2024) era in `app/Http/Controllers/CreateRealScoreboard.php`, rimosso dal branch. Resta su `main` e nella storia di git (commit `c0cc100`, "created function for having ranked best thirds teams"). Per gli Europei servirà anche la tabella UEFA che assegna le terze agli slot `3ADEF`, `3DEF`, `3ABC`, `3ABCD`.
+La logica originale (2024) era in `app/Http/Controllers/CreateRealScoreboard.php`, rimosso dal branch. Resta su `main` e nella storia di git (commit `c0cc100`, "created function for having ranked best thirds teams"). La tabella UEFA che assegna le terze agli slot `3ADEF`, `3DEF`, `3ABCD`, `3ABC` è in `app/Support/ThirdPlaceAllocation.php`; graduatoria delle terze del pronostico in `app/Support/EntryStandings.php`, ottavi in `app/Support/Bracket.php`.

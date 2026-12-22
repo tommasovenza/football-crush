@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EntryController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ForgetPasswordManager;
 
 // FootballCrush => A FootBall App
@@ -13,9 +14,9 @@ Route::get('/', function () {
 // Other Pages Route
 
 // Rules
-Route::get('/rules', function () {
-    return view('layout.other-pages.rules');
-})->name('rules');
+Route::get('/regole', [PublicController::class, 'rules'])->name('rules');
+Route::redirect('/rules', '/regole', 301);
+Route::get('/torneo', [PublicController::class, 'tournament'])->name('tournament');
 
 // Route that show scoreboard
 Route::get('/scoreboard', function () {
@@ -42,6 +43,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/pronostici/nuovo', [EntryController::class, 'create'])->name('entries.create');
     Route::post('/pronostici', [EntryController::class, 'store'])->name('entries.store');
     Route::get('/pronostici/{entry}/gironi', [EntryController::class, 'groups'])->name('entries.groups');
+    Route::get('/pronostici/{entry}/riepilogo', [EntryController::class, 'summary'])->name('entries.summary');
+    Route::get('/pronostici/{entry}/tabellone', [EntryController::class, 'bracket'])->name('entries.bracket');
     Route::post('/pronostici/{entry}/gironi/{group}', [EntryController::class, 'saveGroup'])->name('entries.groups.save');
 });
 

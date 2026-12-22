@@ -10,7 +10,8 @@ use App\Models\Group;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use App\Models\Tournament;
-use App\Support\GroupStandings;
+use App\Support\Bracket;
+use App\Support\EntryStandings;
 
 class EntryController extends Controller
 {
@@ -60,26 +61,47 @@ class EntryController extends Controller
     {
         abort_unless($entry->user_id === auth()->id(), 403);
 
-        $groups = $entry->tournament->groups()
-            ->with(['matches' => fn ($q) => $q->where('stage', Stage::Group)
-                ->with(['homeTeam', 'awayTeam'])
-                ->orderBy('kickoff_at')])
-            ->with('teams')
-            ->orderBy('name')
-            ->get();
-
-        $predictions = $entry->predictions()->get()->keyBy('match_id');
-
-        $standings = $groups->mapWithKeys(fn (Group $group) => [
-            $group->id => $this->standings($group, $predictions, $entry->tournament),
-        ]);
+        $data = new EntryStandings($entry->load('tournament'));
 
         return view('entries.groups', [
-            'entry' => $entry->load('tournament'),
-            'groups' => $groups,
-            'predictions' => $predictions,
-            'standings' => $standings,
+            'entry' => $entry,
+            'groups' => $data->groups,
+            'predictions' => $data->predictions,
+            'standings' => $data->standings,
             'locked' => ! $entry->tournament->predictionsEditable(),
+        ]);
+    }
+
+    /** Riepilogo: le classifiche di tutti i gironi del pronostico e chi passa. */
+    public function summary(Entry $entry)
+    {
+        abort_unless($entry->user_id === auth()->id(), 403);
+
+        $data = new EntryStandings($entry->load('tournament'));
+
+        return view('entries.summary', [
+            'entry' => $entry,
+            'data' => $data,
+            'thirds' => $entry->tournament->best_thirds > 0 ? $data->rankedThirds() : [],
+            'qualifiedThirds' => $data->qualifiedThirdGroups(),
+        ]);
+    }
+
+    /** Tabellone: per ora gli ottavi costruiti dalle classifiche del pronostico. */
+    public function bracket(Entry $entry)
+    {
+        abort_unless($entry->user_id === auth()->id(), 403);
+
+        $data = new EntryStandings($entry->load('tournament'));
+
+        if (! $data->isComplete()) {
+            return redirect()->route('entries.summary', $entry)
+                ->with('message', 'Completa tutti i gironi per vedere il tabellone.');
+        }
+
+        return view('entries.bracket', [
+            'entry' => $entry,
+            'roundOf16' => (new Bracket($data))->roundOf16(),
         ]);
     }
 
@@ -134,24 +156,5 @@ class EntryController extends Controller
         }
 
         return redirect($anchor)->with('saved_group', $group->id);
-    }
-
-    /** Classifica del girone secondo i pronostici della schedina; vuota se il girone non ha squadre. */
-    private function standings(Group $group, $predictions, Tournament $tournament): array
-    {
-        if ($group->teams->isEmpty()) {
-            return [];
-        }
-
-        $results = $group->matches
-            ->filter(fn ($match) => $match->home_team_id && $match->away_team_id && $predictions->has($match->id))
-            ->map(fn ($match) => [
-                'home' => $match->home_team_id,
-                'away' => $match->away_team_id,
-                'home_goals' => $predictions[$match->id]->home_goals,
-                'away_goals' => $predictions[$match->id]->away_goals,
-            ]);
-
-        return (new GroupStandings($group->teams, $results, $tournament->tiebreakers ?? []))->rows();
     }
 }

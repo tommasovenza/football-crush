@@ -1,11 +1,7 @@
 @extends('layout.app')
 
-@section('page_title')
-    Homepage
-@endsection
+@section('page_title', 'Football Crush')
 
 @section('content')
-    <div class="container">
-        <h1>Football Crush</h1>
-    </div>
+    @include('layout.partials._start')
 @endsection

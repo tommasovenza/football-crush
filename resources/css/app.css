@@ -11,3 +11,6 @@
     --color-pitch: #0B8A3E;
     --color-gold: #FFD200;
 }
+
+/* Menu mobile: niente triangolino del <details> */
+.site-header summary::-webkit-details-marker { display: none; }
