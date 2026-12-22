@@ -81,6 +81,14 @@ class GroupPredictionsTest extends TestCase
             ->assertSee('ven 14 giu · 21:00'); // 19:00 UTC = 21:00 a Roma
     }
 
+    public function test_groups_are_in_a_slider_with_letter_buttons_and_arrows(): void
+    {
+        $this->actingAs($this->user)->get(route('entries.groups', $this->entry))
+            ->assertSee('data-group-slider', false)
+            ->assertSee('data-slide-to="5"', false)
+            ->assertSeeInOrder(['Girone <span class="text-gold">B', '&lsaquo; Girone A', 'Girone C &rsaquo;'], false);
+    }
+
     public function test_guest_is_redirected_to_login(): void
     {
         $this->get(route('entries.groups', $this->entry))->assertRedirect('/login');
