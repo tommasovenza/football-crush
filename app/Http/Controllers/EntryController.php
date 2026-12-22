@@ -50,4 +50,11 @@ class EntryController extends Controller
 
         return redirect()->route('entries.index')->with('message', 'Pronostico creato!');
     }
+
+    public function groups(Entry $entry)
+    {
+        abort_unless($entry->user_id === auth()->id(), 403);
+
+        return view('entries.groups', ['entry' => $entry->load('tournament')]);
+    }
 }
