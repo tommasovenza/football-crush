@@ -16,6 +16,7 @@ Route::get('/', function () {
 // Rules
 Route::get('/regole', [PublicController::class, 'rules'])->name('rules');
 Route::redirect('/rules', '/regole', 301);
+Route::get('/torneo', [PublicController::class, 'tournament'])->name('tournament');
 
 // Route that show scoreboard
 Route::get('/scoreboard', function () {

@@ -11,6 +11,19 @@ enum Stage: string
     case ThirdPlace = 'third';
     case Final = 'final';
 
+    /** Nome del turno in italiano. */
+    public function label(): string
+    {
+        return match ($this) {
+            self::Group => 'Fase a gironi',
+            self::RoundOf16 => 'Ottavi di finale',
+            self::QuarterFinal => 'Quarti di finale',
+            self::SemiFinal => 'Semifinali',
+            self::ThirdPlace => 'Finale 3° posto',
+            self::Final => 'Finale',
+        };
+    }
+
     public function isKnockout(): bool
     {
         return $this !== self::Group;

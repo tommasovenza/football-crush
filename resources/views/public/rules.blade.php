@@ -30,6 +30,7 @@
                         </dd>
                     </div>
                 </dl>
+                <a href="{{ route('tournament') }}" class="mt-4 inline-block font-semibold text-gold underline">Gironi e calendario &rarr;</a>
             </section>
         @endif
 

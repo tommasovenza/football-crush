@@ -1,7 +1,7 @@
 {{-- Classifica del girone calcolata dai pronostici della schedina. --}}
 @if ($rows)
     <div class="border-t-2 border-navy px-3 py-3 sm:px-4">
-        <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-navy">La tua classifica</h3>
+        <h3 class="mb-2 text-sm font-bold uppercase tracking-wide text-navy">{{ $title ?? 'La tua classifica' }}</h3>
         <table class="w-full text-sm">
             <thead>
                 <tr class="text-xs uppercase text-slate-500">

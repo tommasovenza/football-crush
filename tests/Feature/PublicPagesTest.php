@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\FootballMatch;
 use App\Models\Tournament;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -48,5 +49,58 @@ class PublicPagesTest extends TestCase
         Tournament::query()->delete();
 
         $this->get('/regole')->assertOk()->assertDontSee('il formato');
+    }
+
+    // --- Torneo ---
+
+    private function euro(): Tournament
+    {
+        return Tournament::where('slug', 'europei-2024')->firstOrFail();
+    }
+
+    public function test_tournament_page_is_public_with_groups_teams_and_flags(): void
+    {
+        $this->get('/torneo')
+            ->assertOk()
+            ->assertSee('Europei')
+            ->assertSee('Girone')
+            ->assertSee('id="girone-F"', false)
+            ->assertSee('Germania')
+            ->assertSee('fi fi-de', false)
+            ->assertSee('Ottavi di finale');
+    }
+
+    public function test_tournament_page_shows_kickoff_in_italian_time(): void
+    {
+        // Partita inaugurale: 14 giugno 2024 alle 21:00 in Germania, stessa ora in Italia.
+        $this->get('/torneo')->assertSee('ven 14 giu · 21:00');
+    }
+
+    public function test_tournament_page_shows_real_results_and_standings(): void
+    {
+        $opening = FootballMatch::where('tournament_id', $this->euro()->id)->where('slot', 'A-1')->firstOrFail();
+        $opening->update(['home_goals' => 5, 'away_goals' => 1]);
+
+        $response = $this->get('/torneo')->assertOk();
+        $response->assertSee('5–1');
+
+        // Germania prima nella classifica del girone A con 3 punti e +4.
+        $html = $response->getContent();
+        $groupA = substr($html, strpos($html, 'id="girone-A"'), strpos($html, 'id="girone-B"') - strpos($html, 'id="girone-A"'));
+        $standings = substr($groupA, strpos($groupA, 'Classifica'));
+        $this->assertMatchesRegularExpression('/Germania.*?\+4.*?>\s*3\s*</s', $standings);
+        $this->assertLessThan(strpos($standings, 'Svizzera'), strpos($standings, 'Germania'));
+    }
+
+    public function test_unplayed_matches_show_no_score(): void
+    {
+        $this->get('/torneo')->assertDontSee('data-score', false);
+    }
+
+    public function test_tournament_page_works_without_tournaments(): void
+    {
+        Tournament::query()->delete();
+
+        $this->get('/torneo')->assertOk()->assertSee('Nessun torneo in programma');
     }
 }
