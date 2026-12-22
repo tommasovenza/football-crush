@@ -14,3 +14,7 @@
 
 /* Menu mobile: niente triangolino del <details> */
 .site-header summary::-webkit-details-marker { display: none; }
+
+/* Slider dei gironi: niente barra di scorrimento orizzontale */
+[data-slider-track] { scrollbar-width: none; }
+[data-slider-track]::-webkit-scrollbar { display: none; }

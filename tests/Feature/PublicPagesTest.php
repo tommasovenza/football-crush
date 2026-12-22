@@ -71,6 +71,15 @@ class PublicPagesTest extends TestCase
             ->assertSee('Ottavi di finale');
     }
 
+    public function test_tournament_groups_are_in_a_slider_with_letter_buttons_and_arrows(): void
+    {
+        $this->get('/torneo')
+            ->assertSee('data-group-slider', false)
+            ->assertSee('data-slide-to="5"', false)
+            ->assertSeeInOrder(['Girone <span class="text-gold">B', '&lsaquo; Girone A', 'Girone C &rsaquo;'], false)
+            ->assertSee('href="#fase-finale"', false);
+    }
+
     public function test_tournament_page_shows_kickoff_in_italian_time(): void
     {
         // Partita inaugurale: 14 giugno 2024 alle 21:00 in Germania, stessa ora in Italia.
@@ -128,10 +137,18 @@ class PublicPagesTest extends TestCase
             ->assertSee(route('tournament'), false);
     }
 
-    public function test_logo_is_in_the_header_of_every_page(): void
+    public function test_ball_icon_is_in_the_header_of_every_page(): void
     {
         foreach (['/', '/regole', '/torneo', '/login', '/register'] as $url) {
-            $this->get($url)->assertOk()->assertSee('class="site-header', false)->assertSee('images/logo.png', false);
+            $this->get($url)->assertOk()->assertSee('class="site-header', false)->assertSee('images/logo-testata.png', false);
+        }
+    }
+
+    public function test_full_logo_only_on_the_landing_page(): void
+    {
+        $this->get('/')->assertSee('images/logo.png', false);
+        foreach (['/regole', '/torneo', '/login'] as $url) {
+            $this->get($url)->assertDontSee('images/logo.png', false);
         }
     }
 }

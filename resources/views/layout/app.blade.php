@@ -27,9 +27,8 @@
     ]))
     <header class="site-header sticky top-0 z-40 bg-navy text-white shadow-md">
         <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
-            <a href="/" class="flex items-center gap-2 font-bold" aria-label="Football Crush, home">
-                <img src="{{ asset('images/logo.png') }}" alt="" style="width: 2.75rem; height: 2.75rem" class="shrink-0">
-                <span class="text-lg tracking-tight">Football <span class="text-gold">Crush</span></span>
+            <a href="/" class="flex shrink-0 items-center" aria-label="Football Crush, home">
+                <img src="{{ asset('images/logo-testata.png') }}" alt="Football Crush" class="h-12 w-auto">
             </a>
 
             {{-- Desktop --}}

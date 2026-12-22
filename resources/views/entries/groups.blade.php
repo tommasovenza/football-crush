@@ -40,11 +40,16 @@
             </div>
         @endif
 
-        @forelse ($groups as $group)
-            <section id="girone-{{ $group->name }}" class="mb-8 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        @if ($groups->isNotEmpty())
+        <div data-group-slider class="mb-8">
+            @include('partials.group-slider.buttons')
+            <div data-slider-track class="flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain">
+            @foreach ($groups as $group)
+            <section id="girone-{{ $group->name }}" class="w-full shrink-0 snap-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                 <h2 class="bg-navy px-4 py-3 text-lg font-bold text-white">
                     Girone <span class="text-gold">{{ $group->name }}</span>
                 </h2>
+                @include('partials.group-slider.arrows', ['index' => $loop->index])
 
                 @php($bag = $errors->getBag('group'.$group->id))
                 <form method="POST" data-group-form action="{{ route('entries.groups.save', [$entry, $group]) }}">
@@ -106,11 +111,14 @@
 
                 @include('entries.partials.standings', ['rows' => $standings[$group->id], 'tournament' => $entry->tournament])
             </section>
-        @empty
+            @endforeach
+            </div>
+        </div>
+        @else
             <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center">
                 <p class="text-lg font-bold text-navy">I gironi di questo torneo non sono ancora pronti.</p>
             </div>
-        @endforelse
+        @endif
     </div>
 </div>
 @endsection
