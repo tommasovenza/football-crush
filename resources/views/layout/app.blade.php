@@ -30,6 +30,9 @@
                             <span>Welcome {{ auth()->user()->name }}</span>
                         </li>
                         <li>
+                            <a href="{{ route('entries.index') }}">I miei pronostici</a>
+                        </li>
+                        <li>
                             <a href="{{ route('rules') }}">Le regole</a>
                         </li>
                         <li>

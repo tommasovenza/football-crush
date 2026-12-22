@@ -6,6 +6,7 @@ use App\Enums\Stage;
 use App\Models\FootballMatch;
 use App\Models\Team;
 use App\Models\Tournament;
+use Illuminate\Support\Carbon;
 use Illuminate\Database\Seeder;
 
 /**
@@ -67,6 +68,20 @@ abstract class TournamentSeeder extends Seeder
                 'slot' => $slot,
                 'home_source' => $home,
                 'away_source' => $away,
+            ]);
+        }
+    }
+
+    /**
+     * Imposta l'orario d'inizio delle partite. Orari in ora locale del torneo, salvati in UTC.
+     *
+     * @param  array<string, string>  $kickoffs  slot => 'Y-m-d H:i' in ora locale
+     */
+    protected function setKickoffs(Tournament $tournament, array $kickoffs, string $timezone): void
+    {
+        foreach ($kickoffs as $slot => $local) {
+            $tournament->matches()->where('slot', $slot)->firstOrFail()->update([
+                'kickoff_at' => Carbon::parse($local, $timezone)->utc(),
             ]);
         }
     }

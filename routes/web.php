@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EntryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ForgetPasswordManager;
 
@@ -34,6 +35,13 @@ Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
 // first page
 Route::get('/landing-page', [UserController::class, 'return_landing'])->middleware('auth');
+
+// Schedine (pronostici)
+Route::middleware('auth')->group(function () {
+    Route::get('/pronostici', [EntryController::class, 'index'])->name('entries.index');
+    Route::get('/pronostici/nuovo', [EntryController::class, 'create'])->name('entries.create');
+    Route::post('/pronostici', [EntryController::class, 'store'])->name('entries.store');
+});
 
 
 /**

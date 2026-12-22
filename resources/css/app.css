@@ -4,4 +4,10 @@
 
 @theme {
     --font-body: "Montserrat", sans-serif;
+
+    /* Colori del logo */
+    --color-navy: #0A2A6B;
+    --color-navy-light: #1A3F8F;
+    --color-pitch: #0B8A3E;
+    --color-gold: #FFD200;
 }

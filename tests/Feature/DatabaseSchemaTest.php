@@ -42,6 +42,17 @@ class DatabaseSchemaTest extends TestCase
         $this->assertSame('Scozia', $opener->awayTeam->name);
     }
 
+    public function test_euro_2024_matches_have_kickoff_and_predictions_close_at_first_kickoff(): void
+    {
+        $euro = Tournament::where('slug', 'europei-2024')->firstOrFail();
+
+        $this->assertSame(0, $euro->matches()->whereNull('kickoff_at')->count());
+        $first = $euro->matches()->orderBy('kickoff_at')->firstOrFail();
+        $this->assertSame('A-1', $first->slot);
+        $this->assertTrue($first->kickoff_at->eq($euro->predictions_close_at));
+        $this->assertSame('2024-07-14 19:00', $euro->matches()->where('slot', 'F')->firstOrFail()->kickoff_at->format('Y-m-d H:i'));
+    }
+
     public function test_womens_world_cup_2027_has_placeholder_groups_and_64_matches(): void
     {
         $wwc = Tournament::where('slug', 'mondiali-femminili-2027')->firstOrFail();
