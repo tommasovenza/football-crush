@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\FootballMatch;
 use App\Models\Tournament;
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -102,5 +103,35 @@ class PublicPagesTest extends TestCase
         Tournament::query()->delete();
 
         $this->get('/torneo')->assertOk()->assertSee('Nessun torneo in programma');
+    }
+
+    // --- Menu, logo e landing ---
+
+    public function test_guests_see_tournament_and_rules_but_not_entries_links(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee(route('tournament'), false)
+            ->assertSee(route('rules'), false)
+            ->assertSee('images/logo.png', false)
+            ->assertDontSee('I miei pronostici')
+            ->assertDontSee('Crea pronostico');
+    }
+
+    public function test_logged_users_see_entries_links(): void
+    {
+        $this->actingAs(User::factory()->create())->get('/landing-page')
+            ->assertOk()
+            ->assertSee('I miei pronostici')
+            ->assertSee('Crea pronostico')
+            ->assertSee(route('entries.create'), false)
+            ->assertSee(route('tournament'), false);
+    }
+
+    public function test_logo_is_in_the_header_of_every_page(): void
+    {
+        foreach (['/', '/regole', '/torneo', '/login', '/register'] as $url) {
+            $this->get($url)->assertOk()->assertSee('class="site-header', false)->assertSee('images/logo.png', false);
+        }
     }
 }

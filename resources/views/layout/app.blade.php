@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
     <head>
         <meta charset="UTF-8" />
         <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -19,41 +19,59 @@
     </head>
     <body>
     {{-- Header --}}
-    <header class="header">
-        <div class="logo">
-            <a href="/">FootBall Crush</a>
-        </div>
-        <div class="navigation">
-                <ul class="menu">
+    @php($navLinks = array_filter([
+        ['route' => 'tournament', 'label' => 'Torneo'],
+        ['route' => 'rules', 'label' => 'Regole'],
+        auth()->check() ? ['route' => 'entries.index', 'label' => 'I miei pronostici'] : null,
+        auth()->check() ? ['route' => 'entries.create', 'label' => 'Crea pronostico'] : null,
+    ]))
+    <header class="site-header sticky top-0 z-40 bg-navy text-white shadow-md">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
+            <a href="/" class="flex items-center gap-2 font-bold" aria-label="Football Crush, home">
+                <img src="{{ asset('images/logo.png') }}" alt="" style="width: 2.75rem; height: 2.75rem" class="shrink-0">
+                <span class="text-lg tracking-tight">Football <span class="text-gold">Crush</span></span>
+            </a>
+
+            {{-- Desktop --}}
+            <nav class="hidden items-center gap-1 md:flex" aria-label="Menu principale">
+                @foreach ($navLinks as $link)
+                    <a href="{{ route($link['route']) }}"
+                       class="rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-white/10 {{ request()->routeIs($link['route']) ? 'text-gold' : '' }}">{{ $link['label'] }}</a>
+                @endforeach
+                @auth
+                    <form method="POST" action="/logout" class="ml-2">
+                        @csrf
+                        <button type="submit" class="rounded-lg border-2 border-white/40 px-3 py-1.5 text-sm font-semibold hover:border-gold hover:text-gold">Esci</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="rounded-lg px-3 py-2 text-sm font-semibold hover:bg-white/10">Accedi</a>
+                    <a href="{{ route('register') }}" class="ml-1 rounded-lg bg-gold px-3 py-2 text-sm font-bold text-navy">Registrati</a>
+                @endauth
+            </nav>
+
+            {{-- Mobile: menu a tendina senza JavaScript --}}
+            <details class="relative md:hidden">
+                <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg text-2xl hover:bg-white/10" aria-label="Apri il menu">&#9776;</summary>
+                <nav class="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl bg-white text-navy shadow-xl" aria-label="Menu principale">
                     @auth
-                        <li>
-                            <span>Welcome {{ auth()->user()->name }}</span>
-                        </li>
-                        <li>
-                            <a href="{{ route('entries.index') }}">I miei pronostici</a>
-                        </li>
-                        <li>
-                            <a href="{{ route('rules') }}">Le regole</a>
-                        </li>
-                        <li>
+                        <p class="border-b border-slate-100 px-4 py-2 text-xs text-slate-500">Ciao {{ auth()->user()->name }}</p>
+                    @endauth
+                    @foreach ($navLinks as $link)
+                        <a href="{{ route($link['route']) }}" class="block px-4 py-3 font-semibold hover:bg-slate-50 {{ request()->routeIs($link['route']) ? 'text-pitch' : '' }}">{{ $link['label'] }}</a>
+                    @endforeach
+                    <div class="border-t border-slate-100">
+                        @auth
                             <form method="POST" action="/logout">
                                 @csrf
-                                <button type="submit">
-                                    <div class="hover:text-laravel">
-                                        <i class="fa-solid fa-door-closed"></i>
-                                        <span>Logout</span>
-                                    </div>
-                                </button>
+                                <button type="submit" class="block w-full px-4 py-3 text-left font-semibold hover:bg-slate-50">Esci</button>
                             </form>
-                        </li>
-                    @else
-                        <li><a href="{{ route('rules') }}">Le regole</a></li>
-                        <li><a href="{{ route('scoreboard') }}">Il tabellone</a></li>
-                        <li><a href="{{ route('register') }}">Sign In</a></li>
-                        <li><a href="{{ route('login' )}}">Login</a></li>
-                    @endauth
-                </ul>
-            </nav>
+                        @else
+                            <a href="{{ route('login') }}" class="block px-4 py-3 font-semibold hover:bg-slate-50">Accedi</a>
+                            <a href="{{ route('register') }}" class="block bg-gold px-4 py-3 font-bold">Registrati</a>
+                        @endauth
+                    </div>
+                </nav>
+            </details>
         </div>
     </header>
 
