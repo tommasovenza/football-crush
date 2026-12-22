@@ -42,7 +42,7 @@ Lo stesso codice costruirà il tabellone del giocatore (dai suoi pronostici) e q
 ## Dati di partenza (seeder)
 
 - **TeamSeeder:** le 24 squadre degli Europei 2024 + Brasile. `fifa_ranking` ancora vuoto.
-- **Euro2024Seeder:** torneo di prova con gironi e tabellone ufficiali (51 partite). Risultati non ancora caricati.
+- **Euro2024Seeder:** torneo di prova con gironi e tabellone ufficiali (51 partite), con `kickoff_at` reali (salvati in UTC) e `predictions_close_at` al fischio della gara inaugurale. Risultati non ancora caricati.
 - **WomensWorldCup2027Seeder:** 8 gironi segnaposto senza squadre, 64 partite. Tabellone sullo schema del 2023: **da verificare** sul calendario ufficiale 2027. `predictions_close_at` da impostare con l'orario della partita inaugurale.
 
 Test: `tests/Feature/DatabaseSchemaTest.php` (girano su SQLite in memoria, non toccano il database di sviluppo).
