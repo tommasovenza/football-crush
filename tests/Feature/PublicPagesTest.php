@@ -137,10 +137,18 @@ class PublicPagesTest extends TestCase
             ->assertSee(route('tournament'), false);
     }
 
-    public function test_logo_is_in_the_header_of_every_page(): void
+    public function test_ball_icon_is_in_the_header_of_every_page(): void
     {
         foreach (['/', '/regole', '/torneo', '/login', '/register'] as $url) {
-            $this->get($url)->assertOk()->assertSee('class="site-header', false)->assertSee('images/logo.png', false);
+            $this->get($url)->assertOk()->assertSee('class="site-header', false)->assertSee('icon-192.png', false);
+        }
+    }
+
+    public function test_full_logo_only_on_the_landing_page(): void
+    {
+        $this->get('/')->assertSee('images/logo.png', false);
+        foreach (['/regole', '/torneo', '/login'] as $url) {
+            $this->get($url)->assertDontSee('images/logo.png', false);
         }
     }
 }

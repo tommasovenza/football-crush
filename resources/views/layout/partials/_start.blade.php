@@ -1,7 +1,7 @@
 {{-- Ingresso: logo, torneo e regole per tutti, schedine per chi è loggato. --}}
 <div class="px-4 py-8 sm:py-14">
     <div class="mx-auto w-full max-w-2xl text-center">
-        <img src="{{ asset('images/logo.png') }}" alt="Football Crush" style="width: 9rem; height: 9rem" class="mx-auto">
+        <img src="{{ asset('images/logo.png') }}" alt="Football Crush" class="mx-auto h-auto w-56 sm:w-72">
         @auth
             <h1 class="mt-4 text-3xl font-bold text-navy">Ciao {{ auth()->user()->name }}</h1>
         @else
