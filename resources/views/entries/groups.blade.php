@@ -11,6 +11,11 @@
             <p class="text-sm text-slate-600">{{ $entry->tournament->name }} {{ $entry->tournament->edition }} · Fase a gironi</p>
         </header>
 
+        <a href="{{ route('entries.summary', $entry) }}"
+           class="mb-6 flex items-center justify-between rounded-xl border-2 border-navy bg-white px-4 py-3 font-bold text-navy hover:bg-navy hover:text-white">
+            <span>📊 Riepilogo classifiche</span><span>&rarr;</span>
+        </a>
+
         @if ($locked)
             <div class="mb-6 rounded-xl border-l-4 border-navy bg-navy/5 p-4" role="status">
                 <p class="font-bold text-navy">🔒 Pronostici chiusi</p>

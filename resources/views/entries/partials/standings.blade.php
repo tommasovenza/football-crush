@@ -17,8 +17,11 @@
                 @foreach ($rows as $i => $row)
                     @php($position = $i + 1)
                     @php($qualified = $position <= $tournament->qualifiers_per_group)
-                    @php($maybeThird = ! $qualified && $tournament->best_thirds > 0 && $position === $tournament->qualifiers_per_group + 1)
-                    <tr class="border-t border-slate-100">
+                    @php($isThird = $tournament->best_thirds > 0 && $position === $tournament->qualifiers_per_group + 1)
+                    {{-- $thirdQualifies: null = non si sa ancora (girone singolo), true/false = deciso dal riepilogo --}}
+                    @php($qualified = $qualified || ($isThird && ($thirdQualifies ?? null) === true))
+                    @php($maybeThird = ! $qualified && $isThird && ($thirdQualifies ?? null) === null)
+                    <tr class="border-t border-slate-100 {{ $qualified ? 'bg-pitch/5' : '' }}" @if ($qualified) data-qualified @endif>
                         <td class="py-2">
                             <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold
                                 {{ $qualified ? 'bg-pitch text-white' : ($maybeThird ? 'bg-gold text-navy' : 'text-slate-500') }}">
@@ -41,7 +44,7 @@
         </table>
         <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
             <span><span class="mr-1 inline-block h-2 w-2 rounded-full bg-pitch"></span>Passa il turno</span>
-            @if ($tournament->best_thirds > 0)
+            @if ($tournament->best_thirds > 0 && ($thirdQualifies ?? null) === null)
                 <span><span class="mr-1 inline-block h-2 w-2 rounded-full bg-gold"></span>Può passare tra le migliori terze</span>
             @endif
         </p>
