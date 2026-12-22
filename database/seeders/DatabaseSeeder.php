@@ -25,15 +25,5 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-
-        $this->call([
-            GroupASeeder::class,
-            GroupBSeeder::class,
-            GroupCSeeder::class,
-            GroupDSeeder::class,
-            GroupESeeder::class,
-            GroupFSeeder::class,
-            MatchesPlayedSeeder::class,
-        ]);
     }
 }

@@ -17,8 +17,6 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('first_game_played', ['false', 'true'])->default('false');
-            $table->enum('second_game_played', ['false', 'true'])->default('false');
             $table->rememberToken();
             $table->timestamps();
         });
