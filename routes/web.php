@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EntryController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ForgetPasswordManager;
 
 // FootballCrush => A FootBall App
@@ -13,9 +14,8 @@ Route::get('/', function () {
 // Other Pages Route
 
 // Rules
-Route::get('/rules', function () {
-    return view('layout.other-pages.rules');
-})->name('rules');
+Route::get('/regole', [PublicController::class, 'rules'])->name('rules');
+Route::redirect('/rules', '/regole', 301);
 
 // Route that show scoreboard
 Route::get('/scoreboard', function () {
