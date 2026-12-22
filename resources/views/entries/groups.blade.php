@@ -84,6 +84,8 @@
                     </button>
                 </div>
                 </form>
+
+                @include('entries.partials.standings', ['rows' => $standings[$group->id], 'tournament' => $entry->tournament])
             </section>
         @empty
             <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center">
