@@ -1,25 +1,52 @@
-# Football Crush · Schema del database (proposta)
+# Football Crush · Schema del database
 
-Bozza da discutere prima di scrivere codice.
+Stato: **implementato** sul branch `database-nuovo` (migration in `database/migrations/2026_12_22_*`).
 
-| Tabella | A cosa serve |
+## Tabelle
+
+| Tabella | A cosa serve | Colonne principali |
+|---|---|---|
+| **users** | Utenti (auth di Laravel). | chiave `id` (standard Laravel), `is_admin` |
+| **teams** | Archivio delle nazionali, riusato da tutti i tornei. | `name` (italiano), `flag_code` unico per flag-icons (`it`, `br`, `gb-eng`), `fifa_code` (ITA), `fifa_ranking` |
+| **tournaments** | Un torneo e il suo formato. | `name`, `edition`, `slug`, `qualifiers_per_group`, `best_thirds`, `tiebreakers` (JSON ordinato), `predictions_close_at` |
+| **groups** | Gironi del torneo. | `tournament_id`, `name` (A, B…), unico per torneo |
+| **group_team** | Squadre di ogni girone. | `group_id`, `team_id`, `position` (ordine di sorteggio) |
+| **matches** | Tutte le partite, gironi e fase finale, create subito. | `stage`, `group_id`, `slot` (unico per torneo), `home_source` / `away_source`, squadre, `kickoff_at`, gol al 120', `decided_in`, `winner_team_id` |
+| **entries** | Le schedine. | `user_id`, `tournament_id`, `name`, `type` (win/lose), cache `points`, `exact_count`, `outcomes_count` |
+| **predictions** | Un pronostico per partita per schedina. | `entry_id`, `match_id` (coppia unica), gol; fase finale: squadre scelte, `winner_team_id`, `decided_in`; cache `points` |
+
+Model: `Team`, `Tournament`, `Group`, `FootballMatch` (tabella `matches`: `Match` è una parola riservata di PHP), `Entry`, `Prediction`.
+Enum in `app/Enums`: `Stage`, `EntryType`, `DecidedIn`, `Tiebreaker`.
+
+## Notazione dei source
+
+| Source | Significato |
 |---|---|
-| **teams** | Archivio delle nazionali: nome italiano, codice bandiera per flag-icons (`br`, `it`, `gb-eng`). Si riusa per ogni torneo. |
-| **tournaments** | Nome, edizione ("Brasil 2027"), formato (`qualifiers_per_group`, `best_thirds`), scadenza dei pronostici. |
-| **groups** | Gironi del torneo (`tournament_id`, `name`: "A"). |
-| **group_team** | Quali squadre stanno in quale girone. |
-| **matches** | Tutte le partite, gironi e fase finale, create subito. Campi: `stage` (group, r16, qf, sf, third, final), `group_id` (solo gironi), `slot` ("R16-1"), `home_source` / `away_source` ("1A", "2B", "W:R16-1", "L:SF-1"), squadre, `kickoff_at`, gol al 120', `decided_in` (90, et, pens), `winner_team_id`. |
-| **entries** | Le schedine: `user_id`, `tournament_id`, `type` (win, lose), nome; cache di `points`, `exact_count`, `outcomes_count` per classifiche e spareggi. Massimo 2 per utente e torneo (controllato dal codice). |
-| **predictions** | Un pronostico per partita per schedina: gol; nella fase finale anche le squadre messe dal giocatore in quella sfida, `winner_team_id`, `decided_in`; cache di `points`. |
-| **users** | Aggiungere `is_admin`. |
+| `A1` | squadra in posizione 1 del sorteggio del girone A |
+| `1A` | prima classificata del girone A |
+| `3ADEF` | migliore terza tra i gironi A, D, E, F (Europei) |
+| `W:QF-1` | vincente della partita QF-1 |
+| `L:SF-1` | perdente della partita SF-1 (finale 3° posto) |
 
-## Idee chiave
+Lo stesso codice costruirà il tabellone del giocatore (dai suoi pronostici) e quello reale (dai risultati).
 
-1. **Un'unica tabella `matches`** sostituisce `group_a`…`group_f`, `first/second/third_round_matches`, `played_matches`. Le classifiche dei gironi si calcolano dalle partite (punti, differenza reti, gol fatti).
-2. **I `source` descrivono il tabellone come dati.** Lo stesso codice costruisce il tabellone del giocatore (dai suoi pronostici) e quello reale (dai risultati). Per gli Europei si aggiungono i source delle migliori terze e la tabella UEFA.
-3. **Punti come cache.** Quando l'admin inserisce un risultato si ricalcolano i punti dei pronostici di quella partita e i totali delle schedine. Il calcolo sta in un posto solo, coperto dai test.
+## Decisioni
 
-## Da decidere
+- **Spareggi nel girone:** criteri salvati come ordine configurabile nel torneo (`tournaments.tiebreakers`). Mondiali: criteri FIFA (punti, differenza reti, gol fatti, poi scontri diretti). Europei: criteri UEFA (scontri diretti prima). Il fair play non c'è perché non registriamo i cartellini. **Riserva finale**, sempre: ranking FIFA, poi ordine alfabetico. Niente tabella `entry_group_positions`.
+- **Nome della schedina:** nickname libero, obbligatorio, massimo 40 caratteri, unico nel torneo (indice unico `tournament_id` + `name`).
+- **Massimo 2 schedine** per utente e torneo: controllato nel model `Entry` (`TooManyEntriesException`).
+- **Chiave di `users`** riportata a `id`. Era `user_id` dal 2024, scelta fuori standard.
+- **Cancellazioni:** cancellare un torneo cancella gironi, partite, schedine e pronostici. Una squadra usata in un girone o in una partita non si può cancellare.
+- **Punti come cache:** quando l'admin inserisce un risultato si ricalcolano i punti dei pronostici di quella partita e i totali delle schedine.
 
-- **Pareggio totale nel girone:** ordine scelto dal giocatore (serve una tabella `entry_group_positions`) oppure criterio automatico (scontro diretto, poi alfabetico)?
-- **Nome delle schedine:** nome libero ("Prudente", "Rischio") o automatico ("Tommaso 1", "Tommaso 2")?
+## Dati di partenza (seeder)
+
+- **TeamSeeder:** le 24 squadre degli Europei 2024 + Brasile. `fifa_ranking` ancora vuoto.
+- **Euro2024Seeder:** torneo di prova con gironi e tabellone ufficiali (51 partite). Risultati non ancora caricati.
+- **WomensWorldCup2027Seeder:** 8 gironi segnaposto senza squadre, 64 partite. Tabellone sullo schema del 2023: **da verificare** sul calendario ufficiale 2027. `predictions_close_at` da impostare con l'orario della partita inaugurale.
+
+Test: `tests/Feature/DatabaseSchemaTest.php` (girano su SQLite in memoria, non toccano il database di sviluppo).
+
+## Migliori terze
+
+La logica originale (2024) era in `app/Http/Controllers/CreateRealScoreboard.php`, rimosso dal branch. Resta su `main` e nella storia di git (commit `c0cc100`, "created function for having ranked best thirds teams"). Per gli Europei servirà anche la tabella UEFA che assegna le terze agli slot `3ADEF`, `3DEF`, `3ABC`, `3ABCD`.
