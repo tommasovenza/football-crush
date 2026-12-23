@@ -48,6 +48,17 @@
                 </div>
             </div>
             <p class="text-sm text-slate-600">Due schedine per vincere competono nella stessa classifica, come due giocatori diversi.</p>
+            <div class="rounded-xl border-l-4 border-gold bg-gold/10 p-4 text-slate-700">
+                <p class="font-bold text-navy">Solo schedine complete</p>
+                <p class="mt-1">
+                    Entra in classifica, principale o maglia nera, solo la schedina che alla scadenza ha un pronostico per
+                    <strong>ogni partita</strong>, gironi e tabellone. Se alla scadenza restano partite da ricontrollare:
+                </p>
+                <ul class="mt-1 list-disc space-y-1 pl-5">
+                    <li>la schedina <strong>per vincere</strong> resta in classifica, con zero punti per quelle partite;</li>
+                    <li>la schedina <strong>per perdere</strong> è esclusa dalla maglia nera.</li>
+                </ul>
+            </div>
             <div class="rounded-xl bg-slate-100 p-4 text-sm text-slate-700">
                 <p class="font-bold text-navy">Spareggi</p>
                 <ul class="mt-1 list-disc space-y-1 pl-5">
@@ -124,7 +135,8 @@
                     ['agli ottavi', '9'],
                     ['ai quarti', '18'],
                     ['in semifinale', '27'],
-                    ['in finale (1° o 3° posto)', '36'],
+                    ['in finale', '36'],
+                    ['nella finale 3° posto', '36'],
                 ],
             ])
             @include('public.partials.example', ['slot' => "Porto l'Italia in semifinale e nella realtà ci arriva, anche battendo avversari diversi: 9 + 18 + 27 = <strong>54 punti</strong>."])

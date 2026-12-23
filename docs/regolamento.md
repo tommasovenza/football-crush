@@ -10,6 +10,10 @@ Si compila tutto **prima del torneo**. I pronostici si chiudono al fischio d'ini
   - **per perdere**: conta nella classifica della **maglia nera**, vince chi fa **meno** punti.
 - Due schedine per vincere competono nella stessa classifica, come due giocatori diversi.
 
+**Solo schedine complete.** Entra in classifica, principale o maglia nera, solo la schedina che alla scadenza ha un pronostico per **ogni partita**, gironi e tabellone. Se alla scadenza restano partite [da ricontrollare](#tabellone):
+- la schedina **per vincere** resta in classifica, con zero punti per quelle partite;
+- la schedina **per perdere** è esclusa dalla maglia nera.
+
 **Spareggi**
 - Classifica principale: a pari punti vince chi ha indovinato più risultati esatti.
 - Maglia nera: a pari punti vince chi ha indovinato meno esiti (1 X 2).
@@ -58,7 +62,8 @@ Per ogni squadra messa in un turno che a quel turno **ci arriva davvero**, contr
 | agli ottavi | 9 |
 | ai quarti | 18 |
 | in semifinale | 27 |
-| in finale (1° o 3° posto) | 36 |
+| in finale | 36 |
+| nella finale 3° posto | 36 |
 
 Non conta la posizione nel girone: una squadra pronosticata prima che si qualifica seconda vale uguale.
 
