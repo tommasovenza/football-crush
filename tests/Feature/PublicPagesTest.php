@@ -31,6 +31,13 @@ class PublicPagesTest extends TestCase
             ->assertSee('54 punti', false);
     }
 
+    public function test_rules_page_explains_matches_to_recheck(): void
+    {
+        $this->get('/regole')
+            ->assertSee('Partite da ricontrollare')
+            ->assertSee('vale come non compilata');
+    }
+
     public function test_old_rules_url_redirects(): void
     {
         $this->get('/rules')->assertRedirect('/regole');

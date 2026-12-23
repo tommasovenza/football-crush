@@ -51,7 +51,7 @@ class EntryBracketTest extends TestCase
     /** Testo di una partita degli ottavi, senza spazi superflui. */
     private function r16(string $html, string $slot): string
     {
-        $start = strpos($html, 'data-r16="'.$slot.'"');
+        $start = strpos($html, 'data-slot="'.$slot.'"');
         $chunk = substr($html, $start, strpos($html, '</li>', $start) - $start);
 
         return trim(preg_replace('/\s+/', ' ', strip_tags('<x '.$chunk)));
@@ -85,7 +85,7 @@ class EntryBracketTest extends TestCase
 
         $html = $this->bracket()->assertOk()->assertSee('Ottavi')->getContent();
 
-        $this->assertSame(8, substr_count($html, 'data-r16="'));
+        $this->assertSame(8, substr_count($html, 'data-slot="R16-'));
 
         $expected = [
             'R16-1' => ['Germania', 'Inghilterra'],      // 1A - 2C

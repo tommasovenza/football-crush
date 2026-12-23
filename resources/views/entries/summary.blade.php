@@ -14,6 +14,8 @@
             <p class="text-sm text-slate-600">{{ $tournament->name }} {{ $tournament->edition }} · Riepilogo dei gironi</p>
         </header>
 
+        @include('entries.partials.stale-alert', ['count' => $staleCount, 'link' => route('entries.bracket', $entry)])
+
         @if ($missing > 0)
             <div class="mb-6 rounded-xl border-l-4 border-gold bg-gold/10 p-4" role="alert">
                 <p class="font-bold text-navy">

@@ -100,6 +100,18 @@
                 <li><strong>pareggio</strong> → si va ai rigori: si sceglie chi passa;</li>
                 <li><strong>vittoria</strong> → si sceglie se arriva nei 90' o ai supplementari.</li>
             </ul>
+            <div class="rounded-xl border-l-4 border-gold bg-gold/10 p-4 text-slate-700">
+                <p class="font-bold text-navy">Partite da ricontrollare</p>
+                <p class="mt-1">
+                    Se si cambia un girone o chi passa in una partita, alcune sfide già compilate possono avere squadre
+                    diverse: il gioco le segnala e vanno compilate di nuovo. Una partita rimasta da ricontrollare alla
+                    scadenza <strong>vale come non compilata</strong>:
+                </p>
+                <ul class="mt-1 list-disc space-y-1 pl-5">
+                    <li>zero punti per quella partita;</li>
+                    <li>zero punti, nei turni dopo, per le squadre che da lì sarebbero andate avanti.</li>
+                </ul>
+            </div>
 
             <h3 class="pt-2 text-lg font-bold text-navy">1. Squadre arrivate al turno</h3>
             <p class="text-slate-700">

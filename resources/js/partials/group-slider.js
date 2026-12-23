@@ -1,4 +1,5 @@
-// Slider dei gironi (/torneo e gironi del pronostico): un girone alla volta.
+// Slider dei gironi (/torneo e gironi del pronostico) e dei turni del tabellone:
+// un girone o un turno alla volta.
 // Lo scorrimento col dito lo fa il browser (scroll-snap orizzontale);
 // qui si sincronizzano pulsanti, frecce e #girone-X nell'indirizzo.
 
@@ -13,19 +14,19 @@ function initSlider(slider) {
         track.style.height = slides[current].offsetHeight + 'px'
     }
 
-    function mark(index) {
+    function mark(index, writeHash = true) {
         if (index === current) return
         current = index
         fitHeight()
         buttons.forEach((button, i) => button.setAttribute('aria-current', i === index ? 'true' : 'false'))
         slides.forEach((slide, i) => slide.toggleAttribute('inert', i !== index))
-        history.replaceState(null, '', '#' + slides[index].id)
+        if (writeHash) history.replaceState(null, '', '#' + slides[index].id)
     }
 
-    function goTo(index, smooth = true) {
+    function goTo(index, smooth = true, writeHash = true) {
         index = Math.max(0, Math.min(slides.length - 1, index))
         track.scrollTo({ left: index * track.clientWidth, behavior: smooth ? 'smooth' : 'instant' })
-        mark(index)
+        mark(index, writeHash)
     }
 
     slider.addEventListener('click', event => {
@@ -54,7 +55,12 @@ function initSlider(slider) {
 
     // All'apertura: il girone dell'indirizzo (anche dopo "Salva girone"), altrimenti il primo.
     const fromHash = slides.findIndex(slide => '#' + slide.id === location.hash)
-    goTo(Math.max(0, fromHash), false)
+    // L'indirizzo non si tocca: scriverlo ora farebbe saltare la pagina oltre gli avvisi in cima.
+    goTo(Math.max(0, fromHash), false, false)
+
+    // Se il contenuto cambia altezza (le scelte del tabellone) il binario si adegua.
+    const observer = new ResizeObserver(fitHeight)
+    slides.forEach(slide => observer.observe(slide))
 }
 
 document.querySelectorAll('[data-group-slider]').forEach(initSlider)

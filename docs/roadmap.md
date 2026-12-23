@@ -16,6 +16,12 @@ Il gioco deve essere online **entro fine maggio 2027**.
 | Iscrizioni | 1 – 23 giugno | gli amici compilano le schedine | — |
 | Torneo | 24 giugno – 25 luglio | inserimento risultati | classifica finale |
 
+## Fatto in anticipo
+
+- ✅ **Pagine pubbliche** (dicembre 2026): torneo e regole, visibili senza login.
+- ✅ **Riepilogo dei gironi** del pronostico (dicembre 2026): classifiche, qualificate e migliori terze.
+- ✅ **Tabellone compilabile** (dicembre 2026): dagli ottavi alla finale e alla finale 3° posto, con avviso delle partite da ricontrollare.
+
 ## Indispensabile
 Regole, database generico, pronostici usabili da telefono, calcolo punti con test, classifiche, admin protetto, deploy.
 
