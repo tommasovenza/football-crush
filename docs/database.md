@@ -69,9 +69,28 @@ Le squadre attuali non sono salvate: `Bracket` le ricalcola a ogni lettura dalle
 
 - Solo una partita `done` manda avanti la vincente (`W:`) e la perdente (`L:`).
 - Cambiare un girone o una vincente non cancella nessun pronostico: se le squadre tornano quelle di prima, torna valido.
-- **Per il calcolo dei punti:** contano solo le partite `done`. La riga in `predictions` da sola non basta, perché può essere rimasta da ricontrollare: vale come non compilata (vedi [regolamento](regolamento.md)).
+- **Per il calcolo dei punti:** partita, podio e squadre mandate avanti contano solo se la partita è `done`. La riga in `predictions` da sola non basta, perché può essere rimasta da ricontrollare: vale come non compilata (vedi [regolamento](regolamento.md)). Le squadre che risultano in una partita `stale`, `empty` o `waiting` prendono invece i punti di arrivo a **quel** turno: ci sono arrivate dai gironi o da una partita valida.
 
 Test: `tests/Feature/BracketTest.php` (logica) e `tests/Feature/BracketPredictionsTest.php` (salvataggio, pagina e avvisi).
+
+## Calcolo dei punti
+
+Le regole sono nel [regolamento](regolamento.md). Per ora il calcolo legge soltanto: le colonne cache (`points`, `exact_count`, `outcomes_count`) non sono ancora scritte.
+
+| Classe | Cosa fa |
+|---|---|
+| `app/Support/MatchScore.php` | punti di un pronostico su una partita, già moltiplicati per il turno, con esito e risultato esatto |
+| `app/Support/EntryScore.php` | punti di una schedina: `groupPoints`, `arrivalPoints`, `matchPoints`, `podiumPoints`, totale `points`; per gli spareggi `exactCount` e `outcomesCount` |
+| `EntryType::rankingKey()` | ordine della classifica principale e della maglia nera, spareggi compresi |
+
+Moltiplicatori e punti di arrivo sono in `app/Enums/Stage.php`.
+
+- **Finali:** finale e finale 3° posto sono due turni separati, per i punti di arrivo e per la sfida indovinata.
+- **Stessa sfida:** si cerca in tutto il turno, anche in un altro slot e a squadre invertite.
+- **Spareggi:** risultati esatti ed esiti si contano nei gironi e nelle partite indovinate del tabellone, senza moltiplicatore.
+- **Dati reali da compilare in `matches`:** nella fase finale `home_team_id` e `away_team_id` (danno i punti di arrivo, anche prima che si giochi), gol al 120' e `decided_in`. `winner_team_id` serve nelle due finali: senza, il podio vale zero.
+
+Test: `tests/Unit/MatchScoreTest.php`, `tests/Unit/EntryTypeTest.php` e `tests/Feature/EntryScoreTest.php`.
 
 ## Migliori terze
 

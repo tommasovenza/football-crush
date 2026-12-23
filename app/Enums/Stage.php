@@ -39,4 +39,16 @@ enum Stage: string
             self::ThirdPlace, self::Final => 4,
         };
     }
+
+    /** Punti per ogni squadra arrivata davvero a questo turno (regolamento: tabellone, punto 1). */
+    public function arrivalPoints(): int
+    {
+        return match ($this) {
+            self::Group => 0,
+            self::RoundOf16 => 9,
+            self::QuarterFinal => 18,
+            self::SemiFinal => 27,
+            self::ThirdPlace, self::Final => 36,
+        };
+    }
 }
