@@ -1,8 +1,15 @@
 @extends('layout.app')
 
+@use('App\Enums\BracketStatus')
 @section('page_title', 'Tabellone · '.$entry->name)
 
 @section('content')
+@php
+    // "Finali" solo se c'è anche la finale 3° posto.
+    $names = $rounds->map(fn ($r) => $r['round'] === App\Enums\BracketRound::Finals && $r['matches']->count() === 1 ? 'Finale' : $r['round']->label());
+    $champion = $bracket->match('F')?->winner();
+    $complete = $bracket->matches()->every(fn ($m) => $m->status === BracketStatus::Done);
+@endphp
 <div class="px-4 py-6 sm:py-10">
     <div class="mx-auto w-full max-w-2xl">
         <a href="{{ route('entries.summary', $entry) }}" class="text-sm font-semibold text-pitch">&larr; Riepilogo gironi</a>
@@ -11,28 +18,88 @@
             <p class="text-sm text-slate-600">{{ $entry->tournament->name }} {{ $entry->tournament->edition }} · Tabellone</p>
         </header>
 
-        <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" aria-labelledby="ottavi">
-            <h2 id="ottavi" class="bg-navy px-4 py-3 text-lg font-bold text-white">Ottavi <span class="text-gold">di finale</span></h2>
-            <ul class="divide-y divide-slate-100">
-                @foreach ($roundOf16 as $row)
-                    <li class="px-3 py-3 sm:px-4" data-r16="{{ $row['match']->slot }}">
-                        <p class="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-slate-500">
-                            <span class="text-pitch">{{ $row['match']->slot }}</span> ·
-                            {{ $row['match']->kickoff_at?->timezone('Europe/Rome')->locale('it')->translatedFormat('D j M · H:i') ?? 'Data da definire' }}
-                        </p>
-                        <div class="flex items-center gap-2">
-                            @include('entries.partials.team', ['team' => $row['home'], 'source' => $row['match']->home_source, 'align' => 'left'])
-                            <span class="shrink-0 text-xs font-bold text-slate-400">{{ $row['match']->home_source }} · {{ $row['match']->away_source }}</span>
-                            @include('entries.partials.team', ['team' => $row['away'], 'source' => $row['match']->away_source, 'align' => 'right'])
-                        </div>
-                    </li>
-                @endforeach
-            </ul>
-        </section>
+        @if ($locked)
+            <div class="mb-6 rounded-xl border-l-4 border-navy bg-navy/5 p-4" role="status">
+                <p class="font-bold text-navy">🔒 Pronostici chiusi</p>
+                <p class="text-sm text-slate-600">
+                    Si potevano modificare fino al
+                    {{ $entry->tournament->predictions_close_at->timezone('Europe/Rome')->locale('it')->translatedFormat('j F Y \a\l\l\e H:i') }}.
+                </p>
+            </div>
+        @endif
 
-        <p class="mt-4 rounded-xl bg-slate-100 p-4 text-sm text-slate-600">
-            Gli accoppiamenti nascono dalle tue classifiche dei gironi. La compilazione del tabellone arriverà presto.
-        </p>
+        @include('entries.partials.stale-alert', ['count' => $bracket->staleCount()])
+
+        @if ($complete)
+            <div class="mb-6 rounded-xl border-l-4 border-pitch bg-pitch/10 p-4" role="status">
+                <p class="font-bold text-pitch">✓ Tabellone completo</p>
+                <p class="text-sm text-slate-700">Per te vince: <strong>{{ $champion?->name }}</strong></p>
+            </div>
+        @endif
+
+        <div data-group-slider class="mb-8">
+            <nav class="mb-4 grid grid-cols-4 gap-2" aria-label="Turni">
+                @foreach ($rounds as $i => ['round' => $round, 'matches' => $matches])
+                    @php($done = $matches->filter(fn ($m) => $m->status === BracketStatus::Done)->count())
+                    @php($roundStale = $matches->contains(fn ($m) => $m->status === BracketStatus::Stale))
+                    <a href="#{{ $round->value }}" data-slide-to="{{ $i }}"
+                       aria-label="{{ $names[$i] }}, {{ $done }} di {{ $matches->count() }} compilate{{ $roundStale ? ', da ricontrollare' : '' }}"
+                       class="flex h-14 flex-col items-center justify-center rounded-lg bg-pitch text-sm font-bold text-white shadow-sm transition hover:brightness-110 aria-[current=true]:bg-navy aria-[current=true]:text-gold aria-[current=true]:ring-2 aria-[current=true]:ring-gold">
+                        <span>{{ $names[$i] === 'Semifinali' ? 'Semi' : $names[$i] }}</span>
+                        <span class="text-xs font-semibold">{{ $roundStale ? '⚠️ ' : '' }}{{ $done }}/{{ $matches->count() }}</span>
+                    </a>
+                @endforeach
+            </nav>
+
+            <div data-slider-track class="flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain">
+            @foreach ($rounds as $i => ['round' => $round, 'matches' => $matches])
+                @php($bag = $errors->getBag('round_'.$round->value))
+                @php($open = $matches->contains(fn ($m) => $m->status !== BracketStatus::Waiting))
+                <section id="{{ $round->value }}" class="w-full shrink-0 snap-start scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+                    <h2 class="bg-navy px-4 py-3 text-lg font-bold text-white">{{ $names[$i] }}</h2>
+                    <div class="flex items-center justify-between bg-slate-50 px-4 text-sm font-semibold">
+                        @if ($i > 0)
+                            <a href="#{{ $rounds[$i - 1]['round']->value }}" data-slide-to="{{ $i - 1 }}" class="py-3 text-pitch hover:underline">&lsaquo; {{ $names[$i - 1] }}</a>
+                        @else
+                            <span></span>
+                        @endif
+                        @if ($i < $rounds->count() - 1)
+                            <a href="#{{ $rounds[$i + 1]['round']->value }}" data-slide-to="{{ $i + 1 }}" class="py-3 text-pitch hover:underline">{{ $names[$i + 1] }} &rsaquo;</a>
+                        @endif
+                    </div>
+
+                    {{-- Messaggi in cima: dopo il salvataggio la pagina si riapre qui. --}}
+                    @if ($bag->has('locked') || $bag->has('outdated'))
+                        <p class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-red-600" role="alert">{{ $bag->first('locked') ?: $bag->first('outdated') }}</p>
+                    @elseif ($bag->any())
+                        <p class="border-b border-slate-100 px-4 py-3 text-sm font-semibold text-red-600" role="alert">Non è stato salvato niente: controlla le partite in rosso.</p>
+                    @elseif (session('saved_round') === $round->value)
+                        <p class="border-b border-slate-100 bg-pitch/10 px-4 py-3 text-sm font-semibold text-pitch" role="status">✓ {{ $names[$i] }}: salvato</p>
+                    @endif
+
+                    @if (! $locked && $i > 0 && $matches->contains(fn ($m) => $m->status === BracketStatus::Waiting))
+                        <p class="border-b border-slate-100 px-4 py-3 text-sm text-slate-600">Le squadre che mancano arrivano dal turno prima: completa e salva {{ ['ottavi' => 'gli ottavi', 'quarti' => 'i quarti', 'semifinali' => 'le semifinali'][$rounds[$i - 1]['round']->value] }}.</p>
+                    @endif
+
+                    <form method="POST" action="{{ route('entries.bracket.save', [$entry, $round]) }}" novalidate>
+                        @csrf
+                        <ul class="divide-y divide-slate-200">
+                            @foreach ($matches as $m)
+                                @include('entries.partials.bracket-match')
+                            @endforeach
+                        </ul>
+                        @if ($open && ! $locked)
+                            <div class="border-t border-slate-100 bg-slate-50 px-4 py-3">
+                                <button type="submit" class="w-full rounded-lg bg-gold px-4 py-3 font-bold text-navy shadow-sm transition hover:brightness-95">
+                                    Salva {{ $names[$i] }}
+                                </button>
+                            </div>
+                        @endif
+                    </form>
+                </section>
+            @endforeach
+            </div>
+        </div>
     </div>
 </div>
 @endsection

@@ -11,6 +11,8 @@
             <p class="text-sm text-slate-600">{{ $entry->tournament->name }} {{ $entry->tournament->edition }} · Fase a gironi</p>
         </header>
 
+        @include('entries.partials.stale-alert', ['count' => $staleCount, 'link' => route('entries.bracket', $entry)])
+
         <a href="{{ route('entries.summary', $entry) }}"
            class="mb-6 flex items-center justify-between rounded-xl border-2 border-navy bg-white px-4 py-3 font-bold text-navy hover:bg-navy hover:text-white">
             <span>📊 Riepilogo classifiche</span><span>&rarr;</span>
@@ -50,6 +52,14 @@
                     Girone <span class="text-gold">{{ $group->name }}</span>
                 </h2>
                 @include('partials.group-slider.arrows', ['index' => $loop->index])
+
+                {{-- Dopo il salvataggio la pagina si riapre qui: l'avviso in cima resterebbe fuori schermo. --}}
+                @if ($staleCount > 0 && session('saved_group') === $group->id)
+                    <p class="border-b border-slate-100 bg-gold/10 px-4 py-2 text-sm text-navy" role="status" data-stale-after-save>
+                        ⚠️ {{ $staleCount === 1 ? '1 partita del tabellone' : "$staleCount partite del tabellone" }} da ricontrollare.
+                        <a href="{{ route('entries.bracket', $entry) }}" class="inline-block py-1 font-bold text-pitch underline">Vai al tabellone</a>
+                    </p>
+                @endif
 
                 @php($bag = $errors->getBag('group'.$group->id))
                 <form method="POST" data-group-form action="{{ route('entries.groups.save', [$entry, $group]) }}">

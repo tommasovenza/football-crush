@@ -45,6 +45,10 @@ Il tabellone nasce dalle classifiche dei gironi della schedina. Per ogni partita
 - **pareggio** → la partita va ai rigori: si sceglie chi passa;
 - **vittoria** → si sceglie se arriva **nei 90'** o **ai supplementari**.
 
+**Partite da ricontrollare.** Se si cambia un girone o chi passa in una partita, alcune sfide già compilate possono avere squadre diverse: il gioco le segnala e vanno compilate di nuovo. Una partita rimasta da ricontrollare alla scadenza **vale come non compilata**:
+- zero punti per quella partita;
+- zero punti, nei turni dopo, per le squadre che da lì sarebbero andate avanti.
+
 ### 1. Squadre arrivate al turno
 
 Per ogni squadra messa in un turno che a quel turno **ci arriva davvero**, contro chiunque, si prendono punti. I punti si sommano turno dopo turno.

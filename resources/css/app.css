@@ -15,6 +15,13 @@
 /* Menu mobile: niente triangolino del <details> */
 .site-header summary::-webkit-details-marker { display: none; }
 
+/* Tabellone senza JavaScript: le scelte sotto il risultato restano tutte visibili */
+@layer base {
+    @media (scripting: none) {
+        [data-choice][hidden] { display: block !important; }
+    }
+}
+
 /* Slider dei gironi: niente barra di scorrimento orizzontale */
 [data-slider-track] { scrollbar-width: none; }
 [data-slider-track]::-webkit-scrollbar { display: none; }
