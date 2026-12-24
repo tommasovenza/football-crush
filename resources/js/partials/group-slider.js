@@ -1,4 +1,5 @@
-// Slider dei gironi (/torneo e gironi del pronostico) e dei turni del tabellone:
+// Slider dei gironi (/torneo e gironi del pronostico), dei turni del tabellone
+// e delle partite nell'area admin:
 // un girone o un turno alla volta.
 // Lo scorrimento col dito lo fa il browser (scroll-snap orizzontale);
 // qui si sincronizzano pulsanti, frecce e #girone-X nell'indirizzo.

@@ -1,4 +1,4 @@
-// Partite del tabellone: sotto il risultato mostra la scelta giusta
+// Partite del tabellone, nel pronostico e nell'area admin: sotto il risultato mostra la scelta giusta
 // (pareggio: chi passa ai rigori; vittoria: 90' o supplementari)
 // e segna la squadra che passa. Il controllo vero lo fa il server.
 

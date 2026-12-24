@@ -1,6 +1,5 @@
 {{-- Una partita del tabellone. Squadre una sopra l'altra: da telefono i nomi si leggono interi. --}}
 @use('App\Enums\BracketStatus')
-@use('App\Enums\DecidedIn')
 @php
     $match = $m->match;
     $id = $match->id;
@@ -18,7 +17,6 @@
     $draw = $filled && (int) $goals['home'] === (int) $goals['away'];
     $error = collect(['home', 'away', 'winner', 'decided_in'])->map(fn ($f) => $bag->first("predictions.$id.$f"))->first(fn ($e) => $e !== '');
     $sourceLabel = fn (?string $s) => preg_match('/^([WL]):(.+)$/', $s ?? '', $x) ? ($x[1] === 'W' ? 'Vincente ' : 'Perdente ').$x[2] : $s;
-    $choice = 'flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-slate-300 bg-white px-2 py-2 text-center text-sm font-bold text-navy has-checked:border-navy has-checked:bg-navy has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-gold has-disabled:cursor-default';
 @endphp
 <li class="px-3 py-4 sm:px-4 {{ $stale ? 'bg-gold/10' : '' }}" data-slot="{{ $match->slot }}" data-status="{{ $m->status->value }}"
     @unless ($waiting) data-bracket-match @endunless @if ($error) data-match-error @endif>
@@ -69,28 +67,11 @@
             <p class="mt-2 text-sm text-slate-600">Il tuo pronostico è salvato: torna valido se qui arrivano le stesse squadre.</p>
         @endif
     @else
-        <fieldset class="mt-3" data-choice="winner" @if (! $draw) hidden @endif>
-            <legend class="mb-2 text-sm font-semibold text-slate-600">Pareggio: chi passa ai rigori?</legend>
-            <div class="grid grid-cols-2 gap-2">
-                @foreach (['home' => $m->home, 'away' => $m->away] as $side => $team)
-                    <label class="{{ $choice }}">
-                        <input type="radio" class="sr-only" data-side="{{ $side }}" name="predictions[{{ $id }}][winner]" value="{{ $team->id }}" @checked($winner === $team->id) @disabled($locked)>
-                        {{ $team->name }}
-                    </label>
-                @endforeach
-            </div>
-        </fieldset>
-        <fieldset class="mt-3" data-choice="decided_in" @if (! $filled || $draw) hidden @endif>
-            <legend class="mb-2 text-sm font-semibold text-slate-600">Quando arriva la vittoria?</legend>
-            <div class="grid grid-cols-2 gap-2">
-                @foreach ([[DecidedIn::Regular, "Nei 90'"], [DecidedIn::ExtraTime, 'Ai supplementari']] as [$case, $label])
-                    <label class="{{ $choice }}">
-                        <input type="radio" class="sr-only" name="predictions[{{ $id }}][decided_in]" value="{{ $case->value }}" @checked($decidedIn === $case->value) @disabled($locked)>
-                        {{ $label }}
-                    </label>
-                @endforeach
-            </div>
-        </fieldset>
+        @include('partials.knockout-choices', [
+            'home' => $m->home, 'away' => $m->away,
+            'winnerField' => "predictions[$id][winner]", 'decidedInField' => "predictions[$id][decided_in]",
+            'disabled' => $locked,
+        ])
     @endif
 
     @if ($error)

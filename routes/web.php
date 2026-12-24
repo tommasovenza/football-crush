@@ -1,6 +1,9 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\AdminMatchController;
+use App\Http\Controllers\AdminQualifiersController;
 use App\Http\Controllers\EntryController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PublicController;
@@ -50,6 +53,17 @@ Route::middleware('auth')->group(function () {
     Route::post('/pronostici/{entry}/gironi/{group}', [EntryController::class, 'saveGroup'])->name('entries.groups.save');
 });
 
+
+// Area admin: un giocatore riceve un errore 403
+Route::middleware(['auth', 'can:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [AdminController::class, 'index'])->name('index');
+    Route::get('/ottavi', [AdminQualifiersController::class, 'show'])->name('qualifiers.show');
+    Route::put('/ottavi', [AdminQualifiersController::class, 'update'])->name('qualifiers.update');
+    Route::get('/partite', [AdminMatchController::class, 'index'])->name('matches.index');
+    Route::get('/partite/{match}', [AdminMatchController::class, 'show'])->name('matches.show');
+    Route::put('/partite/{match}', [AdminMatchController::class, 'update'])->name('matches.update');
+    Route::delete('/partite/{match}', [AdminMatchController::class, 'destroy'])->name('matches.destroy');
+});
 
 /**
  * Reset Password's Routes

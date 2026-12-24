@@ -26,10 +26,8 @@ class Bracket
     /** @var array<string, BracketMatch> partite già risolte, per slot */
     private array $resolved = [];
 
-    /** @var array<string, string|null> slot della terza (3ADEF) => girone */
-    private array $thirds;
-
-    private bool $groupsComplete;
+    /** @var array<string, Team|null> squadre che arrivano dai gironi, per source; vuoto con i gironi incompleti */
+    private array $qualified;
 
     public function __construct(private EntryStandings $data)
     {
@@ -39,12 +37,9 @@ class Bracket
             ->get()
             ->keyBy('slot');
 
-        $this->groupsComplete = $data->isComplete();
-
-        $thirdSlots = $this->matches->flatMap(fn ($m) => [$m->home_source, $m->away_source])
-            ->filter(fn ($s) => preg_match('/^3[A-Z]{2,}$/', $s ?? ''))
-            ->values()->all();
-        $this->thirds = ThirdPlaceAllocation::allocate($thirdSlots, $data->qualifiedThirdGroups());
+        $this->qualified = $data->isComplete()
+            ? $data->qualified()->resolve($this->matches->flatMap(fn ($m) => [$m->home_source, $m->away_source]))
+            : [];
     }
 
     /** @return Collection<string, BracketMatch> tutte le partite, per slot */
@@ -91,21 +86,6 @@ class Bracket
             return $m[1] === 'W' ? $previous?->winner() : $previous?->loser();
         }
 
-        if (! $this->groupsComplete) {
-            return null;
-        }
-
-        if (preg_match('/^([1-9])([A-Z])$/', $source ?? '', $m)) {
-            return $this->teamAt($m[2], (int) $m[1]);
-        }
-
-        return isset($this->thirds[$source]) ? $this->teamAt($this->thirds[$source], 3) : null;
-    }
-
-    private function teamAt(string $groupName, int $position): ?Team
-    {
-        $group = $this->data->groups->firstWhere('name', $groupName);
-
-        return $group ? ($this->data->standings[$group->id][$position - 1]['team'] ?? null) : null;
+        return $this->qualified[$source] ?? null;
     }
 }

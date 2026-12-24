@@ -289,7 +289,10 @@ class GroupPredictionsTest extends TestCase
             }
             putenv($value === null ? $key : "$key=$value");
         };
-        $originalEnv = $_SERVER['APP_ENV'] ?? null;
+        // PHPUnit imposta APP_ENV in $_ENV e putenv, non in $_SERVER: ogni fonte va rimessa com'era,
+        // altrimenti i test dopo leggono APP_ENV dal .env di sviluppo.
+        $keys = ['APP_ENV', 'FOOTBALL_IGNORE_DEADLINE'];
+        $original = [$_SERVER, $_ENV, array_map(getenv(...), array_combine($keys, $keys))];
 
         $setEnv('FOOTBALL_IGNORE_DEADLINE', 'true');
         try {
@@ -299,8 +302,10 @@ class GroupPredictionsTest extends TestCase
             $setEnv('APP_ENV', 'local');
             $this->assertTrue($config()['ignore_deadline']);
         } finally {
-            $setEnv('FOOTBALL_IGNORE_DEADLINE', null);
-            $setEnv('APP_ENV', $originalEnv);
+            [$_SERVER, $_ENV, $processEnv] = $original;
+            foreach ($processEnv as $key => $value) {
+                putenv($value === false ? $key : "$key=$value");
+            }
         }
     }
 }

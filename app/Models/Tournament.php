@@ -12,7 +12,7 @@ class Tournament extends Model
     protected $fillable = [
         'name', 'edition', 'slug',
         'qualifiers_per_group', 'best_thirds',
-        'tiebreakers', 'predictions_close_at',
+        'tiebreakers', 'predictions_close_at', 'confirmed_qualifiers',
     ];
 
     protected function casts(): array
@@ -20,6 +20,7 @@ class Tournament extends Model
         return [
             'tiebreakers' => AsEnumCollection::of(Tiebreaker::class),
             'predictions_close_at' => 'datetime',
+            'confirmed_qualifiers' => 'array',
         ];
     }
 

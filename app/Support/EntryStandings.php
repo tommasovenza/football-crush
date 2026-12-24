@@ -9,10 +9,7 @@ use Illuminate\Support\Collection;
 
 /**
  * Classifiche di tutti i gironi secondo i pronostici di una schedina,
- * con chi passa il turno: le prime di ogni girone e le migliori terze.
- *
- * Migliori terze: punti, differenza reti, gol fatti, poi ranking FIFA e
- * ordine alfabetico (gli stessi criteri di riserva dei gironi).
+ * con chi passa il turno (QualifiedTeams): le prime di ogni girone e le migliori terze.
  */
 class EntryStandings
 {
@@ -74,30 +71,20 @@ class EntryStandings
             && $this->missingCount() === 0;
     }
 
-    /**
-     * Terze classificate in ordine, con il nome del girone.
-     *
-     * @return array<int, array> righe della classifica + 'group' (nome)
-     */
+    public function qualified(): QualifiedTeams
+    {
+        return new QualifiedTeams($this->entry->tournament, $this->groups, $this->standings);
+    }
+
+    /** @return array<int, array> righe della classifica + 'group' (nome) */
     public function rankedThirds(): array
     {
-        $position = $this->entry->tournament->qualifiers_per_group;
-
-        return $this->groups
-            ->map(fn (Group $g) => isset($this->standings[$g->id][$position])
-                ? $this->standings[$g->id][$position] + ['group' => $g->name]
-                : null)
-            ->filter()
-            ->sort(fn ($a, $b) => [$b['points'], $b['goal_difference'], $b['goals_for']] <=> [$a['points'], $a['goal_difference'], $a['goals_for']]
-                ?: ($a['team']->fifa_ranking ?? PHP_INT_MAX) <=> ($b['team']->fifa_ranking ?? PHP_INT_MAX)
-                ?: strcoll($a['team']->name, $b['team']->name))
-            ->values()
-            ->all();
+        return $this->qualified()->rankedThirds();
     }
 
     /** Nomi dei gironi le cui terze passano il turno. */
     public function qualifiedThirdGroups(): array
     {
-        return array_column(array_slice($this->rankedThirds(), 0, $this->entry->tournament->best_thirds), 'group');
+        return $this->qualified()->qualifiedThirdGroups();
     }
 }

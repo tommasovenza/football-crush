@@ -124,6 +124,31 @@ class GroupStandingsTest extends TestCase
         $this->assertSame(['Beta', 'Gamma', 'Alfa', 'Delta'], $this->names($fifa));
     }
 
+    public function test_uefa_head_to_head_uses_all_its_criteria_before_starting_again(): void
+    {
+        // Girone E degli Europei 2024: tutte a 4 punti. Romania e Belgio hanno +1, ma la
+        // Romania ha più gol (4 contro 2) ed è prima, anche se ha perso con il Belgio.
+        $teams = $this->teams([[1, 'Belgio'], [2, 'Slovacchia'], [3, 'Romania'], [4, 'Ucraina']]);
+        $standings = new GroupStandings($teams, [
+            $this->score(1, 2, 0, 1), $this->score(3, 4, 3, 0), $this->score(1, 3, 2, 0),
+            $this->score(2, 4, 1, 2), $this->score(4, 1, 0, 0), $this->score(2, 3, 1, 1),
+        ], Tiebreaker::uefa());
+
+        $this->assertSame(['Romania', 'Belgio', 'Slovacchia', 'Ucraina'], $this->names($standings->rows()));
+        $this->assertSame([], $standings->ties());
+    }
+
+    public function test_ties_solved_only_by_the_fallback_are_reported(): void
+    {
+        $teams = $this->teams([[1, 'Alfa'], [2, 'Beta'], [3, 'Gamma']]);
+        $standings = new GroupStandings($teams, [
+            $this->score(1, 2, 1, 1), $this->score(3, 1, 1, 0), $this->score(3, 2, 1, 0),
+        ], Tiebreaker::uefa());
+
+        $this->assertSame(['Gamma', 'Alfa', 'Beta'], $this->names($standings->rows()));
+        $this->assertSame([[1, 2]], $standings->ties());
+    }
+
     public function test_fallback_is_fifa_ranking_then_alphabetical(): void
     {
         $teams = $this->teams([[1, 'Zambia', null], [2, 'Austria', null], [3, 'Uruguay', 15], [4, 'Brasile', 5]]);
