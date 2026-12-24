@@ -15,4 +15,7 @@
         @endif
         @include('entries.partials.team', ['team' => $match->awayTeam, 'source' => $match->away_source, 'align' => 'right'])
     </div>
+    @if ($match->penaltyWinner())
+        <p class="mt-2 text-center text-sm text-slate-600" data-penalties>{{ $match->stage->isFinal() ? 'Vince' : 'Passa' }} ai rigori: <strong>{{ $match->penaltyWinner()->name }}</strong></p>
+    @endif
 </li>

@@ -13,9 +13,9 @@ use Illuminate\Support\Collection;
  * dopo l'ultimo criterio: ranking FIFA (più alto = numero più basso, senza
  * ranking in fondo), poi ordine alfabetico.
  *
- * Scontri diretti: quando un criterio di scontri diretti divide un gruppo di
- * squadre a pari merito, le squadre ancora pari ripartono dal primo criterio
- * di scontri diretti, calcolato solo tra loro (come fa la UEFA).
+ * Scontri diretti (come fa la UEFA): punti, differenza reti e gol si guardano
+ * tutti tra le stesse squadre a pari merito. Solo se dopo i tre criteri alcune
+ * sono ancora pari, si ripetono soltanto tra loro.
  */
 class GroupStandings
 {
@@ -30,6 +30,9 @@ class GroupStandings
 
     /** @var array<int, Tiebreaker> */
     private array $criteria;
+
+    /** @var array<int, array<int, int>> gruppi di id risolti solo dalla riserva finale */
+    private array $ties = [];
 
     /**
      * @param  Collection  $teams  squadre del girone (id, name, fifa_ranking)
@@ -50,9 +53,10 @@ class GroupStandings
      */
     public function rows(): array
     {
+        $this->ties = [];
         $ids = $this->teams->pluck('id')->all();
         $stats = $this->stats($ids);
-        $ordered = $this->order($ids, 0, null);
+        $ordered = $this->order($ids, 0);
 
         return array_map(
             fn (int $id) => ['team' => $this->teams->firstWhere('id', $id)] + $stats[$id],
@@ -61,46 +65,54 @@ class GroupStandings
     }
 
     /**
-     * Ordina un gruppo di squadre a pari merito a partire dal criterio $index.
-     * $restartAt è l'indice del primo criterio di scontri diretti, se sono già
-     * entrati in gioco.
+     * Squadre pari in tutti i criteri del torneo, dopo rows(): l'ordine tra loro
+     * viene solo da ranking FIFA e nome.
+     *
+     * @return array<int, array<int, int>> gruppi di id
      */
-    private function order(array $ids, int $index, ?int $restartAt): array
+    public function ties(): array
+    {
+        return $this->ties;
+    }
+
+    /** Ordina un gruppo di squadre a pari merito a partire dal criterio $index. */
+    private function order(array $ids, int $index): array
     {
         if (count($ids) <= 1) {
             return $ids;
         }
 
         if ($index >= count($this->criteria)) {
+            $this->ties[] = $ids;
+
             return $this->fallback($ids);
         }
 
-        $criterion = $this->criteria[$index];
-        $isH2h = in_array($criterion, self::H2H, true);
-
-        // Le statistiche degli scontri diretti si calcolano solo tra le squadre del gruppo.
+        // I criteri di scontri diretti consecutivi valgono come uno solo, calcolato
+        // tra tutte le squadre del gruppo.
+        $isH2h = $this->isH2h($index);
+        $next = $index + 1;
+        while ($isH2h && $this->isH2h($next)) {
+            $next++;
+        }
+        $criteria = array_slice($this->criteria, $index, $next - $index);
         $stats = $this->stats($ids, onlyBetween: $isH2h);
-
-        $buckets = [];
-        foreach ($ids as $id) {
-            $buckets[$this->value($criterion, $stats[$id])][] = $id;
-        }
-        krsort($buckets, SORT_NUMERIC);
-
-        $split = count($buckets) > 1;
-        if ($isH2h && $restartAt === null) {
-            $restartAt = $index;
-        }
+        $key = fn (int $id) => array_map(fn (Tiebreaker $c) => $this->value($c, $stats[$id]), $criteria);
 
         $ordered = [];
-        foreach ($buckets as $tied) {
-            $next = ($isH2h && $split && count($tied) > 1 && count($tied) < count($ids))
-                ? $restartAt
-                : $index + 1;
-            array_push($ordered, ...$this->order($tied, $next, $restartAt));
+        foreach (collect($ids)->groupBy(fn (int $id) => implode('|', $key($id)))
+            ->sort(fn ($a, $b) => $key($b->first()) <=> $key($a->first())) as $tied) {
+            // Alcune squadre ancora pari: gli scontri diretti ripartono solo tra loro.
+            $restart = $isH2h && $tied->count() < count($ids);
+            array_push($ordered, ...$this->order($tied->all(), $restart ? $index : $next));
         }
 
         return $ordered;
+    }
+
+    private function isH2h(int $index): bool
+    {
+        return in_array($this->criteria[$index] ?? null, self::H2H, true);
     }
 
     private function value(Tiebreaker $criterion, array $s): int

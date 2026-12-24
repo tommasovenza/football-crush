@@ -25,6 +25,7 @@
         ['route' => 'rules', 'label' => 'Regole'],
         auth()->check() ? ['route' => 'entries.index', 'label' => 'I miei pronostici'] : null,
         auth()->check() ? ['route' => 'entries.create', 'label' => 'Crea pronostico'] : null,
+        auth()->user()?->can('admin') ? ['route' => 'admin.index', 'label' => 'Admin'] : null,
     ]))
     <header class="site-header sticky top-0 z-40 bg-navy text-white shadow-md">
         <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-2">
@@ -33,7 +34,7 @@
             </a>
 
             {{-- Desktop --}}
-            <nav class="hidden items-center gap-1 md:flex" aria-label="Menu principale">
+            <nav class="hidden items-center gap-1 lg:flex" aria-label="Menu principale">
                 @foreach ($navLinks as $link)
                     <a href="{{ route($link['route']) }}"
                        class="rounded-lg px-3 py-2 text-sm font-semibold transition hover:bg-white/10 {{ request()->routeIs($link['route']) ? 'text-gold' : '' }}">{{ $link['label'] }}</a>
@@ -50,7 +51,7 @@
             </nav>
 
             {{-- Mobile: menu a tendina senza JavaScript --}}
-            <details class="relative md:hidden">
+            <details class="relative lg:hidden">
                 <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg text-2xl hover:bg-white/10" aria-label="Apri il menu">&#9776;</summary>
                 <nav class="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl bg-white text-navy shadow-xl" aria-label="Menu principale">
                     @auth

@@ -12,7 +12,7 @@ Il gioco deve essere online **entro fine maggio 2027**.
 | 4. Punti e classifiche | ✅ dicembre 2026 | calcolo punti con test automatici, classifica principale e maglia nera | ✅ |
 | 5. Admin e rifiniture | seconda metà di aprile | admin protetto, inserimento risultati, menu pulito, pagina regole nuova, via la vecchia pagina `/scoreboard` | un giocatore non vede l'admin |
 | 6. Deploy e prova | fine aprile – metà maggio | online, prova generale con pochi amici (Europei 2024 rigiocati) | bug della prova sistemati |
-| Margine | seconda metà di maggio | imprevisti, gironi e calendario veri | dati veri caricati |
+| Margine | seconda metà di maggio | imprevisti, gironi e calendario veri, criteri e ottavi [da verificare](database.md#da-verificare-mondiali-2027) | dati veri caricati |
 | Iscrizioni | 1 – 23 giugno | gli amici compilano le schedine | — |
 | Torneo | 24 giugno – 25 luglio | inserimento risultati | classifica finale |
 
@@ -22,6 +22,7 @@ Il gioco deve essere online **entro fine maggio 2027**.
 - ✅ **Riepilogo dei gironi** del pronostico (dicembre 2026): classifiche, qualificate e migliori terze.
 - ✅ **Tabellone compilabile** (dicembre 2026): dagli ottavi alla finale e alla finale 3° posto, con avviso delle partite da ricontrollare.
 - ✅ **Punti e classifiche** (dicembre 2026): calcolo dei punti, pagina pubblica `/classifica` con principale e maglia nera, avviso a chi rischia l'esclusione dalla maglia nera.
+- ✅ **Admin dei risultati** (dicembre 2026, primo pezzo della fase 5): area protetta, risultati di gironi e tabellone, conferma degli ottavi. Restano menu, pagina regole e la vecchia `/scoreboard`.
 
 ## Indispensabile
 Regole, database generico, pronostici usabili da telefono, calcolo punti con test, classifiche, admin protetto, deploy.

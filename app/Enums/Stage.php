@@ -24,6 +24,12 @@ enum Stage: string
         };
     }
 
+    /** Le due finali: chi vince non passa a un altro turno. */
+    public function isFinal(): bool
+    {
+        return in_array($this, [self::ThirdPlace, self::Final], true);
+    }
+
     public function isKnockout(): bool
     {
         return $this !== self::Group;
