@@ -12,8 +12,8 @@ Stato: **implementato** sul branch `database-nuovo` (migration in `database/migr
 | **groups** | Gironi del torneo. | `tournament_id`, `name` (A, B…), unico per torneo |
 | **group_team** | Squadre di ogni girone. | `group_id`, `team_id`, `position` (ordine di sorteggio) |
 | **matches** | Tutte le partite, gironi e fase finale, create subito. | `stage`, `group_id`, `slot` (unico per torneo), `home_source` / `away_source`, squadre, `kickoff_at`, gol al 120', `decided_in`, `winner_team_id` |
-| **entries** | Le schedine. | `user_id`, `tournament_id`, `name`, `type` (win/lose), cache `points`, `exact_count`, `outcomes_count` |
-| **predictions** | Un pronostico per partita per schedina. | `entry_id`, `match_id` (coppia unica), gol; fase finale: squadre scelte, `winner_team_id`, `decided_in`; cache `points` |
+| **entries** | Le schedine. | `user_id`, `tournament_id`, `name`, `type` (win/lose); cache non ancora usata: `points`, `exact_count`, `outcomes_count` |
+| **predictions** | Un pronostico per partita per schedina. | `entry_id`, `match_id` (coppia unica), gol; fase finale: squadre scelte, `winner_team_id`, `decided_in`; cache non ancora usata: `points` |
 
 Model: `Team`, `Tournament`, `Group`, `FootballMatch` (tabella `matches`: `Match` è una parola riservata di PHP), `Entry`, `Prediction`.
 Enum in `app/Enums`: `Stage`, `EntryType`, `DecidedIn`, `Tiebreaker`; per il tabellone anche `BracketRound` (turni da compilare) e `BracketStatus` (stato di una partita), che non sono salvati nel database.
@@ -37,7 +37,8 @@ Per ora `app/Support/Bracket.php` li risolve per il tabellone del giocatore (dai
 - **Massimo 2 schedine** per utente e torneo: controllato nel model `Entry` (`TooManyEntriesException`).
 - **Chiave di `users`** riportata a `id`. Era `user_id` dal 2024, scelta fuori standard.
 - **Cancellazioni:** cancellare un torneo cancella gironi, partite, schedine e pronostici. Una squadra usata in un girone o in una partita non si può cancellare.
-- **Punti come cache:** quando l'admin inserisce un risultato si ricalcolano i punti dei pronostici di quella partita e i totali delle schedine.
+- **Punti calcolati al volo:** classifiche e "I miei pronostici" ricalcolano tutto a ogni lettura, le colonne cache restano a 0. Così un risultato corretto vale subito e non restano punti vecchi. Con 50 schedine complete: circa 0,7 secondi e 352 query (misurato su SQLite in memoria). Se diventasse lento, l'admin può riempire le colonne a ogni risultato inserito; l'ammissione in classifica non ha una colonna e va comunque calcolata.
+- **"Pronostico", non "schedina":** nei testi per i giocatori si dice sempre "pronostico". "Schedina" resta solo nel codice e nella documentazione, dove distingue `entries` da `predictions`.
 
 ## Dati di partenza (seeder)
 
@@ -75,7 +76,7 @@ Test: `tests/Feature/BracketTest.php` (logica) e `tests/Feature/BracketPredictio
 
 ## Calcolo dei punti
 
-Le regole sono nel [regolamento](regolamento.md). Per ora il calcolo legge soltanto: le colonne cache (`points`, `exact_count`, `outcomes_count`) non sono ancora scritte.
+Le regole sono nel [regolamento](regolamento.md). Il calcolo legge soltanto e non scrive le colonne cache (vedi [Decisioni](#decisioni)).
 
 | Classe | Cosa fa |
 |---|---|
@@ -91,6 +92,29 @@ Moltiplicatori e punti di arrivo sono in `app/Enums/Stage.php`.
 - **Dati reali da compilare in `matches`:** nella fase finale `home_team_id` e `away_team_id` (danno i punti di arrivo, anche prima che si giochi), gol al 120' e `decided_in`. `winner_team_id` serve nelle due finali: senza, il podio vale zero.
 
 Test: `tests/Unit/MatchScoreTest.php`, `tests/Unit/EntryTypeTest.php` e `tests/Feature/EntryScoreTest.php`.
+
+## Classifiche
+
+Pagina pubblica `/classifica`: principale e maglia nera del torneo attivo. Mostra il nome della schedina, mai quello del giocatore.
+
+| Classe | Cosa fa |
+|---|---|
+| `app/Support/EntryEligibility.php` | dice se una schedina entra in classifica: `missingCount`, `needsRecheck`, `isRanked` |
+| `app/Support/Leaderboard.php` | le due classifiche di un torneo, `win` e `lose`, già ordinate |
+| `app/Support/LeaderboardRow.php` | una riga: posizione, schedina, punti |
+
+| Schedina | Per vincere | Per perdere |
+|---|---|---|
+| completa e valida | dentro | dentro |
+| manca almeno un pronostico | fuori | fuori |
+| completa, con partite da ricontrollare | dentro | fuori |
+
+- **Turni dopo una partita da ricontrollare:** restano `waiting`, ma i pronostici già salvati lì contano come presenti. La schedina per vincere quindi resta dentro.
+- **Pari merito:** punti e spareggio uguali danno la stessa posizione, e le successive si saltano (1, 2, 2, 4). Tra pari merito l'ordine è alfabetico, solo per la visualizzazione.
+- **Scadenza:** prima di `predictions_close_at`, o se manca, la pagina non mostra le classifiche. Lo controlla `PublicController::leaderboard()`, non `Leaderboard`, e vale la scadenza vera anche con `FOOTBALL_IGNORE_DEADLINE`.
+- **Avviso di esclusione:** chi ha una schedina per perdere con partite da ricontrollare lo legge in "I miei pronostici", gironi, riepilogo e tabellone (`entries/partials/stale-alert.blade.php`).
+
+Test: `EntryEligibilityTest`, `LeaderboardTest`, `LeaderboardPageTest` e `LoseEntryAlertTest` in `tests/Feature`. Il trait `tests/Concerns/FillsEntries.php` compila una schedina intera.
 
 ## Migliori terze
 

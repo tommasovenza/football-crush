@@ -6,6 +6,7 @@ use App\Enums\Stage;
 use App\Models\Group;
 use App\Models\Tournament;
 use App\Support\GroupStandings;
+use App\Support\Leaderboard;
 
 /** Pagine visibili senza login. */
 class PublicController extends Controller
@@ -41,6 +42,24 @@ class PublicController extends Controller
             ->groupBy(fn ($m) => $m->stage->value);
 
         return view('public.tournament', compact('tournament', 'groups', 'standings', 'knockout'));
+    }
+
+    /**
+     * Classifica principale e maglia nera. Prima della scadenza non si mostra: i
+     * pronostici possono ancora cambiare. Conta la scadenza vera, anche con
+     * FOOTBALL_IGNORE_DEADLINE.
+     */
+    public function leaderboard()
+    {
+        $tournament = Tournament::active();
+        $isOpen = $tournament?->predictionsAreOpen() ?? false;
+
+        return view('public.leaderboard', [
+            'tournament' => $tournament,
+            'isOpen' => $isOpen,
+            'leaderboard' => $tournament && ! $isOpen ? new Leaderboard($tournament) : null,
+            'hasResults' => (bool) $tournament?->matches()->whereNotNull('home_goals')->exists(),
+        ]);
     }
 
     /** Classifica reale: solo le partite già giocate. */

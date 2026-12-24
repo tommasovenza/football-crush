@@ -7,8 +7,7 @@
     <div class="mx-auto w-full max-w-2xl">
         <header class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-sm font-semibold uppercase tracking-wide text-pitch">Le tue schedine</p>
-                <h1 class="mt-1 text-2xl font-bold text-navy sm:text-3xl">I miei pronostici</h1>
+                <h1 class="text-2xl font-bold text-navy sm:text-3xl">I miei pronostici</h1>
             </div>
             @if ($canCreate)
                 <a href="{{ route('entries.create') }}"
@@ -23,7 +22,7 @@
             <section class="mb-8">
                 <div class="mb-3 flex items-baseline justify-between gap-2 border-b-2 border-navy pb-2">
                     <h2 class="text-lg font-bold text-navy">{{ $tournament->name }} {{ $tournament->edition }}</h2>
-                    <span class="shrink-0 text-sm text-slate-500">{{ $entries->count() }}/{{ $max }} schedine</span>
+                    <span class="shrink-0 text-sm text-slate-500">{{ $entries->count() }}/{{ $max }} pronostici</span>
                 </div>
 
                 <ul class="space-y-3">
@@ -57,15 +56,24 @@
                                     <dl class="mt-3 flex gap-6 text-sm">
                                         <div>
                                             <dt class="text-slate-500">Punti</dt>
-                                            <dd class="text-lg font-bold text-navy">{{ $entry->points ?? 0 }}</dd>
+                                            <dd class="text-lg font-bold text-navy">{{ $details[$entry->id]['points'] }}</dd>
                                         </div>
                                         <div>
-                                            <dt class="text-slate-500">Creata il</dt>
+                                            <dt class="text-slate-500">Creato il</dt>
                                             <dd class="font-semibold text-navy">{{ $entry->created_at->timezone('Europe/Rome')->format('d/m/Y') }}</dd>
                                         </div>
                                     </dl>
                                 </div>
                             </a>
+                            {{-- Per vincere resta in classifica: l'avviso è solo per la maglia nera. --}}
+                            @unless ($isWin)
+                                @include('entries.partials.stale-alert', [
+                                    'count' => $details[$entry->id]['staleCount'],
+                                    'locked' => ! $tournament->predictionsEditable(),
+                                    'link' => route('entries.bracket', $entry),
+                                    'class' => 'mt-2',
+                                ])
+                            @endunless
                         </li>
                     @endforeach
                 </ul>
@@ -73,7 +81,7 @@
         @empty
             <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center">
                 <p class="text-lg font-bold text-navy">Non hai ancora nessun pronostico.</p>
-                <p class="mt-1 text-sm text-slate-600">Crea la tua prima schedina: per vincere o per la maglia nera.</p>
+                <p class="mt-1 text-sm text-slate-600">Crea il tuo primo pronostico: per vincere o per la maglia nera.</p>
                 @if ($canCreate)
                     <a href="{{ route('entries.create') }}"
                        class="mt-4 inline-block rounded-lg bg-gold px-4 py-3 font-bold text-navy">Crea pronostico</a>

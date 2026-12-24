@@ -44,9 +44,10 @@ class EntryScore
     /** @var Collection<string, BracketMatch> partite del tabellone, per slot */
     private Collection $bracket;
 
-    public function __construct(private EntryStandings $data)
+    /** @param  ?Bracket  $bracket  tabellone della stessa schedina, se è già stato calcolato */
+    public function __construct(private EntryStandings $data, ?Bracket $bracket = null)
     {
-        $this->bracket = (new Bracket($data))->matches();
+        $this->bracket = ($bracket ?? new Bracket($data))->matches();
 
         $groupScores = $this->scoreGroups();
         $matchScores = $this->scoreMatches();

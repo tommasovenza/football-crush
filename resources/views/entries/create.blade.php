@@ -6,10 +6,9 @@
 <div class="px-4 py-6 sm:py-10">
     <div class="mx-auto w-full max-w-lg">
         <header class="mb-6">
-            <p class="text-sm font-semibold uppercase tracking-wide text-pitch">Nuova schedina</p>
-            <h1 class="mt-1 text-2xl font-bold text-navy sm:text-3xl">Crea pronostico</h1>
+            <h1 class="text-2xl font-bold text-navy sm:text-3xl">Crea pronostico</h1>
             <p class="mt-2 text-sm text-slate-600">
-                Puoi compilare al massimo {{ $max }} schedine per torneo.
+                Puoi compilare al massimo {{ $max }} pronostici per torneo.
                 Poi inserirai i risultati partita per partita.
             </p>
         </header>
@@ -33,7 +32,7 @@
                             <option value="{{ $tournament->id }}"
                                     @selected(old('tournament_id', $tournaments->first()->id) == $tournament->id)
                                     @disabled($used >= $max)>
-                                {{ $tournament->name }} {{ $tournament->edition }} · {{ $used }}/{{ $max }} schedine
+                                {{ $tournament->name }} {{ $tournament->edition }} · {{ $used }}/{{ $max }} pronostici
                             </option>
                         @endforeach
                     </select>
@@ -44,7 +43,7 @@
 
                 {{-- Nickname --}}
                 <div>
-                    <label for="name" class="mb-2 block font-semibold text-navy">Nickname della schedina</label>
+                    <label for="name" class="mb-2 block font-semibold text-navy">Nickname del pronostico</label>
                     <input id="name" name="name" type="text" required maxlength="40"
                            value="{{ old('name') }}" autocomplete="off"
                            placeholder="Es. Il Mago del 2-1"

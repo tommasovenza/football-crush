@@ -18,6 +18,7 @@ use Illuminate\Validation\Validator as ValidatorInstance;
 use App\Models\Tournament;
 use App\Support\Bracket;
 use App\Support\BracketMatch;
+use App\Support\EntryScore;
 use App\Support\EntryStandings;
 
 class EntryController extends Controller
@@ -28,12 +29,27 @@ class EntryController extends Controller
             ->with(['tournament' => fn ($q) => $q->withCount('matches')])
             ->withCount('predictions')
             ->latest()
-            ->get()
-            ->groupBy('tournament_id');
+            ->get();
+
+        // Calcolati al volo: le colonne cache di entries non sono scritte.
+        $details = $entries->mapWithKeys(function (Entry $entry) {
+            $data = new EntryStandings($entry);
+            $bracket = new Bracket($data);
+
+            return [$entry->id => [
+                'points' => (new EntryScore($data, $bracket))->points,
+                'staleCount' => $bracket->staleCount(),
+            ]];
+        });
 
         $canCreate = Tournament::acceptingEntries()->exists();
 
-        return view('entries.index', ['entriesByTournament' => $entries, 'max' => Entry::MAX_PER_USER, 'canCreate' => $canCreate]);
+        return view('entries.index', [
+            'entriesByTournament' => $entries->groupBy('tournament_id'),
+            'details' => $details,
+            'max' => Entry::MAX_PER_USER,
+            'canCreate' => $canCreate,
+        ]);
     }
 
     public function create()
@@ -58,7 +74,7 @@ class EntryController extends Controller
             $request->user()->entries()->create($request->validated());
         } catch (TooManyEntriesException) {
             // Due richieste quasi simultanee: il controllo del model è l'ultima difesa.
-            return back()->withInput()->withErrors(['tournament_id' => 'Hai già '.Entry::MAX_PER_USER.' schedine per questo torneo.']);
+            return back()->withInput()->withErrors(['tournament_id' => 'Hai già '.Entry::MAX_PER_USER.' pronostici per questo torneo.']);
         }
 
         return redirect()->route('entries.index')->with('message', 'Pronostico creato!');

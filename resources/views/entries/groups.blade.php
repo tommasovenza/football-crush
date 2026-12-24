@@ -57,6 +57,9 @@
                 @if ($staleCount > 0 && session('saved_group') === $group->id)
                     <p class="border-b border-slate-100 bg-gold/10 px-4 py-2 text-sm text-navy" role="status" data-stale-after-save>
                         ⚠️ {{ $staleCount === 1 ? '1 partita del tabellone' : "$staleCount partite del tabellone" }} da ricontrollare.
+                        @if ($entry->type === \App\Enums\EntryType::Lose)
+                            Rischi l'esclusione dalla maglia nera.
+                        @endif
                         <a href="{{ route('entries.bracket', $entry) }}" class="inline-block py-1 font-bold text-pitch underline">Vai al tabellone</a>
                     </p>
                 @endif

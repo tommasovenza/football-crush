@@ -21,6 +21,7 @@
     {{-- Header --}}
     @php($navLinks = array_filter([
         ['route' => 'tournament', 'label' => 'Torneo'],
+        ['route' => 'leaderboard', 'label' => 'Classifica'],
         ['route' => 'rules', 'label' => 'Regole'],
         auth()->check() ? ['route' => 'entries.index', 'label' => 'I miei pronostici'] : null,
         auth()->check() ? ['route' => 'entries.create', 'label' => 'Crea pronostico'] : null,
