@@ -50,4 +50,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Entry::class);
     }
+
+    public function isOnlyAdmin(): bool
+    {
+        return $this->is_admin && static::where('is_admin', true)->whereKeyNot($this->id)->doesntExist();
+    }
 }

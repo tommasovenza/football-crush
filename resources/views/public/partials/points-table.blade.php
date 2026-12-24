@@ -1,7 +1,7 @@
 {{-- Tabella a due o tre colonne leggibile da telefono. $head: intestazioni, $rows: righe; $strong: indice della riga in evidenza. --}}
 <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-    <table class="w-full text-sm sm:text-base">
-        <thead class="bg-navy text-left text-xs uppercase tracking-wide text-white">
+    <table class="w-full text-base">
+        <thead class="bg-navy text-left text-sm uppercase tracking-wide text-white">
             <tr>
                 @foreach ($head as $i => $h)
                     <th class="px-3 py-2 font-semibold {{ $i > 0 ? 'text-right' : '' }}">{{ $h }}</th>

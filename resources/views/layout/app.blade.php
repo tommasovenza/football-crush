@@ -29,6 +29,7 @@
         ['route' => 'rules', 'label' => 'Regole'],
         auth()->check() ? ['route' => 'entries.index', 'label' => 'I miei pronostici'] : null,
         auth()->check() ? ['route' => 'entries.create', 'label' => 'Crea pronostico'] : null,
+        auth()->check() ? ['route' => 'profile.show', 'label' => 'Profilo'] : null,
         auth()->user()?->can('admin') ? ['route' => 'admin.index', 'label' => 'Admin'] : null,
     ]))
     <header class="site-header sticky top-0 z-40 bg-navy text-white shadow-md">
@@ -59,7 +60,7 @@
                 <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-lg text-2xl hover:bg-white/10" aria-label="Apri il menu">&#9776;</summary>
                 <nav class="absolute right-0 mt-2 w-60 overflow-hidden rounded-xl bg-white text-navy shadow-xl" aria-label="Menu principale">
                     @auth
-                        <p class="border-b border-slate-100 px-4 py-2 text-xs text-slate-500">Ciao {{ auth()->user()->name }}</p>
+                        <p class="border-b border-slate-100 px-4 py-2 text-sm text-slate-600">Ciao {{ auth()->user()->name }}</p>
                     @endauth
                     @foreach ($navLinks as $link)
                         <a href="{{ route($link['route']) }}" class="block px-4 py-3 font-semibold hover:bg-slate-50 {{ request()->routeIs($link['route']) ? 'text-pitch' : '' }}">{{ $link['label'] }}</a>
@@ -88,8 +89,9 @@
     {{-- this is banner includes that is shows only if session() has a message --}}
     @include('layout.partials._banner')
     {{-- footer --}}
-    <footer class="mt-12 bg-slate-100 px-4 py-6 text-center text-sm text-slate-600">
+    <footer class="mt-12 bg-slate-100 px-4 py-6 text-center text-base text-slate-600">
         Fatto con ⚽ da <a href="https://tommasovenza.com" target="_blank" rel="noopener" class="font-bold text-navy underline">Tommaso Venza</a>
+        <p><a href="{{ route('privacy') }}" class="inline-flex min-h-11 items-center px-4 font-semibold text-navy underline">Privacy</a></p>
     </footer>
 </body>
 </html>

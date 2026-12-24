@@ -1,25 +1,4 @@
-// General Styles
+// Tutto il resto è in Tailwind: gli stili globali qui vincono sulle sue classi.
 body {
     font-family: 'Montserrat', sans-serif;
-}
-img {
-    display: block;
-    width: 100%;
-}
-.container {
-    // position: relative;
-    width: 100%;
-    margin: 1em auto;
-}
-.container h1 {
-    font-weight: bold;
-    font-size: 2rem;
-    color: var(--text-color);
-    padding: 1em 0;
-}
-.container h2 {
-    font-weight: 600;
-    font-size: 1.325rem;
-    color: var(--text-color);
-    padding: 1em 0;
 }

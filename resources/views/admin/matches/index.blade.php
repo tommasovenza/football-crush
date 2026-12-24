@@ -5,11 +5,11 @@
 @section('content')
 <div class="px-4 py-6 sm:py-10">
     <div class="mx-auto w-full max-w-2xl">
-        <a href="{{ route('admin.index') }}" class="text-sm font-semibold text-pitch">&larr; Admin</a>
+        <a href="{{ route('admin.index') }}" class="-my-2 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pitch">&larr; Admin</a>
         <header class="mb-6 mt-2">
             <h1 class="text-2xl font-bold text-navy sm:text-3xl">Partite</h1>
             @if ($tournament)
-                <p class="text-sm text-slate-600">{{ $tournament->name }} {{ $tournament->edition }} · Orari in ora italiana</p>
+                <p class="text-base text-slate-600">{{ $tournament->name }} {{ $tournament->edition }} · Orari in ora italiana</p>
             @endif
         </header>
 
@@ -23,7 +23,7 @@
             @if ($missing > 0)
                 <div class="mb-6 rounded-xl border-l-4 border-gold bg-gold/10 p-4" role="status">
                     <p class="font-bold text-navy">{{ $missing === 1 ? '1 risultato da inserire' : "$missing risultati da inserire" }}</p>
-                    <p class="text-sm text-slate-700">Sono le partite già iniziate. Il numero giallo dice dove.</p>
+                    <p class="text-base text-slate-700">Sono le partite già iniziate. Il numero giallo dice dove.</p>
                 </div>
             @endif
 
@@ -32,10 +32,10 @@
                     @foreach ($tabs as $tab)
                         <a href="#{{ $tab['id'] }}" data-slide-to="{{ $loop->index }}"
                            aria-label="{{ $tab['title'] }}{{ $tab['missing'] ? ', '.$tab['missing'].' da inserire' : '' }}"
-                           class="relative flex h-14 items-center justify-center rounded-lg bg-pitch text-sm font-bold text-white shadow-sm transition hover:brightness-110 aria-[current=true]:bg-navy aria-[current=true]:text-gold aria-[current=true]:ring-2 aria-[current=true]:ring-gold">
+                           class="relative flex h-14 items-center justify-center rounded-lg bg-pitch text-base font-bold text-white shadow-sm transition hover:brightness-110 aria-[current=true]:bg-navy aria-[current=true]:text-gold aria-[current=true]:ring-2 aria-[current=true]:ring-gold">
                             <span class="{{ strlen($tab['label']) === 1 ? 'text-2xl' : '' }}">{{ $tab['label'] }}</span>
                             @if ($tab['missing'])
-                                <span class="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-xs font-bold text-navy">{{ $tab['missing'] }}</span>
+                                <span class="absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-gold px-1 text-sm font-bold text-navy">{{ $tab['missing'] }}</span>
                             @endif
                         </a>
                     @endforeach
@@ -46,12 +46,12 @@
                         <section id="{{ $tab['id'] }}" class="w-full shrink-0 snap-start scroll-mt-20 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                             <h2 class="bg-navy px-4 py-3 text-lg font-bold text-white">{{ $tab['title'] }}</h2>
                             @if (session('match_saved.tab') === $tab['id'])
-                                <p class="border-b border-slate-100 bg-pitch/10 px-4 py-3 text-sm font-semibold text-pitch" role="status">✓ {{ session('match_saved.message') }}</p>
+                                <p class="border-b border-slate-100 bg-pitch/10 px-4 py-3 text-base font-semibold text-pitch" role="status">✓ {{ session('match_saved.message') }}</p>
                                 {{-- La pagina si riapre qui: l'avviso in cima resterebbe fuori schermo. --}}
                                 @if (in_array($qualifiersStatus, [App\Enums\QualifiersStatus::Ready, App\Enums\QualifiersStatus::Changed], true))
-                                    <p class="border-b border-slate-100 bg-gold/10 px-4 py-2 text-sm text-navy" role="status" data-qualifiers-after-save>
+                                    <p class="border-b border-slate-100 bg-gold/10 px-4 py-2 text-base text-navy" role="status" data-qualifiers-after-save>
                                         {{ $qualifiersStatus === App\Enums\QualifiersStatus::Ready ? 'Gironi completi: conferma gli ottavi.' : '⚠️ I gironi sono cambiati: ricontrolla gli ottavi.' }}
-                                        <a href="{{ route('admin.qualifiers.show') }}" class="inline-block py-1 font-bold text-pitch underline">Vai agli ottavi</a>
+                                        <a href="{{ route('admin.qualifiers.show') }}" class="inline-flex min-h-11 items-center font-bold text-pitch underline">Vai agli ottavi</a>
                                     </p>
                                 @endif
                             @endif

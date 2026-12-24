@@ -22,7 +22,7 @@
             <section class="mb-8">
                 <div class="mb-3 flex items-baseline justify-between gap-2 border-b-2 border-navy pb-2">
                     <h2 class="text-lg font-bold text-navy">{{ $tournament->name }} {{ $tournament->edition }}</h2>
-                    <span class="shrink-0 text-sm text-slate-500">{{ $entries->count() }}/{{ $max }} pronostici</span>
+                    <span class="shrink-0 text-base text-slate-500">{{ $entries->count() }}/{{ $max }} pronostici</span>
                 </div>
 
                 <ul class="space-y-3">
@@ -35,16 +35,16 @@
                                class="flex overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:border-gold hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gold">
                                 <div class="w-2 shrink-0 {{ $isWin ? 'bg-pitch' : 'bg-navy' }}"></div>
                                 <div class="flex-1 p-4">
-                                    <div class="flex items-start justify-between gap-3">
-                                        <h3 class="break-all text-lg font-bold text-navy">{{ $entry->name }}</h3>
-                                        <span class="shrink-0 rounded-full px-3 py-1 text-xs font-bold uppercase
+                                    <div class="flex flex-col-reverse items-start gap-2 sm:flex-row sm:justify-between sm:gap-3">
+                                        <h3 class="wrap-anywhere text-lg font-bold text-navy">{{ $entry->name }}</h3>
+                                        <span class="shrink-0 rounded-full px-3 py-1 text-sm font-bold uppercase
                                             {{ $isWin ? 'bg-pitch/10 text-pitch' : 'bg-navy text-white' }}">
                                             {{ $isWin ? 'Per vincere' : 'Per perdere' }}
                                         </span>
                                     </div>
 
                                     <div class="mt-3">
-                                        <div class="flex justify-between text-sm text-slate-600">
+                                        <div class="flex justify-between text-base text-slate-600">
                                             <span>Partite compilate</span>
                                             <span class="font-semibold">{{ $entry->predictions_count }}/{{ $total }}</span>
                                         </div>
@@ -53,7 +53,7 @@
                                         </div>
                                     </div>
 
-                                    <dl class="mt-3 flex gap-6 text-sm">
+                                    <dl class="mt-3 flex gap-6 text-base">
                                         <div>
                                             <dt class="text-slate-500">Punti</dt>
                                             <dd class="text-lg font-bold text-navy">{{ $details[$entry->id]['points'] }}</dd>
@@ -81,7 +81,7 @@
         @empty
             <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center">
                 <p class="text-lg font-bold text-navy">Non hai ancora nessun pronostico.</p>
-                <p class="mt-1 text-sm text-slate-600">Crea il tuo primo pronostico: per vincere o per la maglia nera.</p>
+                <p class="mt-1 text-base text-slate-600">Crea il tuo primo pronostico: per vincere o per la maglia nera.</p>
                 @if ($canCreate)
                     <a href="{{ route('entries.create') }}"
                        class="mt-4 inline-block rounded-lg bg-gold px-4 py-3 font-bold text-navy">Crea pronostico</a>

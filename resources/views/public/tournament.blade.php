@@ -13,11 +13,11 @@
             <header class="mb-6">
                 <p class="text-sm font-semibold uppercase tracking-wide text-pitch">Il torneo</p>
                 <h1 class="text-3xl font-bold text-navy sm:text-4xl">{{ $tournament->name }} {{ $tournament->edition }}</h1>
-                <p class="mt-1 text-sm text-slate-600">Orari in ora italiana. <a href="{{ route('rules') }}" class="font-semibold text-pitch underline">Il regolamento</a></p>
+                <p class="mt-1 text-base text-slate-600">Orari in ora italiana. <a href="{{ route('rules') }}" class="inline-flex min-h-11 items-center font-semibold text-pitch underline">Il regolamento</a></p>
             </header>
 
             @if ($knockout->isNotEmpty())
-                <p class="mb-4 text-right text-sm"><a href="#fase-finale" class="font-semibold text-pitch underline">Vai alla fase finale &darr;</a></p>
+                <p class="mb-3"><a href="#fase-finale" class="inline-flex min-h-11 items-center font-semibold text-pitch underline">Vai alla fase finale &darr;</a></p>
             @endif
 
             @if ($groups->isNotEmpty())
@@ -28,16 +28,6 @@
                 <section id="girone-{{ $group->name }}" class="w-full shrink-0 snap-start overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
                     <h2 class="bg-navy px-4 py-3 text-lg font-bold text-white">Girone <span class="text-gold">{{ $group->name }}</span></h2>
                     @include('partials.group-slider.arrows', ['index' => $loop->index])
-
-                    @if ($group->teams->isNotEmpty())
-                        <ul class="flex flex-wrap gap-x-4 gap-y-2 border-b border-slate-100 px-4 py-3">
-                            @foreach ($group->teams as $team)
-                                <li class="flex items-center gap-2 text-sm font-semibold text-navy">
-                                    <span class="fi fi-{{ $team->flag_code }} rounded-sm shadow-sm"></span>{{ $team->name }}
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
 
                     <ul class="divide-y divide-slate-100">
                         @foreach ($group->matches as $match)

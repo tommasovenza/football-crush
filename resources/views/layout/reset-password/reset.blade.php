@@ -1,63 +1,41 @@
-@extends('layout.home')
+@extends('layout.app')
 
-@section('page_title')
-    Password dimenticata · Football Crush
-@endsection
+@section('page_title', 'Password dimenticata · Football Crush')
 
 @section('content')
-<div class="mx-4">
-  <div class="bg-gray-50 border border-blue-950 p-10 rounded-sm max-w-xl mx-auto mt-24">
-    <header class="text-center">
-        <h2 class="text-2xl font-bold uppercase mb-1">
-            Password dimenticata
-        </h2>
-        <p class="mb-4">Scrivi la tua email: ti mandiamo un link per reimpostare la password.</p>
-    </header>
+<div class="px-4 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-lg">
+        <header class="mb-6">
+            <h1 class="text-2xl font-bold text-navy sm:text-3xl">Password dimenticata</h1>
+            <p class="mt-2 text-base text-slate-600">Scrivi la tua email: ti mandiamo un link per reimpostare la password.</p>
+        </header>
 
-    <form method="POST" action="{{ route('forget-password-post') }}" enctype="multipart/form-data">
-      @csrf
-      @method('POST')
+        <form method="POST" action="{{ route('forget-password-post') }}"
+              class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+            @csrf
+            @foreach (['error' => 'text-red-600', 'success' => 'text-pitch'] as $key => $color)
+                @if (session()->has($key))
+                    <p class="text-base font-semibold {{ $color }}" role="status">{{ session($key) }}</p>
+                @endif
+            @endforeach
+            <div>
+                <label for="email" class="mb-2 block font-semibold text-navy">Email</label>
+                <input id="email" name="email" type="email" required autocomplete="email" value="{{ old('email') }}"
+                       class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold">
+                @error('email')
+                    <p class="mt-2 text-base text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-      {{-- Test errors --}}
-      @if ($errors->any())
-        <div class="col-12">
-          @foreach ($errors->all() as $error)
-              <div class="alert alert-danger">{{ $error }}</div>
-          @endforeach
+            <button type="submit"
+                    class="w-full rounded-lg bg-gold px-4 py-3 text-base font-bold text-navy shadow-sm transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2">
+                Invia il link
+            </button>
+        </form>
+
+        <div class="mt-4 text-center text-base text-slate-600">
+            <p><a href="{{ route('login') }}" class="inline-flex min-h-11 items-center font-bold text-pitch underline">Torna all'accesso</a></p>
         </div>
-      @endif
-
-      @if (session()->has('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
-      @endif
-
-      @if (session()->has('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-      @endif
-
-      {{-- Reset Password --}}
-      <div class="mb-4">
-        <label for="reset-password-input" class="block text-gray-700 font-medium">Email</label>
-        <input 
-          type="email" 
-          id="reset-password-input" 
-          name="email" 
-          placeholder="La tua email" 
-          class="w-full px-4 py-2 border rounded-sm focus:ring focus:ring-blue-300 focus:outline-hidden"
-          {{-- value="" --}}
-        >
-        {{-- @error('reset-password')
-          <p class="text-red-700">{{ $message}}</p>
-        @enderror --}}
-      </div>
-          
-      <div class="flex items-center justify-between">
-        <button type="submit" name="submit" class="bg-blue-500 text-white px-4 py-2 rounded-sm hover:bg-blue-600 focus:outline-hidden">
-          Invia il link
-        </button>
-        <a href="/login" class="text-blue-500 hover:underline">Torna all'accesso</a>
-      </div>
-    </form>
-  </div>
+    </div>
 </div>
 @endsection

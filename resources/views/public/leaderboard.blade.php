@@ -13,13 +13,13 @@
             <header class="mb-6">
                 <p class="text-sm font-semibold uppercase tracking-wide text-pitch">{{ $tournament->name }} {{ $tournament->edition }}</p>
                 <h1 class="text-3xl font-bold text-navy sm:text-4xl">Classifica</h1>
-                <p class="mt-1 text-sm text-slate-600">Ci sono solo i pronostici completi. <a href="{{ route('rules') }}" class="font-semibold text-pitch underline">Il regolamento</a></p>
+                <p class="mt-1 text-base text-slate-600">Ci sono solo i pronostici completi. <a href="{{ route('rules') }}" class="inline-flex min-h-11 items-center font-semibold text-pitch underline">Il regolamento</a></p>
             </header>
 
             @if ($isOpen)
                 <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-white p-8 text-center" data-leaderboard-closed>
                     <p class="text-lg font-bold text-navy">La classifica parte con il torneo.</p>
-                    <p class="mt-1 text-sm text-slate-600">
+                    <p class="mt-1 text-base text-slate-600">
                         @if ($tournament->predictions_close_at)
                             I pronostici si chiudono il {{ $tournament->predictions_close_at->timezone('Europe/Rome')->format('d/m/Y \a\l\l\e H:i') }}, ora italiana.
                         @else
@@ -29,7 +29,7 @@
                 </div>
             @else
                 @if (! $hasResults)
-                    <p class="mb-6 rounded-xl border-l-4 border-gold bg-gold/10 p-4 text-sm text-navy" role="status">Non c'è ancora nessun risultato: per ora sono tutti a zero punti.</p>
+                    <p class="mb-6 rounded-xl border-l-4 border-gold bg-gold/10 p-4 text-base text-navy" role="status">Non c'è ancora nessun risultato: per ora sono tutti a zero punti.</p>
                 @endif
 
                 <nav class="mb-6 grid grid-cols-2 gap-3 text-center font-bold" aria-label="Classifiche">

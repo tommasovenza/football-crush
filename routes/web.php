@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminMatchController;
 use App\Http\Controllers\AdminQualifiersController;
 use App\Http\Controllers\EntryController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\ForgetPasswordManager;
 
@@ -19,6 +20,7 @@ Route::get('/', function () {
 // Rules
 Route::get('/regole', [PublicController::class, 'rules'])->name('rules');
 Route::redirect('/rules', '/regole', 301);
+Route::get('/privacy', [PublicController::class, 'privacy'])->name('privacy');
 Route::get('/torneo', [PublicController::class, 'tournament'])->name('tournament');
 Route::get('/classifica', [PublicController::class, 'leaderboard'])->name('leaderboard');
 
@@ -35,6 +37,12 @@ Route::post('/user/authenticate', [UserController::class, 'authenticate']);
 Route::post('/logout', [UserController::class, 'logout'])->middleware('auth');
 // first page
 Route::get('/landing-page', [UserController::class, 'return_landing'])->middleware('auth');
+
+// Profilo e cancellazione dell'account
+Route::middleware('auth')->group(function () {
+    Route::get('/profilo', [ProfileController::class, 'show'])->name('profile.show');
+    Route::delete('/profilo', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 // Schedine (pronostici)
 Route::middleware('auth')->group(function () {

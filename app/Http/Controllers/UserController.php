@@ -26,7 +26,7 @@ class UserController extends Controller
     {
         $formFields = $request->validate([
             'name' => ['required', 'min:3'],
-            'email' => ['required', Rule::unique('users', 'email')],
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')],
             'password' => 'required|confirmed|min:6',
         ]);
 

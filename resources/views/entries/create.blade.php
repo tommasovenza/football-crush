@@ -7,7 +7,7 @@
     <div class="mx-auto w-full max-w-lg">
         <header class="mb-6">
             <h1 class="text-2xl font-bold text-navy sm:text-3xl">Crea pronostico</h1>
-            <p class="mt-2 text-sm text-slate-600">
+            <p class="mt-2 text-base text-slate-600">
                 Puoi compilare al massimo {{ $max }} pronostici per torneo.
                 Poi inserirai i risultati partita per partita.
             </p>
@@ -32,12 +32,17 @@
                             <option value="{{ $tournament->id }}"
                                     @selected(old('tournament_id', $tournaments->first()->id) == $tournament->id)
                                     @disabled($used >= $max)>
-                                {{ $tournament->name }} {{ $tournament->edition }} · {{ $used }}/{{ $max }} pronostici
+                                {{ $tournament->name }} {{ $tournament->edition }}
                             </option>
                         @endforeach
                     </select>
+                    @foreach ($tournaments as $tournament)
+                        <p class="mt-2 text-base text-slate-600">
+                            {{ $tournaments->count() > 1 ? $tournament->name.' '.$tournament->edition.': hai' : 'Hai' }} {{ $counts[$tournament->id] ?? 0 }}/{{ $max }} pronostici.
+                        </p>
+                    @endforeach
                     @error('tournament_id')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        <p class="mt-2 text-base text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -48,9 +53,9 @@
                            value="{{ old('name') }}" autocomplete="off"
                            placeholder="Es. Il Mago del 2-1"
                            class="w-full rounded-lg border border-slate-300 px-3 py-3 text-base focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold">
-                    <p class="mt-1 text-xs text-slate-500">Massimo 40 caratteri, unico nel torneo. Lo vedranno tutti in classifica.</p>
+                    <p class="mt-1 text-sm text-slate-500">Massimo 40 caratteri, unico nel torneo. Lo vedranno tutti in classifica.</p>
                     @error('name')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        <p class="mt-2 text-base text-red-600">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -63,7 +68,7 @@
                                    @checked(old('type', 'win') === 'win')>
                             <span class="block h-full rounded-xl border-2 border-slate-200 p-4 transition peer-checked:border-pitch peer-checked:bg-pitch/10 peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
                                 <span class="block text-lg font-bold text-pitch">Per vincere</span>
-                                <span class="mt-1 block text-sm text-slate-600">Classifica principale: vince chi fa più punti.</span>
+                                <span class="mt-1 block text-base text-slate-600">Classifica principale: vince chi fa più punti.</span>
                             </span>
                         </label>
                         <label class="cursor-pointer">
@@ -71,12 +76,12 @@
                                    @checked(old('type') === 'lose')>
                             <span class="block h-full rounded-xl border-2 border-slate-200 p-4 transition peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
                                 <span class="block text-lg font-bold">Per perdere</span>
-                                <span class="mt-1 block text-sm opacity-80">Maglia nera: vince chi fa meno punti.</span>
+                                <span class="mt-1 block text-base opacity-80">Maglia nera: vince chi fa meno punti.</span>
                             </span>
                         </label>
                     </div>
                     @error('type')
-                        <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                        <p class="mt-2 text-base text-red-600">{{ $message }}</p>
                     @enderror
                 </fieldset>
 

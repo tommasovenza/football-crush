@@ -1,71 +1,45 @@
 @extends('layout.app')
 
-@section('page_title')
-    Accedi · Football Crush
-@endsection
+@section('page_title', 'Accedi · Football Crush')
 
 @section('content')
-<div class="mx-4">
-    <div class="bg-gray-50 border border-gray-200 p-10 rounded-sm max-w-lg mx-auto mt-6">
-        <header class="text-center">
-            <h2 class="text-2xl font-bold uppercase mb-1">
-                Accedi
-            </h2>
-            <p class="mb-4">Entra per compilare i tuoi pronostici</p>
+<div class="px-4 py-6 sm:py-10">
+    <div class="mx-auto w-full max-w-lg">
+        <header class="mb-6">
+            <h1 class="text-2xl font-bold text-navy sm:text-3xl">Accedi</h1>
+            <p class="mt-2 text-base text-slate-600">Entra per compilare i tuoi pronostici.</p>
         </header>
 
-        <form method="POST" action="/user/authenticate">
+        <form method="POST" action="/user/authenticate"
+              class="space-y-5 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             @csrf
-            <div class="mb-6">
-                <label for="email" class="inline-block text-lg mb-2"
-                    >Email</label
-                >
-                <input
-                    type="email"
-                    class="border border-gray-200 rounded-sm p-2 w-full"
-                    name="email"
-                />
+            <div>
+                <label for="email" class="mb-2 block font-semibold text-navy">Email</label>
+                <input id="email" name="email" type="email" required autocomplete="email" value="{{ old('email') }}"
+                       class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold">
                 @error('email')
-                    <p class="text-red-500">{{ $message }}</p>
+                    <p class="mt-2 text-base text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+            <div>
+                <label for="password" class="mb-2 block font-semibold text-navy">Password</label>
+                <input id="password" name="password" type="password" required autocomplete="current-password"
+                       class="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-base focus:border-navy focus:outline-none focus:ring-2 focus:ring-gold">
+                @error('password')
+                    <p class="mt-2 text-base text-red-600">{{ $message }}</p>
                 @enderror
             </div>
 
-            <div class="mb-6">
-                <label
-                    for="password"
-                    class="inline-block text-lg mb-2"
-                >
-                    Password
-                </label>
-                <input
-                    type="password"
-                    class="border border-gray-200 rounded-sm p-2 w-full"
-                    name="password"
-                />
-            </div>
-
-            <div class="mb-6 flex justify-between items-center">
-                <button
-                    type="submit"
-                    class="bg-blue-600 text-white rounded-sm py-2 px-4 hover:bg-blue-800"
-                >
-                    Accedi
-                </button>
-
-                <div class="forget">
-                    <a href="/forget-password" class="text-laravel hover:text-blue-800">Password dimenticata?</a>
-                </div>
-            </div>
-
-            <div class="mt-8">
-                <p>
-                    Non hai un account?
-                    <a href="/register" class="text-laravel hover:text-blue-800"
-                        >Registrati</a
-                    >
-                </p>
-            </div>
+            <button type="submit"
+                    class="w-full rounded-lg bg-gold px-4 py-3 text-base font-bold text-navy shadow-sm transition hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2">
+                Accedi
+            </button>
         </form>
+
+        <div class="mt-4 text-center text-base text-slate-600">
+            <p><a href="{{ route('forget-password') }}" class="inline-flex min-h-11 items-center font-bold text-pitch underline">Password dimenticata?</a></p>
+            <p>Non hai un account? <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center font-bold text-pitch underline">Registrati</a></p>
+        </div>
     </div>
 </div>
 @endsection
