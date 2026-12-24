@@ -1,6 +1,5 @@
 /* CSS Includes */
 @use './partials/main';
-@use './partials/footer';
 @use './partials/rules';
 @use './partials/team-groups';
 @use './partials/groups_styles';
@@ -9,15 +8,6 @@
     --primary-color: #DDFA4F;
     --accent-color: #3744fa;
     --text-color: #333;
-    --footer-color: #F5F5FA;
     --field-color: #53ab5b;
     --border-color: #387f4e;
 }
-
-/* Font Awesome Includes */
-@import '@fortawesome/fontawesome-free/css/fontawesome.css';
-@import '@fortawesome/fontawesome-free/css/regular.css';
-@import '@fortawesome/fontawesome-free/css/solid.css';
-@import '@fortawesome/fontawesome-free/css/brands.css';
-
-

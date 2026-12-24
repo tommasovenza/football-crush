@@ -29,8 +29,8 @@ class ForgetPasswordManager extends Controller
         $token = Str::random(64);
 
         // this is a new method for writing inside database
-        DB::table('password_reset_tokens')->insert([
-            'email' => $request->email,
+        // una nuova richiesta sostituisce quella precedente (email è chiave primaria)
+        DB::table('password_reset_tokens')->updateOrInsert(['email' => $request->email], [
             'token' => $token,
             'created_at' => Carbon::now(),
         ]);
@@ -41,14 +41,20 @@ class ForgetPasswordManager extends Controller
         // and finally a function with message to the user email and the subject with a string as we wish
         Mail::send('emails.forget-password', compact('token'), function ($message) use ($request) {
             $message->to($request->email);
-            $message->subject('Reset Password');
+            $message->subject('Reimposta la tua password di Football Crush');
         });
 
-        return redirect()->to(route('forget-password'))->with('message', 'We have successfully send an email to reset password.');
+        return redirect()->to(route('forget-password'))->with('message', 'Ti abbiamo inviato un\'email con il link per reimpostare la password.');
     }
     // show form for reset password
     public function reset_password($token)
     {
+        $reset = DB::table('password_reset_tokens')->where('token', $token)->first();
+
+        if ($reset && $this->isExpired($reset)) {
+            return $this->expiredLink();
+        }
+
         return view('password.new-password', compact('token'));
     }
 
@@ -68,7 +74,13 @@ class ForgetPasswordManager extends Controller
 
         // error
         if (!$update_password) {
-            return redirect()->to(route('reset-password'))->with('message', 'An error occurred');
+            return back()->withErrors([
+                'email' => 'Il link non è valido per questa email o è già stato usato. Controlla l\'email o richiedi un nuovo link.',
+            ]);
+        }
+
+        if ($this->isExpired($update_password)) {
+            return $this->expiredLink();
         }
 
         User::where('email', $request->email)
@@ -76,6 +88,19 @@ class ForgetPasswordManager extends Controller
 
         DB::table('password_reset_tokens')->where('email', $request->email)->delete();
 
-        return redirect('/login')->with('message', 'Password has been reset successfully!');
+        return redirect('/login')->with('message', 'Password reimpostata: ora puoi accedere.');
+    }
+
+    /** Durata del link in minuti: "expire" in config/auth.php. */
+    private function isExpired(object $reset): bool
+    {
+        return Carbon::parse($reset->created_at)->addMinutes(config('auth.passwords.users.expire'))->isPast();
+    }
+
+    private function expiredLink()
+    {
+        return redirect()->route('forget-password')->withErrors([
+            'email' => 'Il link è scaduto: vale '.config('auth.passwords.users.expire').' minuti. Richiedine uno nuovo.',
+        ]);
     }
 }

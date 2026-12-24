@@ -1,16 +1,16 @@
 @extends('layout.app')
 
 @section('page_title')
-    Register User
+    Registrati · Football Crush
 @endsection
 
 @section('content')
 <div class="bg-gray-50 border border-gray-200 p-10 rounded-sm max-w-lg mx-auto mt-6">
     <header class="text-center">
         <h2 class="text-2xl font-bold uppercase mb-1">
-            Register
+            Registrati
         </h2>
-        <p class="mb-4">Create an account to post gigs</p>
+        <p class="mb-4">Crea un account per compilare i tuoi pronostici</p>
     </header>
 
     <form method="POST" action="/store-user" enctype="multipart/form-data">
@@ -18,7 +18,7 @@
         @method('POST')     
         <div class="mb-6">
             <label for="name" class="inline-block text-lg mb-2">
-                Name
+                Nome
             </label>
             <input
                 type="text"
@@ -69,7 +69,7 @@
                 for="password_confirmation"
                 class="inline-block text-lg mb-2"
             >
-                Confirm Password
+                Conferma password
             </label>
             <input
                 type="password"
@@ -87,15 +87,15 @@
                 type="submit"
                 class="bg-blue-600 text-white rounded-sm py-2 px-4 hover:bg-blue-800"
             >
-                Sign Up
+                Registrati
             </button>
         </div>
 
         <div class="mt-8">
             <p>
-                Already have an account?
+                Hai già un account?
                 <a href="/login" class="text-laravel"
-                    >Login</a
+                    >Accedi</a
                 >
             </p>
         </div>

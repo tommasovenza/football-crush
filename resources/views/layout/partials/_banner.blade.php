@@ -1,6 +1,6 @@
 @if(session()->has('message')) 
-    <div x-data="{ open: true }" x-init="setTimeout(() => open = false, 3000)" x-show="open"
-        class="banner fixed top-0 left-1/2 transform -translate-x-1/2 bg-slate-800 text-white px-48 py-3"
+    <div data-banner role="status"
+        class="banner fixed top-20 left-1/2 z-50 w-max max-w-[90vw] -translate-x-1/2 rounded-lg bg-slate-800 px-6 py-3 text-center text-white shadow-lg"
         >
         <p>{{ session('message') }}</p>
     </div>

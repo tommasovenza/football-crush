@@ -22,7 +22,9 @@ Il gioco deve essere online **entro fine maggio 2027**.
 - ✅ **Riepilogo dei gironi** del pronostico (dicembre 2026): classifiche, qualificate e migliori terze.
 - ✅ **Tabellone compilabile** (dicembre 2026): dagli ottavi alla finale e alla finale 3° posto, con avviso delle partite da ricontrollare.
 - ✅ **Punti e classifiche** (dicembre 2026): calcolo dei punti, pagina pubblica `/classifica` con principale e maglia nera, avviso a chi rischia l'esclusione dalla maglia nera.
-- ✅ **Admin dei risultati** (dicembre 2026, primo pezzo della fase 5): area protetta, risultati di gironi e tabellone, conferma degli ottavi. Restano menu, pagina regole e la vecchia `/scoreboard`.
+- ✅ **Admin dei risultati** (dicembre 2026, primo pezzo della fase 5): area protetta, risultati di gironi e tabellone, conferma degli ottavi. Restano menu e pagina regole.
+- ✅ **Via la vecchia pagina `/scoreboard`** (dicembre 2026, fase 5): la classifica è su `/classifica`.
+- ✅ **PWA** (dicembre 2026, fase 5): manifest, icone e service worker minimo senza cache. Online serve HTTPS.
 
 ## Indispensabile
 Regole, database generico, pronostici usabili da telefono, calcolo punti con test, classifiche, admin protetto, deploy.

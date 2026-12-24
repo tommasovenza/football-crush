@@ -151,6 +151,26 @@ class PublicPagesTest extends TestCase
         }
     }
 
+    public function test_old_scoreboard_page_is_gone(): void
+    {
+        $this->get('/scoreboard')->assertNotFound();
+    }
+
+    public function test_footer_is_on_every_page(): void
+    {
+        foreach (['/', '/regole', '/torneo', '/classifica', '/login', '/register', '/forget-password', '/reset-password/abc'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSeeText('Fatto con ⚽ da Tommaso Venza')
+                ->assertSee('href="https://tommasovenza.com" target="_blank" rel="noopener"', false);
+        }
+    }
+
+    public function test_message_banner_is_ready_for_the_script(): void
+    {
+        $this->withSession(['message' => 'Accesso effettuato'])->get('/')
+            ->assertSee('data-banner', false)->assertSee('Accesso effettuato')->assertDontSee('x-data', false);
+    }
+
     public function test_full_logo_only_on_the_landing_page(): void
     {
         $this->get('/')->assertSee('images/logo.png', false);

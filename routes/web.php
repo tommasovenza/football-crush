@@ -22,11 +22,6 @@ Route::redirect('/rules', '/regole', 301);
 Route::get('/torneo', [PublicController::class, 'tournament'])->name('tournament');
 Route::get('/classifica', [PublicController::class, 'leaderboard'])->name('leaderboard');
 
-// Route that show scoreboard
-Route::get('/scoreboard', function () {
-    return view('layout.other-pages.scoreboard');
-})->name('scoreboard');
-
 // Show login form
 Route::get('/login', [UserController::class, 'login'])->name('login');
 // show register form

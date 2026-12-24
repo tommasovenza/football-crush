@@ -8,6 +8,10 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         {{-- Favicon --}}
         <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}" />
+        {{-- PWA --}}
+        <link rel="manifest" href="{{ asset('manifest.json') }}" />
+        <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}" />
+        <meta name="theme-color" content="#0A2A6B" />
         {{-- Title Pages --}}
         <title>@yield('page_title', 'Football Crush')</title>
         {{-- Vite Includes for Frontend Developement: Sass, JS --}}
@@ -84,25 +88,8 @@
     {{-- this is banner includes that is shows only if session() has a message --}}
     @include('layout.partials._banner')
     {{-- footer --}}
-    <footer class="footer mt-12">
-        <div class="footer-container">
-            <div class="logo">
-                <h1>FootBall Crush</h1>
-            </div>
-            <!-- Social Links -->
-            <div class="social-links">
-                <a href="https://www.facebook.com/tommibommi/" target="_blank"
-                ><i class="fab fa-facebook-f"></i
-                ></a>
-                <a href="https://twitter.com/tommasovenza/" target="_blank"
-                ><i class="fab fa-twitter"></i
-                ></a>
-                <a href="https://www.instagram.com/tommasovenza/" target="_blank"
-                ><i class="fab fa-instagram"></i
-                ></a>
-                <a href="https://www.linkedin.com/in/tommasovenza/"><i class="fa-brands fa-linkedin"></i></a>
-            </div>
-        </div>
+    <footer class="mt-12 bg-slate-100 px-4 py-6 text-center text-sm text-slate-600">
+        Fatto con ⚽ da <a href="https://tommasovenza.com" target="_blank" rel="noopener" class="font-bold text-navy underline">Tommaso Venza</a>
     </footer>
 </body>
 </html>
