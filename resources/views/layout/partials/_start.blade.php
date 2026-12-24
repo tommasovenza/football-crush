@@ -25,7 +25,7 @@
         @guest
             <p class="mt-6 text-sm text-slate-600">
                 <a href="{{ route('register') }}" class="font-bold text-pitch underline">Registrati</a> o
-                <a href="{{ route('login') }}" class="font-bold text-pitch underline">accedi</a> per compilare le tue schedine.
+                <a href="{{ route('login') }}" class="font-bold text-pitch underline">accedi</a> per compilare i tuoi pronostici.
             </p>
         @endguest
     </div>

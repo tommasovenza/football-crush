@@ -96,7 +96,7 @@ class CreateEntryTest extends TestCase
         $this->actingAs($me)->get('/pronostici')->assertOk()
             ->assertSee('Il Mago')->assertSee('Maglia Nera Pro')
             ->assertSee('Per vincere')->assertSee('Per perdere')
-            ->assertSee('2/2 schedine')->assertSee('0/51')
+            ->assertSee('2/2 pronostici')->assertSee('0/51')
             ->assertDontSee('Di Un Altro');
     }
 

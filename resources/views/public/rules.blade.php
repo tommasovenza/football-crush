@@ -34,9 +34,9 @@
             </section>
         @endif
 
-        <section class="space-y-3" aria-labelledby="schedine">
-            <h2 id="schedine" class="text-2xl font-bold text-navy">Schedine</h2>
-            <p class="text-slate-700">Ogni giocatore compila <strong>una o due schedine</strong> e per ognuna sceglie lo scopo:</p>
+        <section class="space-y-3" aria-labelledby="pronostici">
+            <h2 id="pronostici" class="text-2xl font-bold text-navy">Pronostici</h2>
+            <p class="text-slate-700">Ogni giocatore compila <strong>uno o due pronostici</strong> e per ognuno sceglie lo scopo:</p>
             <div class="grid gap-3 sm:grid-cols-2">
                 <div class="rounded-xl border-2 border-pitch bg-white p-4">
                     <p class="font-bold text-pitch">🏆 Per vincere</p>
@@ -47,16 +47,16 @@
                     <p class="text-sm text-slate-700">Conta per la <strong>maglia nera</strong>: vince chi fa <strong>meno</strong> punti.</p>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">Due schedine per vincere competono nella stessa classifica, come due giocatori diversi.</p>
+            <p class="text-sm text-slate-600">Due pronostici per vincere competono nella stessa classifica, come due giocatori diversi.</p>
             <div class="rounded-xl border-l-4 border-gold bg-gold/10 p-4 text-slate-700">
-                <p class="font-bold text-navy">Solo schedine complete</p>
+                <p class="font-bold text-navy">Solo pronostici completi</p>
                 <p class="mt-1">
-                    Entra in classifica, principale o maglia nera, solo la schedina che alla scadenza ha un pronostico per
+                    Entra in classifica, principale o maglia nera, solo il pronostico che alla scadenza ha un risultato per
                     <strong>ogni partita</strong>, gironi e tabellone. Se alla scadenza restano partite da ricontrollare:
                 </p>
                 <ul class="mt-1 list-disc space-y-1 pl-5">
-                    <li>la schedina <strong>per vincere</strong> resta in classifica, con zero punti per quelle partite;</li>
-                    <li>la schedina <strong>per perdere</strong> è esclusa dalla maglia nera.</li>
+                    <li>il pronostico <strong>per vincere</strong> resta in classifica, con zero punti per quelle partite;</li>
+                    <li>il pronostico <strong>per perdere</strong> è escluso dalla maglia nera.</li>
                 </ul>
             </div>
             <div class="rounded-xl bg-slate-100 p-4 text-sm text-slate-700">
@@ -87,7 +87,7 @@
 
             <h3 class="pt-2 text-lg font-bold text-navy">Le classifiche dei gironi</h3>
             <p class="text-slate-700">
-                Dai risultati pronosticati escono le classifiche dei gironi della schedina, ordinate per punti,
+                Dai risultati pronosticati escono le classifiche dei gironi del giocatore, ordinate per punti,
                 differenza reti e gol fatti. A parità decidono i criteri ufficiali del torneo (UEFA per gli Europei,
                 FIFA per i Mondiali), poi il ranking FIFA, poi l'ordine alfabetico.
             </p>
@@ -104,7 +104,7 @@
         <section class="space-y-3" aria-labelledby="tabellone">
             <h2 id="tabellone" class="text-2xl font-bold text-navy">Tabellone</h2>
             <p class="text-slate-700">
-                Il tabellone nasce dalle classifiche dei gironi della schedina. Per ogni partita si mette il risultato
+                Il tabellone nasce dalle classifiche dei gironi del giocatore. Per ogni partita si mette il risultato
                 <strong>al 120'</strong>, rigori esclusi:
             </p>
             <ul class="list-disc space-y-1 pl-5 text-slate-700">

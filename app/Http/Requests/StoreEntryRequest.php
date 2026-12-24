@@ -46,7 +46,7 @@ class StoreEntryRequest extends FormRequest
                 ->count();
 
             if ($count >= Entry::MAX_PER_USER) {
-                $validator->errors()->add('tournament_id', 'Hai già '.Entry::MAX_PER_USER.' schedine per questo torneo.');
+                $validator->errors()->add('tournament_id', 'Hai già '.Entry::MAX_PER_USER.' pronostici per questo torneo.');
             }
         }];
     }
