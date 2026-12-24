@@ -1,7 +1,7 @@
 @extends('layout.app')
 
 @section('page_title')
-    Login Page
+    Accedi · Football Crush
 @endsection
 
 @section('content')
@@ -9,9 +9,9 @@
     <div class="bg-gray-50 border border-gray-200 p-10 rounded-sm max-w-lg mx-auto mt-6">
         <header class="text-center">
             <h2 class="text-2xl font-bold uppercase mb-1">
-                Log In
+                Accedi
             </h2>
-            <p class="mb-4">Log in to post gigs</p>
+            <p class="mb-4">Entra per compilare i tuoi pronostici</p>
         </header>
 
         <form method="POST" action="/user/authenticate">
@@ -49,19 +49,19 @@
                     type="submit"
                     class="bg-blue-600 text-white rounded-sm py-2 px-4 hover:bg-blue-800"
                 >
-                    Log In
+                    Accedi
                 </button>
 
                 <div class="forget">
-                    <a href="/forget-password" class="text-laravel hover:text-blue-800">Reset Password</a>
+                    <a href="/forget-password" class="text-laravel hover:text-blue-800">Password dimenticata?</a>
                 </div>
             </div>
 
             <div class="mt-8">
                 <p>
-                    Don't have an account?
+                    Non hai un account?
                     <a href="/register" class="text-laravel hover:text-blue-800"
-                        >Register</a
+                        >Registrati</a
                     >
                 </p>
             </div>

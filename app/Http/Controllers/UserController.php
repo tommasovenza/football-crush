@@ -42,7 +42,7 @@ class UserController extends Controller
         auth()->login($user);
 
         // redirect
-        return redirect('/landing-page')->with('message', 'You registered to FootBall Crush Successfully');
+        return redirect('/landing-page')->with('message', 'Registrazione completata: ora puoi compilare i tuoi pronostici!');
     }
 
     // auth user
@@ -57,11 +57,11 @@ class UserController extends Controller
 
             $request->session()->regenerate();
 
-            return redirect('/landing-page')->with('message', 'User Login Correctly');
+            return redirect('/landing-page')->with('message', 'Accesso effettuato');
         }
 
         return back()->withErrors([
-            'email' => 'Invalid Credentials.',
+            'email' => 'Email o password non corrette.',
         ])->onlyInput('email');
     }
 
@@ -72,7 +72,7 @@ class UserController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect('/login')->with('message', 'User log out correctly');
+        return redirect('/login')->with('message', 'Hai effettuato l\'uscita');
     }
 
     public function return_landing()
