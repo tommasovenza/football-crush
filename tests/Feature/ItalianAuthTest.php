@@ -81,6 +81,20 @@ class ItalianAuthTest extends TestCase
         $this->post('/store-user', [])->assertSessionHasErrors(['name' => 'Il campo nome è obbligatorio.']);
     }
 
+    public function test_registration_needs_a_valid_email(): void
+    {
+        $data = ['name' => 'Anna', 'password' => 'segreta1', 'password_confirmation' => 'segreta1'];
+
+        foreach (['anna', 'anna@', '@example.com', 'anna example.com', str_repeat('a', 250).'@example.com'] as $email) {
+            $this->post('/store-user', [...$data, 'email' => $email])->assertSessionHasErrors('email');
+        }
+        $this->assertGuest();
+        $this->assertDatabaseCount('users', 0);
+
+        $this->post('/store-user', [...$data, 'email' => 'anna@example.com'])->assertRedirect('/landing-page');
+        $this->assertDatabaseHas('users', ['email' => 'anna@example.com']);
+    }
+
     public function test_reset_for_an_unknown_email(): void
     {
         $this->post('/forget-password', ['email' => 'nessuno@example.com'])

@@ -17,6 +17,14 @@ class PublicController extends Controller
         return view('public.rules', ['tournament' => $tournament]);
     }
 
+    public function privacy()
+    {
+        return view('public.privacy', [
+            'email' => config('football.privacy_email'),
+            'sessionHours' => max(1, (int) round(config('session.lifetime') / 60)),
+        ]);
+    }
+
     public function tournament()
     {
         $tournament = Tournament::active();

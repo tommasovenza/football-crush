@@ -14,7 +14,7 @@
         @endif
         <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             @if ($tournament)
-                <p class="text-sm text-slate-600">Torneo attivo</p>
+                <p class="text-base text-slate-600">Torneo attivo</p>
                 <p class="text-lg font-bold text-navy">{{ $tournament->name }} {{ $tournament->edition }}</p>
             @else
                 <p class="font-bold text-navy">Nessun torneo in programma.</p>

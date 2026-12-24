@@ -20,14 +20,14 @@
 @endphp
 <li class="px-3 py-4 sm:px-4 {{ $stale ? 'bg-gold/10' : '' }}" data-slot="{{ $match->slot }}" data-status="{{ $m->status->value }}"
     @unless ($waiting) data-bracket-match @endunless @if ($error) data-match-error @endif>
-    <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+    <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
         <span class="text-pitch">{{ $match->stage === App\Enums\Stage::ThirdPlace || $match->stage === App\Enums\Stage::Final ? $match->stage->label() : $match->slot }}</span> ·
         {{ $match->kickoff_at?->timezone('Europe/Rome')->locale('it')->translatedFormat('D j M · H:i') ?? 'Data da definire' }}
     </p>
 
     @if ($stale)
         @php($old = $m->prediction)
-        <div class="mb-3 text-sm text-slate-700">
+        <div class="mb-3 text-base text-slate-700">
             <p class="font-bold text-navy">⚠️ Da ricontrollare: le squadre sono cambiate</p>
             <p>Prima: {{ $old->homeTeam?->name }}–{{ $old->awayTeam?->name }} {{ $old->home_goals }}-{{ $old->away_goals }}@if ($old->winner), passava {{ $old->winner->name }}@endif</p>
             @if ($locked)
@@ -45,7 +45,7 @@
                     <span class="fi fi-{{ $team->flag_code }} shrink-0 rounded-sm shadow-sm" style="font-size: 1.4rem"></span>
                     <span class="min-w-0 flex-1 font-semibold leading-tight text-navy">
                         {{ $team->name }}
-                        <span class="hidden text-xs font-bold text-pitch group-data-through:block">✓ Passa</span>
+                        <span class="hidden text-sm font-bold text-pitch group-data-through:block">✓ Passa</span>
                     </span>
                 @else
                     <span class="inline-block h-[1.05rem] w-[1.4rem] shrink-0 rounded-sm bg-slate-200"></span>
@@ -64,7 +64,7 @@
 
     @if ($waiting)
         @if ($m->prediction)
-            <p class="mt-2 text-sm text-slate-600">Il tuo pronostico è salvato: torna valido se qui arrivano le stesse squadre.</p>
+            <p class="mt-2 text-base text-slate-600">Il tuo pronostico è salvato: torna valido se qui arrivano le stesse squadre.</p>
         @endif
     @else
         @include('partials.knockout-choices', [
@@ -75,6 +75,6 @@
     @endif
 
     @if ($error)
-        <p class="mt-2 text-sm font-semibold text-red-600">{{ $error }}</p>
+        <p class="mt-2 text-base font-semibold text-red-600">{{ $error }}</p>
     @endif
 </li>

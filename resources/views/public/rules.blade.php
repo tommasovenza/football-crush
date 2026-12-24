@@ -19,7 +19,7 @@
                 <h2 id="formato" class="text-lg font-bold">
                     <span class="text-gold">{{ $tournament->name }} {{ $tournament->edition }}</span> · il formato
                 </h2>
-                <dl class="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
+                <dl class="mt-3 grid grid-cols-2 gap-3 text-base sm:grid-cols-4">
                     <div><dt class="text-white/70">Gironi</dt><dd class="text-2xl font-bold">{{ $tournament->groups_count }}</dd></div>
                     <div><dt class="text-white/70">Passano per girone</dt><dd class="text-2xl font-bold">{{ $tournament->qualifiers_per_group }}</dd></div>
                     <div><dt class="text-white/70">Migliori terze</dt><dd class="text-2xl font-bold">{{ $tournament->best_thirds ?: 'nessuna' }}</dd></div>
@@ -30,7 +30,7 @@
                         </dd>
                     </div>
                 </dl>
-                <a href="{{ route('tournament') }}" class="mt-4 inline-block font-semibold text-gold underline">Gironi e calendario &rarr;</a>
+                <a href="{{ route('tournament') }}" class="mt-2 inline-flex min-h-11 items-center font-semibold text-gold underline">Gironi e calendario &rarr;</a>
             </section>
         @endif
 
@@ -40,14 +40,14 @@
             <div class="grid gap-3 sm:grid-cols-2">
                 <div class="rounded-xl border-2 border-pitch bg-white p-4">
                     <p class="font-bold text-pitch">🏆 Per vincere</p>
-                    <p class="text-sm text-slate-700">Conta nella classifica principale: vince chi fa <strong>più</strong> punti.</p>
+                    <p class="text-base text-slate-700">Conta nella classifica principale: vince chi fa <strong>più</strong> punti.</p>
                 </div>
                 <div class="rounded-xl border-2 border-navy bg-white p-4">
                     <p class="font-bold text-navy">🖤 Per perdere</p>
-                    <p class="text-sm text-slate-700">Conta per la <strong>maglia nera</strong>: vince chi fa <strong>meno</strong> punti.</p>
+                    <p class="text-base text-slate-700">Conta per la <strong>maglia nera</strong>: vince chi fa <strong>meno</strong> punti.</p>
                 </div>
             </div>
-            <p class="text-sm text-slate-600">Due pronostici per vincere competono nella stessa classifica, come due giocatori diversi.</p>
+            <p class="text-base text-slate-600">Due pronostici per vincere competono nella stessa classifica, come due giocatori diversi.</p>
             <div class="rounded-xl border-l-4 border-gold bg-gold/10 p-4 text-slate-700">
                 <p class="font-bold text-navy">Solo pronostici completi</p>
                 <p class="mt-1">
@@ -59,7 +59,7 @@
                     <li>il pronostico <strong>per perdere</strong> è escluso dalla maglia nera.</li>
                 </ul>
             </div>
-            <div class="rounded-xl bg-slate-100 p-4 text-sm text-slate-700">
+            <div class="rounded-xl bg-slate-100 p-4 text-base text-slate-700">
                 <p class="font-bold text-navy">Spareggi</p>
                 <ul class="mt-1 list-disc space-y-1 pl-5">
                     <li>Classifica principale: a pari punti vince chi ha indovinato più risultati esatti.</li>

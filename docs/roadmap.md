@@ -25,6 +25,9 @@ Il gioco deve essere online **entro fine maggio 2027**.
 - ✅ **Admin dei risultati** (dicembre 2026, primo pezzo della fase 5): area protetta, risultati di gironi e tabellone, conferma degli ottavi. Restano menu e pagina regole.
 - ✅ **Via la vecchia pagina `/scoreboard`** (dicembre 2026, fase 5): la classifica è su `/classifica`.
 - ✅ **PWA** (dicembre 2026, fase 5): manifest, icone e service worker minimo senza cache. Online serve HTTPS.
+- ✅ **Pagine da telefono** (dicembre 2026, fase 5): tutte leggibili a 360px, nomi delle squadre interi.
+- ✅ **Cancellazione dell'account** (dicembre 2026, fase 5): da `/profilo`, con password e conferma; non per l'unico admin.
+- ✅ **Pagina `/privacy`** (dicembre 2026, fase 5). Prima del deploy: impostare `PRIVACY_EMAIL` e aggiungere hosting e servizio email.
 
 ## Indispensabile
 Regole, database generico, pronostici usabili da telefono, calcolo punti con test, classifiche, admin protetto, deploy.

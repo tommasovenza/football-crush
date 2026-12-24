@@ -8,10 +8,10 @@
 @php($complete = $data->isComplete())
 <div class="px-4 py-6 sm:py-10">
     <div class="mx-auto w-full max-w-2xl">
-        <a href="{{ route('entries.groups', $entry) }}" class="text-sm font-semibold text-pitch">&larr; Torna ai gironi</a>
+        <a href="{{ route('entries.groups', $entry) }}" class="-my-2 inline-flex min-h-11 items-center gap-1 text-base font-semibold text-pitch">&larr; Torna ai gironi</a>
         <header class="mb-6 mt-2">
-            <h1 class="break-all text-2xl font-bold text-navy sm:text-3xl">{{ $entry->name }}</h1>
-            <p class="text-sm text-slate-600">{{ $tournament->name }} {{ $tournament->edition }} · Riepilogo dei gironi</p>
+            <h1 class="wrap-anywhere text-2xl font-bold text-navy sm:text-3xl">{{ $entry->name }}</h1>
+            <p class="text-base text-slate-600">{{ $tournament->name }} {{ $tournament->edition }} · Riepilogo dei gironi</p>
         </header>
 
         @include('entries.partials.stale-alert', ['count' => $staleCount, 'link' => route('entries.bracket', $entry)])
@@ -21,8 +21,8 @@
                 <p class="font-bold text-navy">
                     {{ $missing === 1 ? 'Manca 1 partita' : "Mancano $missing partite" }}
                 </p>
-                <p class="text-sm text-slate-600">Le classifiche sono provvisorie: completa i gironi per costruire il tabellone.</p>
-                <a href="{{ route('entries.groups', $entry) }}" class="mt-2 inline-block text-sm font-bold text-pitch underline">Completa i pronostici</a>
+                <p class="text-base text-slate-600">Le classifiche sono provvisorie: completa i gironi per costruire il tabellone.</p>
+                <a href="{{ route('entries.groups', $entry) }}" class="mt-2 inline-block text-base font-bold text-pitch underline">Completa i pronostici</a>
             </div>
         @elseif ($complete)
             <div class="mb-6 rounded-xl border-l-4 border-pitch bg-pitch/10 p-4" role="status">
@@ -42,7 +42,7 @@
                             'thirdQualifies' => $tournament->best_thirds > 0 ? in_array($group->name, $qualifiedThirds, true) : null,
                         ])
                     @else
-                        <p class="px-4 py-3 text-sm text-slate-500">Squadre non ancora sorteggiate.</p>
+                        <p class="px-4 py-3 text-base text-slate-500">Squadre non ancora sorteggiate.</p>
                     @endif
                 </section>
             @empty
@@ -58,10 +58,10 @@
                 <ol class="divide-y divide-slate-100">
                     @foreach ($thirds as $i => $row)
                         @php($in = $i < $tournament->best_thirds && $row['played'] > 0)
-                        <li class="flex items-center gap-2 px-4 py-2 text-sm {{ $in ? 'bg-pitch/5' : 'text-slate-500' }}" @if ($in) data-qualified-third @endif>
-                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold {{ $in ? 'bg-pitch text-white' : '' }}">{{ $i + 1 }}</span>
+                        <li class="flex items-center gap-2 px-4 py-2 text-base {{ $in ? 'bg-pitch/5' : 'text-slate-500' }}" @if ($in) data-qualified-third @endif>
+                            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full text-sm font-bold {{ $in ? 'bg-pitch text-white' : '' }}">{{ $i + 1 }}</span>
                             <span class="fi fi-{{ $row['team']->flag_code }} rounded-sm shadow-sm"></span>
-                            <span class="flex-1 truncate font-semibold {{ $in ? 'text-navy' : '' }}">{{ $row['team']->name }} <span class="font-normal text-slate-500">({{ $row['group'] }})</span></span>
+                            <span class="min-w-0 flex-1 font-semibold leading-tight {{ $in ? 'text-navy' : '' }}">{{ $row['team']->name }} <span class="font-normal text-slate-500">({{ $row['group'] }})</span></span>
                             <span class="w-10 text-center">{{ $row['goal_difference'] > 0 ? '+' : '' }}{{ $row['goal_difference'] }}</span>
                             <span class="w-8 text-center font-bold text-navy">{{ $row['points'] }}</span>
                         </li>
@@ -70,14 +70,14 @@
             </section>
         @endif
 
-        <div class="sticky bottom-0 mt-6 bg-gradient-to-t from-white via-white pb-4 pt-6">
+        <div class="mt-6">
             @if ($complete)
                 <a href="{{ route('entries.bracket', $entry) }}" data-bracket-button
                    class="block w-full rounded-xl bg-gold px-4 py-4 text-center text-lg font-bold text-navy shadow-md">Vai al tabellone &rarr;</a>
             @else
                 <span aria-disabled="true" data-bracket-button
                       class="block w-full cursor-not-allowed rounded-xl bg-slate-200 px-4 py-4 text-center text-lg font-bold text-slate-500">Vai al tabellone</span>
-                <p class="mt-2 text-center text-xs text-slate-500">Si attiva quando tutte le partite dei gironi hanno un pronostico.</p>
+                <p class="mt-2 text-center text-sm text-slate-500">Si attiva quando tutte le partite dei gironi hanno un pronostico.</p>
             @endif
         </div>
     </div>

@@ -7,9 +7,9 @@
             <p class="font-bold text-navy">⚠️ {{ $count === 1 ? '1 partita del tabellone è rimasta' : "$count partite del tabellone sono rimaste" }} da ricontrollare</p>
         @else
             <p class="font-bold text-navy">⚠️ {{ $count === 1 ? '1 partita del tabellone' : "$count partite del tabellone" }} da ricontrollare</p>
-            <p class="mt-1 text-sm text-slate-700">Le squadre sono cambiate: compila di nuovo {{ $count === 1 ? 'la partita segnata' : 'le partite segnate' }} prima della scadenza.</p>
+            <p class="mt-1 text-base text-slate-700">Le squadre sono cambiate: compila di nuovo {{ $count === 1 ? 'la partita segnata' : 'le partite segnate' }} prima della scadenza.</p>
         @endif
-        <p class="mt-1 text-sm text-slate-700">
+        <p class="mt-1 text-base text-slate-700">
             @if ($isLose && $locked)
                 Questo pronostico per perdere è <strong>escluso dalla maglia nera</strong>.
             @elseif ($isLose)
@@ -21,7 +21,7 @@
             @endif
         </p>
         @isset($link)
-            <a href="{{ $link }}" class="mt-2 inline-block py-2 font-bold text-pitch underline">Vai al tabellone &rarr;</a>
+            <a href="{{ $link }}" class="mt-2 inline-flex min-h-11 items-center font-bold text-pitch underline">Vai al tabellone &rarr;</a>
         @endisset
     </div>
 @endif

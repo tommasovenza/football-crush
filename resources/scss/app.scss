@@ -1,13 +1,1 @@
-/* CSS Includes */
 @use './partials/main';
-@use './partials/rules';
-@use './partials/team-groups';
-@use './partials/groups_styles';
-
-:root {
-    --primary-color: #DDFA4F;
-    --accent-color: #3744fa;
-    --text-color: #333;
-    --field-color: #53ab5b;
-    --border-color: #387f4e;
-}

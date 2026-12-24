@@ -4,7 +4,7 @@
     $editable = $match->hasTeams();
 @endphp
 <li class="relative px-3 py-3 sm:px-4 {{ $editable ? 'hover:bg-slate-50' : '' }} {{ $needsResult ? 'bg-gold/10' : '' }}" data-slot="{{ $match->slot }}">
-    <div class="mb-2 flex items-center justify-between gap-2 text-xs font-semibold">
+    <div class="mb-2 flex items-center justify-between gap-2 text-sm font-semibold">
         <p class="uppercase tracking-wide text-slate-500">
             <span class="text-pitch">{{ $match->stage->isFinal() ? $match->stage->label() : $match->slot }}</span> ·
             {{ $match->kickoff_at?->timezone('Europe/Rome')->locale('it')->translatedFormat('D j M · H:i') ?? 'Data da definire' }}
@@ -17,16 +17,16 @@
     </div>
     @foreach (['home' => $match->homeTeam, 'away' => $match->awayTeam] as $side => $team)
         <div class="flex min-h-9 items-center gap-3">
-            @include('entries.partials.team', ['team' => $team, 'source' => $match->{$side.'_source'}, 'align' => 'left'])
+            @include('entries.partials.team', ['team' => $team, 'source' => $match->{$side.'_source'}])
             <span class="w-8 shrink-0 text-center text-lg font-bold text-navy">{{ $match->isPlayed() ? $match->{$side.'_goals'} : '–' }}</span>
         </div>
     @endforeach
     @if ($match->penaltyWinner())
-        <p class="text-sm text-slate-600">{{ $match->stage->isFinal() ? 'Vince' : 'Passa' }} ai rigori: <strong>{{ $match->penaltyWinner()->name }}</strong></p>
+        <p class="text-base text-slate-600">{{ $match->stage->isFinal() ? 'Vince' : 'Passa' }} ai rigori: <strong>{{ $match->penaltyWinner()->name }}</strong></p>
     @endif
     @if ($editable)
         {{-- Si tocca tutta la riga. --}}
-        <a href="{{ route('admin.matches.show', $match) }}" class="mt-1 block py-1 text-right text-sm font-bold text-pitch after:absolute after:inset-0"
+        <a href="{{ route('admin.matches.show', $match) }}" class="mt-1 flex min-h-11 items-center justify-end text-base font-bold text-pitch after:absolute after:inset-0"
            aria-label="{{ $match->isPlayed() ? 'Correggi' : 'Inserisci' }} {{ $match->homeTeam->name }}–{{ $match->awayTeam->name }}">{{ $match->isPlayed() ? 'Correggi' : 'Inserisci' }} &rsaquo;</a>
     @endif
 </li>
